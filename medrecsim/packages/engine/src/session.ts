@@ -8,8 +8,8 @@
  * Two-layer contract at the seam (D-MED-005): the session holds the whole compiled case,
  * including the reference layer, but `getView()` is computed by a module that cannot name a
  * reference type. `canSign` and `sign` apply the D-WF-004 gate (EP-12a, `core/signature.ts`);
- * `getDebrief` stays a fail-closed stub until the subscores (EP-12b) and the debrief data
- * (EP-12c) land.
+ * `getDebrief` is the only post-signature accessor: the subscores (EP-12b `scoring/`, EP-12d
+ * adds three) and, from EP-12c, the debrief data.
  */
 import { SCHEMA_VERSION } from '@medrecsim/schema/version';
 import type { LearnerAction } from './core/actions.ts';
@@ -22,15 +22,18 @@ import { ALREADY_SIGNED, checkSignature, type SignatureCheck } from './core/sign
 import { ENGINE_STATE_VERSION, initialState, type SessionState } from './core/state.ts';
 import { projectView, type LearnerMenus, type SessionView } from './core/view.ts';
 import type { CompiledCase } from './case-loader.ts';
+import { scoreSession } from './scoring/index.ts';
+import type { Subscores } from './scoring/types.ts';
 
 export type { SignatureBlock, SignatureBlockCode, SignatureCheck } from './core/signature.ts';
 
-/** EP-12b/EP-12c replace this with subscores and debrief data; until then it says why not. */
-export type DebriefResult = {
-  readonly available: false;
-  readonly reason: 'not-signed' | 'not-implemented';
-  readonly message: string;
-};
+/**
+ * What the case yields after signature (D-SCOR-001, D-PED-002): the subscores now; EP-12c adds
+ * the debrief data beside them. Before signature it says why not.
+ */
+export type DebriefResult =
+  | { readonly available: false; readonly reason: 'not-signed'; readonly message: string }
+  | { readonly available: true; readonly subscores: Subscores };
 
 export interface Session {
   readonly caseId: string;
@@ -79,6 +82,7 @@ export function createSession(options: CreateSessionOptions): Session {
   }
 
   let viewCache: { state: SessionState; view: SessionView } | null = null;
+  let debriefCache: { state: SessionState; debrief: DebriefResult } | null = null;
   const listeners = new Set<() => void>();
   const notify = () => {
     for (const l of listeners) l();
@@ -121,11 +125,13 @@ export function createSession(options: CreateSessionOptions): Session {
     getDebrief() {
       if (state.signedAtMinutes === null)
         return { available: false, reason: 'not-signed', message: 'the case is not signed' };
-      return {
-        available: false,
-        reason: 'not-implemented',
-        message: 'the subscores land at EP-12b and the debrief data at EP-12c',
-      };
+      // The signed state is frozen (the reducer refuses every later action), so one scoring
+      // of it serves every later call.
+      if (debriefCache === null || debriefCache.state !== state) {
+        const subscores = scoreSession({ reference: compiled.reference, state, log });
+        debriefCache = { state, debrief: { available: true, subscores } };
+      }
+      return debriefCache.debrief;
     },
     serialize: () => ({
       appVersion: options.appVersion,

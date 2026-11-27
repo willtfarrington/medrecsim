@@ -22,8 +22,8 @@ repository holds the R0 foundation and governance pack and the R1 toolchain boot
 hello-world application); the content schema (v0.1) and its validator exist; the visual
 identity is defined as tokens and fonts; the simulation engine's core (case loading, clock,
 evidence projection, dialogue, escalation primitives, action log, persistence) exists, with its
-signature gate and hint recording but without scoring or debrief data; no clinical content has
-been written.
+signature gate, hint recording and two of its five subscores, but without the other three or the
+debrief data; no clinical content has been written.
 
 ### Added
 
@@ -108,6 +108,14 @@ been written.
   where to look), cost no simulated time, and are recorded for the debrief, never subtracted
   from a score. How the five subscores will count is recorded as decisions D-SCOR-004 and
   D-WF-005.
+- Engine subscores, the first two of five, returned once a case is signed as per-item tallies
+  (met, partially met or not met, each with its reasons) with no composite number. Information
+  seeking counts the critical evidence reached, whether an evidence path sufficient for each
+  discrepancy was completed, and whether urgent discrepancies' critical evidence came before
+  low-yield sources; discrepancy detection labels each discrepancy critical, elevated or standard
+  and counts each label separately. A discrepancy first logged after a hint that showed where to
+  look counts as found with support; no other hint, extra evidence or unnecessary escalation
+  lowers any item, which property tests check. The readings are recorded as decision D-SCOR-005.
 
 ### Changed
 

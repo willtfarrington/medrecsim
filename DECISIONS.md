@@ -201,6 +201,28 @@ ROAD planning process.
   counted again under uncertainty; "continue" on an irreducible item as false certainty;
   rationale matched on action lines only. Extends D-SCOR-001/002/003 and D-PED-001 without
   superseding them. *(owner decisions of 2026-11-27, EP-12a, each the recommended option)*
+- **D-SCOR-005** (2026-11-27) — Three points D-SCOR-004 leaves open once implemented (ruled at
+  EP-12b's pickup). **(1) Prioritization across alternative paths:** a discrepancy's
+  detectability paths are alternatives, so a U3/U4 discrepancy's prioritization item
+  (D-SCOR-004 (3)) is met when every critical-tagged unit on one of its paths was accessed no
+  later than the first low-yield access, partially met when one path's critical units were all
+  accessed but only after it, not met when no path's were; a path without a critical unit does
+  not count, a U3/U4 discrepancy with no critical unit on any path is listed and not counted,
+  and accesses in the same simulated minute count as before. **(2) Escalations are never the
+  low-yield access:** an escalation's answer, and the claims first revealed by it, count as
+  accessed for coverage, sufficiency and a discrepancy's critical units, but never as the
+  low-yield access prioritization looks for; only the learner's own reads (opening a source,
+  asking a question, examining an artifact) can be. So an unnecessary escalation, inserted
+  anywhere in a session, never lowers a subscore (clinical-model §4.4). **(3) Tallies:**
+  detection gives one x-of-y per display tier and never counts across tiers; every subscore
+  gives one tally per item kind — information seeking three, uncertainty & escalation three
+  (required escalations, false certainty, resolvable discrepancies), documentation two
+  (completeness, rationale match), action safety one — and the engine never adds tallies
+  together. *Alternatives put to the owner:* all of a discrepancy's critical units, or its
+  first one; escalations counted like any access, with the property scoped to an escalation
+  appended just before signature; one tally per subscore, tiers as display labels only. Extends
+  D-SCOR-004 without superseding it. *(owner decisions of 2026-11-27, EP-12b, each the
+  recommended option)*
 
 ## UX & accessibility
 

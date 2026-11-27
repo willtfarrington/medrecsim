@@ -33,6 +33,13 @@ five subscores; **EP-12c**, the debrief data contract and the golden harness. Th
 notes under the R1 table carry the original brief's items. EP-14, EP-18 and EP-24 now depend
 on EP-12c.
 
+*(2026-11-27, EP-12b split at pickup, the owner's choice; D-ROAD-004.)* EP-12b proved about
+twice an M and became two M rows: **EP-12b**, the scoring frame with information seeking and
+discrepancy detection; **EP-12d**, action safety, uncertainty & escalation and documentation
+quality, placed before EP-12c (a row id takes one letter after its number, so table order, not
+the letter, sets the order). EP-12c now depends on EP-12d. The owner's rulings on the points
+D-SCOR-004 left open are **D-SCOR-005**.
+
 **Repository audit at planning time (2026-08-23):** public skeleton only — a two-line README,
 empty subdirectory READMEs, two commits, no license/CI/code. Everything below builds from zero.
 The repo is public during construction by decision (D-RISK-001); EP-0 lands the hygiene floor
@@ -93,8 +100,9 @@ manual (EP-19a, D-ROAD-004).
 | EP-11a | [Dependency refresh: Dependabot PRs #9 and #7 and the open alerts (D-ROAD-005)](EP-11a-dependency-refresh.md) | M | EP-8 | core | ☑ `05f782b` |
 | EP-11b | [Node 26 LTS: the pin, engines and pnpm without Corepack (D-ROAD-006)](EP-11b-node-26-lts.md) | M | EP-11a | core | ☑ `54e632e` |
 | EP-12a | [Signature gate, hint recording and the scoring rulings (D-WF-005, D-SCOR-004)](EP-12a-signature-gate-hints.md) | M | EP-11 | core | ☑ `8314aef` |
-| EP-12b | The five subscores, per D-SCOR-004 (D-SCOR-001…004, D-PED-001) | M | EP-12a | core | ☐ |
-| EP-12c | Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8) | M | EP-12b | core | ☐ |
+| EP-12b | [Scoring frame, information seeking and detection (D-SCOR-004, D-SCOR-005, D-PED-001)](EP-12b-subscores.md) | M | EP-12a | core | ☐ |
+| EP-12d | Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005) | M | EP-12b | core | ☐ |
+| EP-12c | Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8) | M | EP-12d | core | ☐ |
 | EP-13 | [Formulary wave 1](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
 | EP-14 | [Case C01 exemplar + review](EP-14-case-c01.md) | M | EP-12c, EP-13 | core | ☐ |
 | EP-15 | [App shell & accessibility skeleton](EP-15-app-shell.md) | M | EP-8, EP-10 | core | ☐ |
@@ -143,6 +151,37 @@ manual (EP-19a, D-ROAD-004).
   per discrepancy, accepted classifications first) is the session's technical call, to log in
   its brief. A learner cannot yet log an allergy-record discrepancy (a log entry needs a
   medication key): no exemplar discrepancy is one; record it for the post-EP-19 re-plan.
+- **EP-12d.** (Split from EP-12b at its pickup, 2026-11-27, the owner's choice; D-ROAD-004.) The
+  last three of the five subscores, inside the scoring frame EP-12b built, following
+  [appendices/clinical-model.md](appendices/clinical-model.md) §4 as **D-SCOR-004** (4)–(6) and
+  **D-SCOR-005** read it (scoring semantics are owner-only, D-EXEC-003: any further
+  implementation-forced deviation pauses for an owner ruling). From the original EP-12 brief,
+  verbatim: "c. Action safety: pattern-match vs accepted/partiallyAccepted/unsafe sets;
+  **unsafe never blocked in-sim** (D-SCOR-002), surfaced in debrief data with
+  mechanism-of-harm; authored default band for unlisted actions. d. Uncertainty & escalation:
+  required escalations met; **unnecessary escalation never penalized**; scored failures = false
+  certainty on an irreducible item, or an unresolved discrepancy with neither escalation nor
+  rationale; deferred-with-plan on a resolvable item = partial + pointer. e. Documentation
+  quality: required-field completeness + rationale-menu match." Tallies (D-SCOR-005 (3)): action
+  safety one; uncertainty & escalation three (required escalations, false certainty, resolvable
+  discrepancies); documentation two (completeness, rationale match). Acceptance: unit tests per
+  band (met/partial/not-met) for each item kind; EP-12b's property tests and no-composite test
+  walk every item the debrief returns, so they cover these subscores unchanged and stay green;
+  `main` runnable, CI green on both OSes. Out: the score UI (EP-18), the debrief data and the
+  golden harness (EP-12c). **From EP-12b:** the frame is `packages/engine/src/scoring/` —
+  `types.ts` (add the three subscores to `Subscores`, their item kinds to `ScoreItem`, their
+  codes to `REASON_CODES`; every subscore is `{group: {items, tally}}`), `tally.ts` (`groupOf`),
+  `matching.ts` (each authored discrepancy's matched entry, whether its classification is
+  accepted, its find; the resolvable-discrepancy and resolved-with-rationale items read it),
+  `information-seeking.ts` (`frozenOr`: an item whose subject is a discussion item is listed
+  `not-scored`; action-set entries carry `scoring` too) and `index.ts` (`scoreSession({reference,
+  state, log})`: add the evidence index for `visibleMedications` and for `byTime`, which compiles
+  to an absolute UTC instant — `minutesBetween(index.t0EpochMs, parseIsoToEpochMs(byTime))`).
+  "Resolvable" (D-SCOR-004 (5)) reads as no detectability path `irreducible` (TAXONOMY §3: an
+  irreducible path means no path in the case resolves the fact, never co-declared). An
+  action-set target may name only a discrepancy: take the medication from its `involves`. The
+  property and no-composite tests walk every group (`test-support/scoring.ts`); a new numeric
+  field needs its key allowed in `no-composite.test.ts`.
 - **EP-12c.** (Split from EP-12 at its pickup, 2026-11-27, the owner's choice; D-ROAD-004.) The
   debrief data contract and the golden harness ([appendices/clinical-model.md](appendices/clinical-model.md)
   §4 "Debrief data contract"; [appendices/architecture.md](appendices/architecture.md) §6). From
@@ -229,7 +268,8 @@ complete reviewed case roster (11 cases per the OQ-2 ruling) with the coverage m
 
 ## Critical path & parallelism
 
-Critical path: EP-0 → EP-1 → EP-8 → EP-9 (fed by EP-6 → EP-7) → EP-11 → EP-12a–c → EP-18 → EP-19
+Critical path: EP-0 → EP-1 → EP-8 → EP-9 (fed by EP-6 → EP-7) → EP-11 → EP-12a, EP-12b, EP-12d,
+EP-12c → EP-18 → EP-19
 (which also requires EP-13 → EP-14, the reviewed exemplar case), then
 EP-21/23/24 and the case wave → EP-35 → EP-36 → EP-38. Genuinely parallel lanes after EP-14:
 UI EPs (21–25), case EPs (26–32, mutually independent), and formulary/tooling (33–34). The

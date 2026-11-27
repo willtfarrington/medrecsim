@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: MIT
 /**
  * The API seam (architecture §2): the D-WF-004 gate behind canSign / sign (EP-12a; the gate's
- * own cases are in core/signature.test.ts) and the getDebrief stub that waits for EP-12b/12c.
+ * own cases are in core/signature.test.ts) and getDebrief, which yields the subscores after
+ * signature (EP-12b; their bands are in scoring/*.test.ts).
  */
 import { describe, expect, it } from 'vitest';
-import { createSession } from './session.ts';
+import { stableStringify } from './core/serialize.ts';
+import { createSession, restoreSession } from './session.ts';
 import { exemplarCase } from './test-support/exemplar.ts';
-import { APP_VERSION, codeOf, newSession, run } from './test-support/session.ts';
+import { APP_VERSION, codeOf, must, newSession, run } from './test-support/session.ts';
 
 describe('createSession seam', () => {
   it('exposes getState, getView, dispatch, canSign, sign, getDebrief, serialize (+ getLog, subscribe)', () => {
@@ -27,7 +29,7 @@ describe('createSession seam', () => {
     expect(s.caseId).toBe('c00-exemplar-scaffold');
   });
 
-  it('signs through the seam once the gate passes; getDebrief waits for EP-12b/12c', () => {
+  it('signs through the seam once the gate passes; getDebrief then yields the subscores', () => {
     const s = newSession();
     expect(s.getDebrief()).toEqual({
       available: false,
@@ -36,19 +38,66 @@ describe('createSession seam', () => {
     });
     expect(codeOf(s.dispatch({ type: 'sign' }))).toBe('sign-via-seam');
     // Nothing seen and nothing logged: D-WF-004 has nothing to refuse (no forced time-out,
-    // no minimum work — the subscores and the debrief show what was left unexamined).
+    // no minimum work — the subscores show what was left unexamined).
     expect(s.canSign()).toEqual({ ready: true, blocking: [] });
     expect(codeOf(s.sign())).toBe('ok');
     expect(s.getState().signedAtMinutes).toBe(0);
     expect(s.getLog()).toEqual([{ type: 'sign' }]);
-    expect(s.getDebrief()).toEqual({
-      available: false,
-      reason: 'not-implemented',
-      message: 'the subscores land at EP-12b and the debrief data at EP-12c',
+    const d = s.getDebrief();
+    if (!d.available) throw new Error('expected the subscores after signature');
+    const none = { met: 0, partiallyMet: 0, notMet: 0, counted: 0, notScored: 0 };
+    expect(d.subscores.informationSeeking.coverage.tally).toEqual({
+      ...none,
+      notMet: 2,
+      counted: 2,
     });
+    expect(d.subscores.informationSeeking.sufficiency.tally).toEqual({
+      ...none,
+      notMet: 2,
+      counted: 2,
+    });
+    expect(d.subscores.informationSeeking.prioritization.tally).toEqual(none);
+    expect(d.subscores.discrepancyDetection.standard.tally).toEqual({
+      ...none,
+      notMet: 2,
+      counted: 2,
+    });
+    expect(d.subscores.discrepancyDetection.critical.tally).toEqual(none);
+    expect(s.getDebrief()).toBe(d);
   });
 
-  it('a signed log (replayed) freezes the session and reports the debrief as pending', () => {
+  it('scores a replayed or restored log exactly as the session that wrote it', () => {
+    const s = newSession();
+    run(
+      s,
+      { type: 'open-source', sourceId: 'src-interview' },
+      { type: 'ask', treeId: 'dlg-patient', nodeId: 'q-open' },
+      {
+        type: 'action-list/set',
+        entry: {
+          medKey: 'rx:rx-placeholder-beta',
+          action: 'continue',
+          rationaleKey: 'rat-verified-two-sources',
+        },
+      },
+    );
+    must(s.sign());
+    const replayed = createSession({
+      case: exemplarCase(),
+      appVersion: APP_VERSION,
+      log: s.getLog(),
+    });
+    expect(stableStringify(replayed.getDebrief())).toBe(stableStringify(s.getDebrief()));
+    const restored = restoreSession({
+      case: exemplarCase(),
+      appVersion: APP_VERSION,
+      envelope: JSON.parse(JSON.stringify(s.serialize())),
+    });
+    if (restored.kind !== 'restored') throw new Error(restored.message);
+    expect(stableStringify(restored.session.getDebrief())).toBe(stableStringify(s.getDebrief()));
+  });
+
+  it('a signed log (replayed) freezes the session and yields the debrief', () => {
     const s = createSession({
       case: exemplarCase(),
       appVersion: APP_VERSION,
@@ -62,7 +111,7 @@ describe('createSession seam', () => {
     expect(codeOf(s.dispatch({ type: 'open-source', sourceId: 'src-ehr-list' }))).toBe(
       'session-signed',
     );
-    expect(s.getDebrief()).toMatchObject({ available: false, reason: 'not-implemented' });
+    expect(s.getDebrief()).toMatchObject({ available: true });
   });
 
   it('throws on a starting log that does not replay (restoreSession maps this to a discard)', () => {

@@ -222,6 +222,12 @@ number**; all weights are ordinal-tier lookups, never arithmetic on numbers.
 > partial credit against D-PED-001's "never score-subtracting", and the share of §4.4's failures
 > that the signature gate refuses before scoring. The rules are **D-SCOR-004** and **D-WF-005**
 > in [../../DECISIONS.md](../../DECISIONS.md); EP-12b implements them. The text above stands.
+>
+> **Addendum (2026-11-27, EP-12b).** Implementing D-SCOR-004 left three points the owner then
+> ruled as **D-SCOR-005**: which critical units count for prioritization when a discrepancy has
+> alternative paths, that an escalation is never the "low-yield access first" of §4.1 (so §4.4's
+> unnecessary escalation is never penalized), and one tally per display tier and per item kind,
+> never added together. EP-12b and EP-12d implement them. The text above stands.
 
 ### Hint rendering (D-PED-001; EP-25)
 
