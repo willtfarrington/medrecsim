@@ -4,7 +4,7 @@ title: "Scoring frame, information seeking and detection (EP-12b split at pickup
 size: M
 model: claude-opus-5-5
 effort: max
-status: in progress
+status: done
 ---
 
 # EP-12b — Scoring frame, information seeking and detection
@@ -172,8 +172,9 @@ the changed files, and what the next row inherits.
 none.
 
 > **Completion note (2026-11-27; claude-opus-5-5/max, as launched — the VS Code panel's own
-> setting is not readable from inside the session; working time from about 12:25 to the
-> done-hash commit, the owner's two rounds of answers and the hosted run included).**
+> setting is not readable from inside the session; about 60 minutes of working time, 12:25 to
+> the done-hash commit at about 13:24 EST, the owner's two rounds of answers and the hosted run
+> included).**
 >
 > **What was done.** EP-12b proved about twice an M at pickup and was split on the owner's word:
 > this brief built the scoring frame and the first two subscores, and **EP-12d** (action safety,
@@ -185,7 +186,8 @@ none.
 > D-SCOR-005, with a pointer addendum under clinical-model §4; EP-12d's brief note carries the
 > original brief's items (c)–(e) verbatim. `pnpm verify` passes under Node 26.13.1 (27 files,
 > 281 tests — 42 new, three 300-session properties among them — 35 negative fixtures,
-> 15,281 B gz, all checks). The escalation property fails, as it should, when an escalation's
+> 15,281 B gz, all checks), and hosted CI on the scratch branch (run 46048574370 at `3fd8970`)
+> is green on both lanes. The escalation property fails, as it should, when an escalation's
 > answer is let count as a low-yield read (checked by a temporary mutation). Full record:
 > [docs/handoffs/EP-12b.md](../docs/handoffs/EP-12b.md).
 >
@@ -198,10 +200,10 @@ none.
 > | 3 | An escalation as the "low-yield access first" | Never as low-yield (recommended) | D-SCOR-005 (2) |
 > | 4 | Tallies and "no cross-tier arithmetic" | One tally per tier and per kind (recommended) | D-SCOR-005 (3) |
 > | 5 | CHANGELOG wording (shown in full) | Intro clause + one Added bullet (recommended) | Added |
-> | 6 | Hosted CI before the owner's push | Push the commit to `scratch/ep-12b` (recommended) | See the handoff's "Hosted CI" |
+> | 6 | Hosted CI before the owner's push | Push the commit to `scratch/ep-12b` (recommended) | run 46048574370 at `3fd8970`: `build-test` ubuntu and windows green (25 steps each); the branch deleted |
 >
-> Commits run under the autopilot (crw D-22): the EP-12b commit (the roadmap row's done hash),
-> then the done-hash commit; the push of `main` is the owner's.
+> Commits run under the autopilot (crw D-22): the EP-12b commit `3fd8970` (the roadmap row's
+> done hash), then the done-hash commit; the push of `main` is the owner's.
 >
 > **Routine choices** (logged in the handoff): accessed and read per ref kind, refs matched as
 > strings (no zod in the engine runtime); per-medication matching, accepted classifications

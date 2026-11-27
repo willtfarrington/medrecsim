@@ -2,8 +2,8 @@
 
 **Status:** complete — four owner decisions at pickup and two at close, 2026-11-27 (see "Owner
 decisions"); the push of `main` is the owner's · **Date:** 2026-11-27 · **Brief:**
-roadmap/EP-12b-subscores.md · **Commits:** the EP-12b commit (the roadmap row's done hash) and
-the done-hash commit.
+roadmap/EP-12b-subscores.md · **Commits:** `3fd8970` (the EP-12b commit; the roadmap row's
+done hash) and the done-hash commit, which records the hosted run below.
 
 ## Completed scope
 
@@ -107,7 +107,18 @@ Commits run under the autopilot (crw D-22); the push of `main` is the owner's.
 
 ## Hosted CI
 
-*(filled at close)*
+On the owner's word (decision 6), `3fd8970` was pushed to `scratch/ep-12b` (CI runs on
+`scratch/**` pushes) and `main` was not pushed. Run **46048574370** at `3fd8970`, conclusion
+success:
+
+| Job | Result |
+|---|---|
+| `build-test (ubuntu-latest)` | success, 25 steps: Node 26.13.1 (tool cache); pnpm 11.25.0 downloaded, SHA-512 matching `packageManager`, first on PATH; 27 files, 281 tests; 35 negative fixtures rejected by name; 15,281 B gz = 5.0 %; layer separation PASS |
+| `build-test (windows-latest)` | success, 25 steps: Node 26.13.1 (downloaded); the same lines |
+| `dco`, `dependency-review` | skipped by design (pull-request events only) |
+
+The remote branch was deleted afterwards (`git ls-remote` shows no `scratch/ep-12b`). The
+owner's push of `main` runs Pages on the same tree, expected green as here.
 
 ## Changed files
 
