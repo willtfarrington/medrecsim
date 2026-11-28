@@ -461,6 +461,22 @@ ROAD planning process.
   or stay on Node 24 with a second install beside Node 26 on the machine. A scope addition under
   D-RISK-002, made by the owner; D-ROAD-005 stands, EP-12 now following EP-11b. *(owner
   decision of 2026-11-26, EP-11a)*
+- **D-ROAD-007** (2026-11-27) — The move to pnpm 12 before EP-12c. OT-1 (EP-12d) put this PC's
+  global pnpm to the owner: `%APPDATA%\npm` has held pnpm 12.23.0 since 2026-11-27 14:27 (what
+  installed it is unchecked; its files match the registry's 12.23.0 packages by SHA-512), while
+  the project pins 11.25.0 with `pmOnFail: error`, so `pnpm` stops with
+  `ERR_PNPM_BAD_PM_VERSION` in `medrecsim/`. The owner keeps pnpm 12. A new R1 row, **EP-11c**
+  (M, depends on EP-11b, core), placed after EP-12d and before EP-12c, moves the project to a
+  pnpm 12 release, locally and in CI. pnpm 12 runs as a native binary shipped in per-platform
+  npm packages that neither `scripts/provision-pnpm.mjs` nor the `packageManager` hash covers,
+  so the row reworks the provisioning, chosen with the owner at its pickup, so that what runs is
+  still checked against hashes the repository pins (DEPENDENCY-POLICY §5.4, §8). It brings
+  forward, for pnpm alone, the major EP-11b left to EP-19's tool-binary reverification. Until
+  it lands, sessions install 11.25.0 into their scratch folder with the project's script.
+  *Alternatives:* restore 11.25.0 on the PC (OT-1's other option); EP-11c after EP-12c, or just
+  before EP-19 beside §8's reverification (both put to the owner). A scope addition under
+  D-RISK-002, made by the owner; D-ROAD-005 and D-ROAD-006 stand. *(owner decisions of
+  2026-11-27: OT-1, keep pnpm 12; EP-11c's place, next)*
 
 ## Roadmap-integration rulings (owner decisions, 2026-08-23)
 

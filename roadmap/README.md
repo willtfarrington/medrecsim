@@ -40,6 +40,11 @@ quality, placed before EP-12c (a row id takes one letter after its number, so ta
 the letter, sets the order). EP-12c now depends on EP-12d. The owner's rulings on the points
 D-SCOR-004 left open are **D-SCOR-005**.
 
+*(2026-11-27, OT-1, the owner's choice; D-ROAD-007.)* **EP-11c**, the move to pnpm 12, now
+comes before EP-12c, after EP-12d in the table: the owner keeps pnpm 12 as this PC's global
+pnpm, where the project's pin (11.25.0 with `pmOnFail: error`) does not run without a scratch
+install.
+
 **Repository audit at planning time (2026-08-23):** public skeleton only — a two-line README,
 empty subdirectory READMEs, two commits, no license/CI/code. Everything below builds from zero.
 The repo is public during construction by decision (D-RISK-001); EP-0 lands the hygiene floor
@@ -102,6 +107,7 @@ manual (EP-19a, D-ROAD-004).
 | EP-12a | [Signature gate, hint recording and the scoring rulings (D-WF-005, D-SCOR-004)](EP-12a-signature-gate-hints.md) | M | EP-11 | core | ☑ `8314aef` |
 | EP-12b | [Scoring frame, information seeking and detection (D-SCOR-004, D-SCOR-005, D-PED-001)](EP-12b-subscores.md) | M | EP-12a | core | ☑ `3fd8970` |
 | EP-12d | [Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005, D-SCOR-006)](EP-12d-safety-uncertainty-documentation.md) | M | EP-12b | core | ☑ `48e84c8` |
+| EP-11c | pnpm 12: the pin, its provisioning and the PC's pnpm (D-ROAD-007) | M | EP-11b | core | ☐ |
 | EP-12c | Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8) | M | EP-12d | core | ☐ |
 | EP-13 | [Formulary wave 1](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
 | EP-14 | [Case C01 exemplar + review](EP-14-case-c01.md) | M | EP-12c, EP-13 | core | ☐ |
@@ -151,6 +157,55 @@ manual (EP-19a, D-ROAD-004).
   per discrepancy, accepted classifications first) is the session's technical call, to log in
   its brief. A learner cannot yet log an allergy-record discrepancy (a log entry needs a
   medication key): no exemplar discrepancy is one; record it for the post-EP-19 re-plan.
+- **EP-11c.** (Added 2026-11-27 from OT-1, the owner's choice; D-ROAD-007.) Move the project
+  from pnpm 11.25.0 to a pnpm 12 release, locally and in CI, keeping what EP-11b built: the
+  version and hash in `package.json#packageManager` as the one source of truth, nothing run
+  unless it matches a hash the repository pins (DEPENDENCY-POLICY §5.4, §8), and pnpm refusing
+  any other version. The owner keeps pnpm 12 on this PC: `%APPDATA%\npm` has held 12.23.0 since
+  2026-11-27 14:27, installed with its scripts run (what installed it is unchecked; its
+  `pnpm.exe`, `install.js` and `native-binary.mjs` match the registry's 12.23.0 packages by
+  SHA-512, checked 2026-11-27). **Checked at planning** (2026-11-27; the registry and the
+  12.23.0 tarballs, read in scratch, nothing run): pnpm 12 is a native (Rust) CLI. The `pnpm`
+  package is a wrapper whose binary (54 MB on win32-x64) comes from one of 16 optional
+  dependencies, `@pnpm/exe.<os>-<arch>`; its `preinstall` and `postinstall` (`install.js`)
+  hard-link the binary over the bins and, on Windows, regenerate npm's shims. Installed with
+  scripts ignored, as `scripts/provision-pnpm.mjs` installs, the bins stay shebang-less `sh`
+  placeholders that reach pnpm through Node where a shell runs them, which by the wrapper's own
+  comment Windows cannot (not tried); a placeholder that finds no platform package downloads a
+  binary at first use, by its comment verified with registry signing keys, not against the pin.
+  The `+sha512` in `packageManager` covers the wrapper alone: npm fetches the binary's package
+  against the registry's integrity, which no hash here pins. pnpm 12.0.0 fails a command on a
+  `pnpm-workspace.yaml` setting it does not recognise once the pin is satisfied
+  (`ERR_PNPM_UNRECOGNIZED_WORKSPACE_SETTINGS`) and widens `engineStrict` to regular dependencies
+  under an optional subtree; the 12.x changelog still names all six of ours
+  (`minimumReleaseAge`, `allowBuilds`, `ignoreScripts`, `engineStrict`, `saveExact`,
+  `pmOnFail`), and by its notes frozen installs read existing lockfiles unchanged. `latest` was
+  12.23.0 (2026-11-22) and `next-12` 12.24.0 (2026-11-26); pnpm 11 is still maintained
+  (11.29.0). **In scope:** the survey at pickup (the current 12.x, advisories, provenance); a
+  trial in a scratch worktree (the six settings, `engineStrict` on the root and on a locked
+  dependency, `pmOnFail: error` against a mismatched pin, a frozen install, whether and how the
+  lockfile changes, `pnpm verify`); the provisioning for a native pnpm, chosen with the owner —
+  for example the script also checking the host's `@pnpm/exe.<target>` tarball against hashes
+  kept in the repository (at least win32-x64 and linux-x64: this PC and both CI lanes) and
+  placing the binary itself, the verified tarballs installed with the wrapper's own script
+  allowed, or an npm lockfile pinning the wrapper and its binaries; whether pnpm 12's own
+  version switch checks the pin, which pnpm 11's did not (EP-11b), tested, not assumed; the
+  exact 12.x, and whether `pmOnFail: error` stays, since an exact pin stops `pnpm` again
+  whenever the PC's pnpm moves, as it did on 2026-11-27; this PC's pnpm matched to the pin by
+  the chosen route, on the owner's word; `ci.yml`'s provisioning step; DEPENDENCY-POLICY §5, §8
+  (EP-19 still reverifies) and §11, an ADR-4 addendum, SECURITY-BASELINE rows C2 and C3, both
+  READMEs, the comments in `pnpm-workspace.yaml` and the script, a CHANGELOG line on the
+  owner's word, and a `docs/manual-changes.md` section if the local start steps change.
+  **Acceptance:** `pnpm --version` equals the pin in PowerShell and Git Bash on this PC; the
+  provisioning refuses a tampered wrapper or binary, installing nothing; a frozen install
+  passes, any lockfile change reviewed; `pnpm verify` green under Node 26.13.1; hosted CI green
+  on both lanes (a scratch branch on the owner's word); no current document names pnpm 11 as
+  the toolchain. **Out:** a Node move; the experimental `v13` lockfile; pnpm 12's new features
+  (`globalShims`, `permissions`, `trustPolicy`) unless the move needs one; other tool binaries
+  (EP-19). Hand on to devenv what changes on the PC. Until EP-11c lands, a session installs
+  11.25.0 into its scratch folder (`node scripts/provision-pnpm.mjs --prefix <folder>`, that
+  folder first on PATH in every shell call), as EP-12d did. A trial showing more than an M
+  splits the row at pickup: the trial with the owner's choice, then the move.
 - **EP-12c.** (Split from EP-12 at its pickup, 2026-11-27, the owner's choice; D-ROAD-004.) The
   debrief data contract and the golden harness ([appendices/clinical-model.md](appendices/clinical-model.md)
   §4 "Debrief data contract"; [appendices/architecture.md](appendices/architecture.md) §6). From
@@ -181,7 +236,7 @@ manual (EP-19a, D-ROAD-004).
   debrief data joins those by entry id (D-RISK-003). The properties' base variant makes the
   pharmacy escalation required with a `byTime` (T0+30m), and `test-support/scoring.ts` has
   action shorthands for scripts (`open`, `ask`, `escalate`, `actionLine`, `historyLine`,
-  `scoredAfter`, `atT0Plus`). Local `pnpm` needs the pinned 11.25.0 (OT-1).
+  `scoredAfter`, `atT0Plus`). EP-11c moves local and CI `pnpm` to 12 before it (D-ROAD-007).
 - **EP-19a.** (Added 2026-11-25 at the sweep, the owner's choice; D-ROAD-004.) Replace the stub
   [docs/manual.md](../docs/manual.md) with the first manual, describing v0.1 in the outline the
   stub holds: what it does; install and start; a chapter per surface v0.1 ships (by this table:
