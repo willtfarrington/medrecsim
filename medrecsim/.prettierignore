@@ -5,3 +5,6 @@ pnpm-lock.yaml
 # Generated artifacts: JSON Schema export (ADR-2 drift-checked byte-for-byte) and compiled content chunks (ADR-3).
 packages/schema/json-schema
 packages/app/src/content/generated
+# Golden snapshots (EP-12c): written byte-for-byte by the harness's stable serializer and
+# compared as text; `pnpm run golden --update` rewrites them, never a formatter.
+tests/golden/**/*.snapshot.json

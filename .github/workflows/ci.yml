@@ -61,6 +61,7 @@ jobs:
 
       # ---- stage 1: install (frozen lockfile; lifecycle scripts ignored) ----
       - name: Install
+        id: install
         run: pnpm install --frozen-lockfile
 
       # ---- stage 2: lint / format (includes the engine determinism rule) ----
@@ -88,7 +89,16 @@ jobs:
       - name: Content compile (YAML → JSON chunks, ADR-3)
         run: pnpm run content:compile
 
-      # ---- stage 6 (slot, EP-12c): golden harness ----
+      # ---- stage 6: golden harness (EP-12c; D-QA-001, architecture §6) ----
+      #   Authored action scripts replayed to committed snapshots (medrecsim/tests/golden/); CI
+      #   never writes one. It runs whenever install succeeded, even after an earlier stage
+      #   failed, so a scoring change shows its snapshot diff in the same run. An update
+      #   (`pnpm run golden --update`) is a scoring-semantics change: the pull-request template's
+      #   golden flag and the owner's review (OQ-8).
+      - name: Golden harness (snapshot updates need the owner's review, OQ-8)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run golden
+
       # ---- stage 7 (slot, EP-15): component tests (currently folded into stage 4) ----
 
       # ---- stage 8: build + bundle budget (≤ 300 KB gz initial JS, D-ARCH-007) + invariants ----

@@ -252,6 +252,13 @@ timestamps (D-MED-002) to derive the what-was-knowable-when timeline: the
 **earliest-knowable / accessed / logged** triple per discrepancy is the overlay spine. The whole
 contract is pinned by golden-case snapshots (see [architecture.md](architecture.md)).
 
+> **Addendum (2026-11-28, EP-12c).** The owner ruled on what "earliest-knowable" means: the
+> first simulated minute at which every evidence unit of one detectability path was within the
+> learner's reach, access costs and unlock order not counted; the dual timestamps travel beside
+> the triple for display. The rule is **D-PED-003** in [../../DECISIONS.md](../../DECISIONS.md);
+> EP-12c implements it with the event log and its joins (engine `src/debrief/`) and the golden
+> harness (`medrecsim/tests/golden/`). The text above stands.
+
 ## 5. Clinical self-review checklist — outline (D-CLIN-001, D-GOV-001; EP-6)
 
 Twelve sections; executing it and committing the signed public record is part of every case EP's

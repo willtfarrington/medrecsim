@@ -45,9 +45,12 @@ Closes #
 
 ## Golden snapshots (owner review required if checked)
 
-- [ ] This pull request **updates golden-case snapshots**. I have explained below why the
-      change in engine behavior is intended. (Snapshot updates are merged only after owner
-      review.)
+- [ ] This pull request **updates golden-case snapshots** (the
+      `*.snapshot.json` files under `medrecsim/tests/golden/`,
+      rewritten with `pnpm run golden --update`). I have explained
+      below which scoring or debrief behavior changes and why it is
+      intended. A snapshot update is a scoring-semantics change and
+      is merged only after the owner's review.
 
 ## Verification
 

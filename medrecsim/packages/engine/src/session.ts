@@ -9,7 +9,7 @@
  * including the reference layer, but `getView()` is computed by a module that cannot name a
  * reference type. `canSign` and `sign` apply the D-WF-004 gate (EP-12a, `core/signature.ts`);
  * `getDebrief` is the only post-signature accessor: the five subscores (`scoring/`, EP-12b and
- * EP-12d) and, from EP-12c, the debrief data.
+ * EP-12d) and the debrief data (`debrief/`, EP-12c).
  */
 import { SCHEMA_VERSION } from '@medrecsim/schema/version';
 import type { LearnerAction } from './core/actions.ts';
@@ -22,18 +22,24 @@ import { ALREADY_SIGNED, checkSignature, type SignatureCheck } from './core/sign
 import { ENGINE_STATE_VERSION, initialState, type SessionState } from './core/state.ts';
 import { projectView, type LearnerMenus, type SessionView } from './core/view.ts';
 import type { CompiledCase } from './case-loader.ts';
+import { buildDebrief } from './debrief/index.ts';
+import type { DebriefData } from './debrief/types.ts';
 import { scoreSession } from './scoring/index.ts';
 import type { Subscores } from './scoring/types.ts';
 
 export type { SignatureBlock, SignatureBlockCode, SignatureCheck } from './core/signature.ts';
 
 /**
- * What the case yields after signature (D-SCOR-001, D-PED-002): the subscores now; EP-12c adds
- * the debrief data beside them. Before signature it says why not.
+ * What the case yields after signature (D-SCOR-001, D-PED-002): the five subscores and, beside
+ * them, the debrief data EP-24 renders (EP-12c). Before signature it says why not.
  */
 export type DebriefResult =
   | { readonly available: false; readonly reason: 'not-signed'; readonly message: string }
-  | { readonly available: true; readonly subscores: Subscores };
+  | {
+      readonly available: true;
+      readonly subscores: Subscores;
+      readonly debrief: DebriefData;
+    };
 
 export interface Session {
   readonly caseId: string;
@@ -129,7 +135,8 @@ export function createSession(options: CreateSessionOptions): Session {
       // of it serves every later call.
       if (debriefCache === null || debriefCache.state !== state) {
         const subscores = scoreSession({ reference: compiled.reference, index, state, log });
-        debriefCache = { state, debrief: { available: true, subscores } };
+        const debrief = buildDebrief({ compiled, index, ctx, state, log });
+        debriefCache = { state, debrief: { available: true, subscores, debrief } };
       }
       return debriefCache.debrief;
     },

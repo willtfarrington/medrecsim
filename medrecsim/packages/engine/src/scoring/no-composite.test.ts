@@ -2,10 +2,11 @@
 /**
  * No composite score is derivable from the public API (D-SCOR-001; D-SCOR-005 (3); EP-12b
  * acceptance). Over a spread of signed sessions the debrief names no key a composite would wear,
- * carries numbers only as group counts, simulated minutes and path positions (no weight on any
- * item), keeps every group's tally a plain count of its own items, and never counts across
- * groups, tiers or subscores. A consumer can still add counts up; what the test proves is that
- * the engine hands out nothing to weight them with and no total of its own.
+ * carries numbers only as group counts, simulated minutes (instants and durations), log
+ * positions, attempt numbers and path positions (no weight on any item), keeps every group's
+ * tally a plain count of its own items, and never counts across groups, tiers or subscores. A
+ * consumer can still add counts up; what the test proves is that the engine hands out nothing to
+ * weight them with and no total of its own. The debrief data (EP-12c) is walked too.
  */
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
@@ -58,6 +59,10 @@ const DENIED_WORDS = new Set([
   'rating',
 ]);
 const COUNT_KEYS = new Set(['met', 'partiallyMet', 'notMet', 'counted', 'notScored']);
+/** Positions, not quantities: a path's index, an action's log position, a call's attempt. */
+const POSITION_KEYS = new Set(['pathIndex', 'seq', 'attempt']);
+/** A working-history line describes the pre-admission state: never after T0 (D-MED-002). */
+const PRE_T0_KEYS = new Set(['asOfMinutes']);
 
 /** `firstLowYieldAtMinutes` → first, low, yield, at, minutes; `REASON_CODES` → reason, codes. */
 function words(name: string): string[] {
@@ -137,26 +142,30 @@ describe('no composite score is derivable from the public API (D-SCOR-001)', () 
     expect(debriefs.length).toBeGreaterThan(20);
   });
 
-  it('names no key a composite would wear, and carries numbers only as counts, minutes and path positions', () => {
+  it('names no key a composite would wear, and carries numbers only as counts, minutes and positions', () => {
+    let numbers = 0;
     for (const d of debriefs) {
       walk(d, [], (path, value) => {
         const key = path[path.length - 1];
         if (key === undefined || /^\d+$/.test(key)) return;
         for (const w of words(key)) expect(DENIED_WORDS.has(w), path.join('.')).toBe(false);
         if (typeof value === 'number') {
-          expect(Number.isInteger(value) && value >= 0, path.join('.')).toBe(true);
+          numbers++;
+          expect(Number.isInteger(value), path.join('.')).toBe(true);
+          expect(PRE_T0_KEYS.has(key) ? value <= 0 : value >= 0, path.join('.')).toBe(true);
           expect(
-            COUNT_KEYS.has(key) || key === 'pathIndex' || key.endsWith('AtMinutes'),
+            COUNT_KEYS.has(key) || POSITION_KEYS.has(key) || key.endsWith('Minutes'),
             `a number at ${path.join('.')}`,
           ).toBe(true);
         }
       });
     }
+    expect(numbers).toBeGreaterThan(0);
   });
 
   it('gives each subscore named groups of items with their own tally, and nothing above them', () => {
     for (const d of debriefs) {
-      expect(Object.keys(d)).toEqual(['available', 'subscores']);
+      expect(Object.keys(d)).toEqual(['available', 'subscores', 'debrief']);
       if (!d.available) continue;
       for (const subscore of Object.values(d.subscores)) {
         for (const group of Object.values(subscore as Record<string, unknown>)) {

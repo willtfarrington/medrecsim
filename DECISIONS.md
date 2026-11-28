@@ -145,6 +145,25 @@ ROAD planning process.
 - **D-PED-002** — Evidence-timeline debrief is the centerpiece: what-was-knowable-when timeline,
   learner path vs reference overlay, per-discrepancy reveal cards (classification, ordinals,
   mechanism, cited teaching note), uncertainty rationale, targeted-replay pointers.
+- **D-PED-003** (2026-11-28) — What the debrief's "earliest-knowable" means (ruled at EP-12c,
+  which implements it). The clinical-model §4 debrief data contract gives each discrepancy an
+  (earliest-knowable, accessed, logged) triple, the overlay spine, and leaves the first open. A
+  discrepancy is knowable from the first simulated minute at which every evidence unit of one of
+  its detectability paths was within the learner's reach: a source from T0, or from its authored
+  `availableFrom` when time-gated; a question, an artifact or a with-source claim from when its
+  source is; an on-reveal claim from the earliest unit that reveals it; an escalation channel's
+  answer from the earliest it could arrive (a call at T0 plus the authored latency when the
+  channel is open then, otherwise its next opening plus the latency, or the authored voicemail
+  callback, whichever is sooner). Access costs and question unlock order are not counted, so
+  even the fastest learner reaches a path a few minutes after it became knowable; a path the
+  taxonomy marks `irreducible` is never knowable. A claim's event and documentation times
+  (D-MED-002) travel beside the triple for display and place nothing. "Accessed" is the first
+  minute the learner had accessed every unit of one path; "logged" is the first
+  discrepancy-log entry that stands for the discrepancy. *Alternatives put to the owner:* the
+  fastest possible path (access costs, unlock order, time gates and latency counted, so a
+  perfect learner shows no gap); within reach, with a claim also not knowable before its
+  documentation time. Extends D-PED-002 without superseding it. *(owner decision of 2026-11-28,
+  EP-12c, the recommended option)*
 - **D-SCOR-001** — Five transparent subscores, no composite number: information seeking &
   prioritization; discrepancy detection (urgency/harm-weighted); action safety; uncertainty &
   escalation handling; documentation quality. Ordinal severity/reversibility/time-to-harm labels;
@@ -461,6 +480,10 @@ ROAD planning process.
   or stay on Node 24 with a second install beside Node 26 on the machine. A scope addition under
   D-RISK-002, made by the owner; D-ROAD-005 stands, EP-12 now following EP-11b. *(owner
   decision of 2026-11-26, EP-11a)*
+  *Addendum (2026-11-28, EP-12c, the owner's choice; from devenv's IN-3):* the dates above are
+  corrected by UniGetUI's operation history: winget moved this PC from Node 24.22.1 to 26.13.0
+  on 2026-10-29, when Corepack went, and to 26.13.1 on 2026-11-12, not on 2026-11-10 as EP-11a
+  recorded. The decision is unchanged.
 - **D-ROAD-007** (2026-11-27) — The move to pnpm 12 before EP-12c. OT-1 (EP-12d) put this PC's
   global pnpm to the owner: `%APPDATA%\npm` has held pnpm 12.23.0 since 2026-11-27 14:27 (what
   installed it is unchecked; its files match the registry's 12.23.0 packages by SHA-512), while

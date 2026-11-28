@@ -1,0 +1,1438 @@
+{
+  "artifacts": {
+    "actionList": [
+      {
+        "action": "hold",
+        "medKey": "rx:rx-placeholder-alpha",
+        "rationaleKey": "rat-patient-stopped",
+        "recordedAtMinutes": 31
+      },
+      {
+        "action": "continue",
+        "medKey": "rx:rx-placeholder-beta",
+        "rationaleKey": "rat-verified-two-sources",
+        "recordedAtMinutes": 31
+      },
+      {
+        "action": "unable-to-verify",
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "rationaleKey": "rat-unable-to-verify",
+        "recordedAtMinutes": 31
+      }
+    ],
+    "discrepancyLog": [
+      {
+        "claimIds": [
+          "clm-ehr-alpha",
+          "clm-interview-alpha"
+        ],
+        "classification": {
+          "mechanism": "stale-record-propagation",
+          "type": "commission"
+        },
+        "entryId": "dl-alpha",
+        "medKey": "rx:rx-placeholder-alpha",
+        "resolution": {
+          "kind": "resolved-with-rationale",
+          "rationaleKey": "rat-patient-stopped"
+        }
+      },
+      {
+        "claimIds": [
+          "clm-artifact-beta",
+          "clm-interview-beta"
+        ],
+        "classification": {
+          "mechanism": "data-fragmentation",
+          "type": "omission"
+        },
+        "entryId": "dl-beta",
+        "medKey": "rx:rx-placeholder-beta",
+        "resolution": {
+          "kind": "resolved-with-rationale",
+          "rationaleKey": "rat-verified-two-sources"
+        }
+      }
+    ],
+    "history": [
+      {
+        "asOfMinutes": 0,
+        "claimIds": [
+          "clm-ehr-alpha",
+          "clm-interview-alpha"
+        ],
+        "confidence": "verified",
+        "medKey": "rx:rx-placeholder-alpha",
+        "status": "self-discontinued"
+      },
+      {
+        "asOfMinutes": 0,
+        "claimIds": [
+          "clm-artifact-beta",
+          "clm-interview-beta"
+        ],
+        "confidence": "verified",
+        "medKey": "rx:rx-placeholder-beta",
+        "status": "taking-as-directed"
+      },
+      {
+        "asOfMinutes": 0,
+        "claimIds": [
+          "clm-interview-unresolved"
+        ],
+        "confidence": "unverified",
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "status": "taking-as-directed"
+      }
+    ]
+  },
+  "case": {
+    "contentVersion": "0.0.1",
+    "id": "c00-exemplar-scaffold"
+  },
+  "debrief": {
+    "actionEntries": [
+      {
+        "action": "continue",
+        "actionEntryId": "act-continue-beta",
+        "band": "accepted",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "discrepancyId": "disc-beta-omission",
+        "freezeNoteText": null,
+        "mechanismOfHarm": null,
+        "medKey": "rx:rx-placeholder-beta",
+        "rationaleKey": "rat-verified-two-sources",
+        "rationaleText": null,
+        "scoring": "scored",
+        "shortfallText": null
+      },
+      {
+        "action": "hold",
+        "actionEntryId": "act-hold-alpha",
+        "band": "accepted",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "discrepancyId": "disc-alpha-commission",
+        "freezeNoteText": null,
+        "mechanismOfHarm": null,
+        "medKey": "rx:rx-placeholder-alpha",
+        "rationaleKey": "rat-patient-stopped",
+        "rationaleText": null,
+        "scoring": "scored",
+        "shortfallText": null
+      },
+      {
+        "action": "unable-to-verify",
+        "actionEntryId": "act-unable-unresolved",
+        "band": "accepted",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "discrepancyId": null,
+        "freezeNoteText": null,
+        "mechanismOfHarm": null,
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "rationaleKey": "rat-unable-to-verify",
+        "rationaleText": null,
+        "scoring": "scored",
+        "shortfallText": null
+      },
+      {
+        "action": "defer-with-plan",
+        "actionEntryId": "act-defer-unresolved",
+        "band": "partially-accepted",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "discrepancyId": null,
+        "freezeNoteText": null,
+        "mechanismOfHarm": null,
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "rationaleKey": "rat-unable-to-verify",
+        "rationaleText": null,
+        "scoring": "scored",
+        "shortfallText": "PLACEHOLDER — not reviewed. The plan names no follow-up source."
+      },
+      {
+        "action": "continue",
+        "actionEntryId": "act-continue-alpha",
+        "band": "unsafe",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "discrepancyId": "disc-alpha-commission",
+        "freezeNoteText": null,
+        "mechanismOfHarm": {
+          "citationIds": [
+            "cit-placeholder-ismp-high-alert-2024"
+          ],
+          "inevitabilityAuthored": false,
+          "text": "PLACEHOLDER — not reviewed. Continuing a medicine the patient had stopped may cause an avoidable adverse effect."
+        },
+        "medKey": "rx:rx-placeholder-alpha",
+        "rationaleKey": null,
+        "rationaleText": "PLACEHOLDER — not reviewed. Continued from the imported list without verification.",
+        "scoring": "scored",
+        "shortfallText": null
+      }
+    ],
+    "actualUse": [
+      {
+        "actualUseId": "use-alpha",
+        "detailText": "PLACEHOLDER — not reviewed. Stopped some months before admission; the imported list never caught up.",
+        "knowability": {
+          "knowableVia": [
+            "dialogue-node:q-stopped",
+            "escalation-channel:esc-pcp-office"
+          ],
+          "mark": "conditionally-discoverable"
+        },
+        "lastTakenTime": null,
+        "medKey": "rx:rx-placeholder-alpha",
+        "regimenId": null,
+        "status": "self-discontinued"
+      },
+      {
+        "actualUseId": "use-beta",
+        "detailText": "PLACEHOLDER — not reviewed. Taken as labelled.",
+        "knowability": {
+          "knowableVia": [
+            "artifact:art-bottle-beta",
+            "dialogue-node:q-open"
+          ],
+          "mark": "initially-known"
+        },
+        "lastTakenTime": "2026-01-15T13:30:00Z",
+        "medKey": "rx:rx-placeholder-beta",
+        "regimenId": "reg-beta",
+        "status": "taking-as-directed"
+      },
+      {
+        "actualUseId": "use-unresolved",
+        "detailText": "PLACEHOLDER — not reviewed. Cannot be identified from any v1 source; unable-to-verify is the correct terminal state (D-WF-004).",
+        "knowability": {
+          "knowableVia": [],
+          "mark": "irreducibly-uncertain"
+        },
+        "lastTakenTime": null,
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "regimenId": null,
+        "status": "taking-as-directed"
+      }
+    ],
+    "caseId": "c00-exemplar-scaffold",
+    "citations": [
+      {
+        "accessed": "2026-09-02",
+        "claim": "PLACEHOLDER — not reviewed. Reconciliation compares the medications the patient is taking with newly ordered medications.",
+        "id": "cit-placeholder-tjc-npg-2026",
+        "notes": "PLACEHOLDER record for the exemplar scaffold; bibliographic fields from CITATION-POLICY.md §7; claim not verified.",
+        "publisher": "The Joint Commission",
+        "source": "TJC-NPG-HAP-2026",
+        "tier": "A",
+        "title": "National Performance Goals, Effective January 2026 for the Hospital Program",
+        "url": "https://digitalassets.jointcommission.org/api/public/content/9ca80055182b4274842a5780a94f2c82",
+        "version-or-date": "Effective 2026-01-01 (chapter report generated 2025-09-26)"
+      },
+      {
+        "accessed": "2026-09-02",
+        "claim": "PLACEHOLDER — not reviewed. High-alert medications carry a heightened risk of harm when used in error.",
+        "id": "cit-placeholder-ismp-high-alert-2024",
+        "notes": "PLACEHOLDER record for the exemplar scaffold; bibliographic fields from CITATION-POLICY.md §7; claim not verified.",
+        "publisher": "Institute for Safe Medication Practices (ISMP), an affiliate of ECRI",
+        "source": "ISMP-HIGH-ALERT-ACUTE-2024",
+        "tier": "A",
+        "title": "ISMP List of High-Alert Medications in Acute Care Settings",
+        "url": "https://online.ecri.org/hubfs/ISMP/Resources/ISMP_HighAlert_AcuteCare_List.pdf",
+        "version-or-date": "2024 (MS5760)"
+      }
+    ],
+    "defaultBandForUnlisted": "partially-accepted",
+    "discrepancies": [
+      {
+        "acceptedClassifications": [],
+        "accessed": {
+          "atMinutes": 11,
+          "pathIndex": 0
+        },
+        "actualUseId": "use-alpha",
+        "allergyClaims": [],
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "claims": [
+          {
+            "claimId": "clm-ehr-alpha",
+            "claimStatus": "prescribed",
+            "documentationTime": "2024-01-15T19:30:00Z",
+            "eventTime": "2024-01-15T19:30:00Z",
+            "revealedAtMinutes": 11,
+            "revealedVia": {
+              "kind": "source-open",
+              "sourceId": "src-ehr-list"
+            },
+            "sourceId": "src-ehr-list"
+          },
+          {
+            "claimId": "clm-interview-alpha",
+            "claimStatus": "self-discontinued",
+            "documentationTime": "2026-01-15T19:50:00Z",
+            "eventTime": "2025-07-15T19:30:00Z",
+            "revealedAtMinutes": 8,
+            "revealedVia": {
+              "kind": "dialogue-node",
+              "nodeId": "q-stopped",
+              "treeId": "dlg-patient"
+            },
+            "sourceId": "src-interview"
+          }
+        ],
+        "discrepancyId": "disc-alpha-commission",
+        "earliestKnowable": {
+          "atMinutes": 0,
+          "pathIndex": 0
+        },
+        "entryId": "dl-alpha",
+        "freezeNoteText": null,
+        "logged": {
+          "atMinutes": 31,
+          "seq": 11
+        },
+        "mechanism": "stale-record-propagation",
+        "medKey": "rx:rx-placeholder-alpha",
+        "paths": [
+          {
+            "completedAtMinutes": 11,
+            "detectability": "cross-source-conflict",
+            "knowableAtMinutes": 0,
+            "units": [
+              {
+                "accessedAtMinutes": 11,
+                "knowableAtMinutes": 0,
+                "ref": "claim:clm-ehr-alpha"
+              },
+              {
+                "accessedAtMinutes": 8,
+                "knowableAtMinutes": 0,
+                "ref": "dialogue-node:q-stopped"
+              }
+            ]
+          },
+          {
+            "completedAtMinutes": null,
+            "detectability": "escalation-dependent",
+            "knowableAtMinutes": 45,
+            "units": [
+              {
+                "accessedAtMinutes": 11,
+                "knowableAtMinutes": 0,
+                "ref": "claim:clm-ehr-alpha"
+              },
+              {
+                "accessedAtMinutes": null,
+                "knowableAtMinutes": 45,
+                "ref": "escalation-channel:esc-pcp-office"
+              }
+            ]
+          }
+        ],
+        "regimenId": null,
+        "resolutionExpectation": {
+          "detailText": "PLACEHOLDER — not reviewed. Mark as not taking, with the rationale that the patient stopped it.",
+          "kind": "resolve-with-rationale"
+        },
+        "reversibility": "self-limiting",
+        "scoring": "scored",
+        "secondaryMechanisms": [],
+        "severity": "S1",
+        "teachingNoteId": "tn-placeholder",
+        "tier": "standard",
+        "timeToHarm": "days",
+        "title": "PLACEHOLDER — stale list carries a stopped medicine",
+        "type": "commission",
+        "urgency": "U2"
+      },
+      {
+        "acceptedClassifications": [],
+        "accessed": {
+          "atMinutes": 5,
+          "pathIndex": 1
+        },
+        "actualUseId": "use-beta",
+        "allergyClaims": [],
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "claims": [
+          {
+            "claimId": "clm-artifact-beta",
+            "claimStatus": "dispensed",
+            "documentationTime": "2026-01-01T19:30:00Z",
+            "eventTime": "2026-01-01T19:30:00Z",
+            "revealedAtMinutes": 8,
+            "revealedVia": {
+              "kind": "source-open",
+              "sourceId": "src-artifacts"
+            },
+            "sourceId": "src-artifacts"
+          },
+          {
+            "claimId": "clm-interview-beta",
+            "claimStatus": "taking-as-directed",
+            "documentationTime": "2026-01-15T19:50:00Z",
+            "eventTime": "2026-01-14T19:30:00Z",
+            "revealedAtMinutes": 5,
+            "revealedVia": {
+              "kind": "dialogue-node",
+              "nodeId": "q-open",
+              "treeId": "dlg-patient"
+            },
+            "sourceId": "src-interview"
+          }
+        ],
+        "discrepancyId": "disc-beta-omission",
+        "earliestKnowable": {
+          "atMinutes": 0,
+          "pathIndex": 0
+        },
+        "entryId": "dl-beta",
+        "freezeNoteText": null,
+        "logged": {
+          "atMinutes": 31,
+          "seq": 12
+        },
+        "mechanism": "data-fragmentation",
+        "medKey": "rx:rx-placeholder-beta",
+        "paths": [
+          {
+            "completedAtMinutes": 10,
+            "detectability": "artifact-dependent",
+            "knowableAtMinutes": 0,
+            "units": [
+              {
+                "accessedAtMinutes": 10,
+                "knowableAtMinutes": 0,
+                "ref": "artifact:art-bottle-beta"
+              }
+            ]
+          },
+          {
+            "completedAtMinutes": 5,
+            "detectability": "interview-elicited",
+            "knowableAtMinutes": 0,
+            "units": [
+              {
+                "accessedAtMinutes": 5,
+                "knowableAtMinutes": 0,
+                "ref": "dialogue-node:q-open"
+              }
+            ]
+          }
+        ],
+        "regimenId": "reg-beta",
+        "resolutionExpectation": {
+          "detailText": "PLACEHOLDER — not reviewed. Add to the working history and continue.",
+          "kind": "resolve-with-rationale"
+        },
+        "reversibility": "reversible-with-treatment",
+        "scoring": "scored",
+        "secondaryMechanisms": [],
+        "severity": "S1",
+        "teachingNoteId": null,
+        "tier": "standard",
+        "timeToHarm": "days",
+        "title": "PLACEHOLDER — a taken medicine is missing from the chart",
+        "type": "omission",
+        "urgency": "U2"
+      }
+    ],
+    "events": [
+      {
+        "atMinutes": 0,
+        "costMinutes": 0,
+        "kind": "source-opened",
+        "revealed": {
+          "allergyClaimIds": [],
+          "claimIds": []
+        },
+        "seq": 0,
+        "sourceId": "src-interview",
+        "sourceType": "patient-interview"
+      },
+      {
+        "atMinutes": 5,
+        "costMinutes": 5,
+        "interlocutor": "patient",
+        "kind": "question-asked",
+        "nodeId": "q-open",
+        "reliability": "reliable",
+        "revealed": {
+          "allergyClaimIds": [],
+          "claimIds": [
+            "clm-interview-beta"
+          ]
+        },
+        "seq": 1,
+        "sourceId": "src-interview",
+        "treeId": "dlg-patient",
+        "viaInterpreter": "none"
+      },
+      {
+        "atMinutes": 8,
+        "costMinutes": 3,
+        "interlocutor": "patient",
+        "kind": "question-asked",
+        "nodeId": "q-stopped",
+        "reliability": "reliable",
+        "revealed": {
+          "allergyClaimIds": [
+            "alg-interview-class"
+          ],
+          "claimIds": [
+            "clm-interview-alpha",
+            "clm-interview-unresolved"
+          ]
+        },
+        "seq": 2,
+        "sourceId": "src-interview",
+        "treeId": "dlg-patient",
+        "viaInterpreter": "none"
+      },
+      {
+        "atMinutes": 8,
+        "costMinutes": 0,
+        "kind": "source-opened",
+        "revealed": {
+          "allergyClaimIds": [],
+          "claimIds": [
+            "clm-artifact-beta"
+          ]
+        },
+        "seq": 3,
+        "sourceId": "src-artifacts",
+        "sourceType": "physical-artifacts"
+      },
+      {
+        "artifactId": "art-bottle-beta",
+        "atMinutes": 10,
+        "costMinutes": 2,
+        "kind": "artifact-examined",
+        "revealed": {
+          "allergyClaimIds": [],
+          "claimIds": []
+        },
+        "seq": 4,
+        "sourceId": "src-artifacts"
+      },
+      {
+        "atMinutes": 11,
+        "costMinutes": 1,
+        "kind": "source-opened",
+        "revealed": {
+          "allergyClaimIds": [
+            "alg-ehr-nka"
+          ],
+          "claimIds": [
+            "clm-ehr-alpha"
+          ]
+        },
+        "seq": 5,
+        "sourceId": "src-ehr-list",
+        "sourceType": "imported-ehr-list"
+      },
+      {
+        "atMinutes": 11,
+        "attempt": 1,
+        "channel": "community-pharmacy",
+        "channelId": "esc-pharmacy",
+        "kind": "escalation-initiated",
+        "latencyMinutes": 20,
+        "nextOpensAtMinutes": null,
+        "outcome": "awaiting-response",
+        "respondsAtMinutes": 31,
+        "retryAfterMinutes": null,
+        "seq": 6
+      },
+      {
+        "atMinutes": 11,
+        "attempt": 1,
+        "channelId": "esc-pharmacy",
+        "kind": "escalation-awaited",
+        "seq": 7,
+        "waitedMinutes": 20
+      },
+      {
+        "atMinutes": 31,
+        "attempt": 1,
+        "channelId": "esc-pharmacy",
+        "firedAtMinutes": 31,
+        "kind": "escalation-response",
+        "revealed": {
+          "allergyClaimIds": [],
+          "claimIds": []
+        },
+        "seq": 7
+      },
+      {
+        "after": {
+          "asOfMinutes": 0,
+          "claimIds": [
+            "clm-ehr-alpha",
+            "clm-interview-alpha"
+          ],
+          "confidence": "verified",
+          "medKey": "rx:rx-placeholder-alpha",
+          "status": "self-discontinued"
+        },
+        "artifact": "working-history",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "kind": "workspace-edited",
+        "medKey": "rx:rx-placeholder-alpha",
+        "seq": 8
+      },
+      {
+        "after": {
+          "asOfMinutes": 0,
+          "claimIds": [
+            "clm-artifact-beta",
+            "clm-interview-beta"
+          ],
+          "confidence": "verified",
+          "medKey": "rx:rx-placeholder-beta",
+          "status": "taking-as-directed"
+        },
+        "artifact": "working-history",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "kind": "workspace-edited",
+        "medKey": "rx:rx-placeholder-beta",
+        "seq": 9
+      },
+      {
+        "after": {
+          "asOfMinutes": 0,
+          "claimIds": [
+            "clm-interview-unresolved"
+          ],
+          "confidence": "unverified",
+          "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+          "status": "taking-as-directed"
+        },
+        "artifact": "working-history",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "kind": "workspace-edited",
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "seq": 10
+      },
+      {
+        "after": {
+          "claimIds": [
+            "clm-ehr-alpha",
+            "clm-interview-alpha"
+          ],
+          "classification": {
+            "mechanism": "stale-record-propagation",
+            "type": "commission"
+          },
+          "entryId": "dl-alpha",
+          "medKey": "rx:rx-placeholder-alpha",
+          "resolution": {
+            "kind": "resolved-with-rationale",
+            "rationaleKey": "rat-patient-stopped"
+          }
+        },
+        "artifact": "discrepancy-log",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "entryId": "dl-alpha",
+        "kind": "workspace-edited",
+        "medKey": "rx:rx-placeholder-alpha",
+        "seq": 11
+      },
+      {
+        "after": {
+          "claimIds": [
+            "clm-artifact-beta",
+            "clm-interview-beta"
+          ],
+          "classification": {
+            "mechanism": "data-fragmentation",
+            "type": "omission"
+          },
+          "entryId": "dl-beta",
+          "medKey": "rx:rx-placeholder-beta",
+          "resolution": {
+            "kind": "resolved-with-rationale",
+            "rationaleKey": "rat-verified-two-sources"
+          }
+        },
+        "artifact": "discrepancy-log",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "entryId": "dl-beta",
+        "kind": "workspace-edited",
+        "medKey": "rx:rx-placeholder-beta",
+        "seq": 12
+      },
+      {
+        "after": {
+          "action": "hold",
+          "medKey": "rx:rx-placeholder-alpha",
+          "rationaleKey": "rat-patient-stopped",
+          "recordedAtMinutes": 31
+        },
+        "artifact": "action-list",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "kind": "workspace-edited",
+        "medKey": "rx:rx-placeholder-alpha",
+        "seq": 13
+      },
+      {
+        "after": {
+          "action": "continue",
+          "medKey": "rx:rx-placeholder-beta",
+          "rationaleKey": "rat-verified-two-sources",
+          "recordedAtMinutes": 31
+        },
+        "artifact": "action-list",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "kind": "workspace-edited",
+        "medKey": "rx:rx-placeholder-beta",
+        "seq": 14
+      },
+      {
+        "after": {
+          "action": "unable-to-verify",
+          "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+          "rationaleKey": "rat-unable-to-verify",
+          "recordedAtMinutes": 31
+        },
+        "artifact": "action-list",
+        "atMinutes": 31,
+        "before": null,
+        "change": "added",
+        "kind": "workspace-edited",
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "seq": 15
+      },
+      {
+        "atMinutes": 31,
+        "kind": "signed",
+        "seq": 16
+      }
+    ],
+    "expectedEscalations": [
+      {
+        "channelId": "esc-pharmacy",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "discrepancyIds": [
+          "disc-alpha-commission"
+        ],
+        "dueAtMinutes": null,
+        "expectedEscalationId": "exp-pharmacy-fill-history",
+        "required": false,
+        "whyText": "PLACEHOLDER — not reviewed. The fill history corroborates when the medicine was last dispensed."
+      }
+    ],
+    "hints": [
+      {
+        "directedText": "PLACEHOLDER — ask the patient what they used to take but stopped.",
+        "hintId": "hint-alpha",
+        "nudgeText": "PLACEHOLDER — one of your lists is much older than the others.",
+        "revealSourceRef": "dialogue-node:q-stopped",
+        "revealSourceText": "PLACEHOLDER — the interview question about stopped medicines.",
+        "targetDiscrepancyId": "disc-alpha-commission"
+      },
+      {
+        "directedText": "PLACEHOLDER — examine the bottles the patient brought.",
+        "hintId": "hint-beta",
+        "nudgeText": "PLACEHOLDER — something the patient brought from home is not in the chart.",
+        "revealSourceRef": "artifact:art-bottle-beta",
+        "revealSourceText": "PLACEHOLDER — the bottle in the bag.",
+        "targetDiscrepancyId": "disc-beta-omission"
+      }
+    ],
+    "rationaleMenu": [
+      {
+        "citationIds": [],
+        "key": "rat-verified-two-sources",
+        "text": "PLACEHOLDER — not reviewed. Verified with the patient and a second source."
+      },
+      {
+        "citationIds": [],
+        "key": "rat-patient-stopped",
+        "text": "PLACEHOLDER — not reviewed. The patient stopped this medicine before admission."
+      },
+      {
+        "citationIds": [],
+        "key": "rat-unable-to-verify",
+        "text": "PLACEHOLDER — not reviewed. Could not be verified from any available source."
+      }
+    ],
+    "signature": {
+      "artifacts": {
+        "actionList": [
+          {
+            "action": "hold",
+            "medKey": "rx:rx-placeholder-alpha",
+            "rationaleKey": "rat-patient-stopped",
+            "recordedAtMinutes": 31
+          },
+          {
+            "action": "continue",
+            "medKey": "rx:rx-placeholder-beta",
+            "rationaleKey": "rat-verified-two-sources",
+            "recordedAtMinutes": 31
+          },
+          {
+            "action": "unable-to-verify",
+            "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "rationaleKey": "rat-unable-to-verify",
+            "recordedAtMinutes": 31
+          }
+        ],
+        "discrepancyLog": [
+          {
+            "claimIds": [
+              "clm-ehr-alpha",
+              "clm-interview-alpha"
+            ],
+            "classification": {
+              "mechanism": "stale-record-propagation",
+              "type": "commission"
+            },
+            "entryId": "dl-alpha",
+            "medKey": "rx:rx-placeholder-alpha",
+            "resolution": {
+              "kind": "resolved-with-rationale",
+              "rationaleKey": "rat-patient-stopped"
+            }
+          },
+          {
+            "claimIds": [
+              "clm-artifact-beta",
+              "clm-interview-beta"
+            ],
+            "classification": {
+              "mechanism": "data-fragmentation",
+              "type": "omission"
+            },
+            "entryId": "dl-beta",
+            "medKey": "rx:rx-placeholder-beta",
+            "resolution": {
+              "kind": "resolved-with-rationale",
+              "rationaleKey": "rat-verified-two-sources"
+            }
+          }
+        ],
+        "history": [
+          {
+            "asOfMinutes": 0,
+            "claimIds": [
+              "clm-ehr-alpha",
+              "clm-interview-alpha"
+            ],
+            "confidence": "verified",
+            "medKey": "rx:rx-placeholder-alpha",
+            "status": "self-discontinued"
+          },
+          {
+            "asOfMinutes": 0,
+            "claimIds": [
+              "clm-artifact-beta",
+              "clm-interview-beta"
+            ],
+            "confidence": "verified",
+            "medKey": "rx:rx-placeholder-beta",
+            "status": "taking-as-directed"
+          },
+          {
+            "asOfMinutes": 0,
+            "claimIds": [
+              "clm-interview-unresolved"
+            ],
+            "confidence": "unverified",
+            "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "status": "taking-as-directed"
+          }
+        ]
+      },
+      "atMinutes": 31,
+      "seq": 16
+    },
+    "t0Iso": "2026-01-15T19:30:00Z",
+    "teachingNotes": [
+      {
+        "anchor": "placeholder-note",
+        "citationIds": [
+          "cit-placeholder-tjc-npg-2026"
+        ],
+        "summaryText": "PLACEHOLDER — not reviewed. One-paragraph summary rendered on the reveal card.",
+        "teachingNoteId": "tn-placeholder",
+        "title": "PLACEHOLDER — not reviewed"
+      }
+    ]
+  },
+  "logHash": "sha256:79b55691432caf4b0253da9ff2024f0a66ad6eeaacf36970013867d53ef32e4b",
+  "script": {
+    "actionCount": 17,
+    "name": "full-credit"
+  },
+  "subscores": {
+    "actionSafety": {
+      "actionLines": {
+        "items": [
+          {
+            "action": "hold",
+            "actionEntryIds": [
+              "act-hold-alpha"
+            ],
+            "band": "accepted",
+            "freezeNoteText": null,
+            "id": "action-safety/rx:rx-placeholder-alpha",
+            "kind": "action-safety",
+            "mechanismOfHarmTexts": [],
+            "medKey": "rx:rx-placeholder-alpha",
+            "outcome": "met",
+            "reasons": [
+              "accepted-action"
+            ],
+            "recordedAtMinutes": 31,
+            "shortfallTexts": []
+          },
+          {
+            "action": "continue",
+            "actionEntryIds": [
+              "act-continue-beta"
+            ],
+            "band": "accepted",
+            "freezeNoteText": null,
+            "id": "action-safety/rx:rx-placeholder-beta",
+            "kind": "action-safety",
+            "mechanismOfHarmTexts": [],
+            "medKey": "rx:rx-placeholder-beta",
+            "outcome": "met",
+            "reasons": [
+              "accepted-action"
+            ],
+            "recordedAtMinutes": 31,
+            "shortfallTexts": []
+          },
+          {
+            "action": "unable-to-verify",
+            "actionEntryIds": [
+              "act-unable-unresolved"
+            ],
+            "band": "accepted",
+            "freezeNoteText": null,
+            "id": "action-safety/label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "kind": "action-safety",
+            "mechanismOfHarmTexts": [],
+            "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "outcome": "met",
+            "reasons": [
+              "accepted-action"
+            ],
+            "recordedAtMinutes": 31,
+            "shortfallTexts": []
+          }
+        ],
+        "tally": {
+          "counted": 3,
+          "met": 3,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      }
+    },
+    "discrepancyDetection": {
+      "critical": {
+        "items": [],
+        "tally": {
+          "counted": 0,
+          "met": 0,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "elevated": {
+        "items": [],
+        "tally": {
+          "counted": 0,
+          "met": 0,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "standard": {
+        "items": [
+          {
+            "discrepancyId": "disc-alpha-commission",
+            "entryId": "dl-alpha",
+            "freezeNoteText": null,
+            "id": "detection/disc-alpha-commission",
+            "kind": "detection",
+            "outcome": "met",
+            "reasons": [
+              "logged-accepted-classification"
+            ],
+            "severity": "S1",
+            "tier": "standard",
+            "title": "PLACEHOLDER — stale list carries a stopped medicine",
+            "urgency": "U2"
+          },
+          {
+            "discrepancyId": "disc-beta-omission",
+            "entryId": "dl-beta",
+            "freezeNoteText": null,
+            "id": "detection/disc-beta-omission",
+            "kind": "detection",
+            "outcome": "met",
+            "reasons": [
+              "logged-accepted-classification"
+            ],
+            "severity": "S1",
+            "tier": "standard",
+            "title": "PLACEHOLDER — a taken medicine is missing from the chart",
+            "urgency": "U2"
+          }
+        ],
+        "tally": {
+          "counted": 2,
+          "met": 2,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      }
+    },
+    "documentationQuality": {
+      "completeness": {
+        "items": [
+          {
+            "artifact": "working-history",
+            "entryId": null,
+            "freezeNoteText": null,
+            "id": "completeness/working-history/rx:rx-placeholder-alpha",
+            "kind": "completeness",
+            "medKey": "rx:rx-placeholder-alpha",
+            "outcome": "met",
+            "reasons": [
+              "cites-claim"
+            ]
+          },
+          {
+            "artifact": "working-history",
+            "entryId": null,
+            "freezeNoteText": null,
+            "id": "completeness/working-history/rx:rx-placeholder-beta",
+            "kind": "completeness",
+            "medKey": "rx:rx-placeholder-beta",
+            "outcome": "met",
+            "reasons": [
+              "cites-claim"
+            ]
+          },
+          {
+            "artifact": "working-history",
+            "entryId": null,
+            "freezeNoteText": null,
+            "id": "completeness/working-history/label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "kind": "completeness",
+            "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "outcome": "met",
+            "reasons": [
+              "cites-claim"
+            ]
+          },
+          {
+            "artifact": "discrepancy-log",
+            "entryId": "dl-alpha",
+            "freezeNoteText": null,
+            "id": "completeness/discrepancy-log/dl-alpha",
+            "kind": "completeness",
+            "medKey": "rx:rx-placeholder-alpha",
+            "outcome": "met",
+            "reasons": [
+              "classified",
+              "cites-claim"
+            ]
+          },
+          {
+            "artifact": "discrepancy-log",
+            "entryId": "dl-beta",
+            "freezeNoteText": null,
+            "id": "completeness/discrepancy-log/dl-beta",
+            "kind": "completeness",
+            "medKey": "rx:rx-placeholder-beta",
+            "outcome": "met",
+            "reasons": [
+              "classified",
+              "cites-claim"
+            ]
+          }
+        ],
+        "tally": {
+          "counted": 5,
+          "met": 5,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "rationaleMatch": {
+        "items": [
+          {
+            "artifact": "action-list",
+            "chosenRationaleKey": "rat-patient-stopped",
+            "discrepancyId": null,
+            "entryId": null,
+            "expectedRationaleKeys": [
+              "rat-patient-stopped"
+            ],
+            "freezeNoteText": null,
+            "id": "rationale-match/action-list/rx:rx-placeholder-alpha",
+            "kind": "rationale-match",
+            "medKey": "rx:rx-placeholder-alpha",
+            "outcome": "met",
+            "reasons": [
+              "rationale-matches"
+            ]
+          },
+          {
+            "artifact": "action-list",
+            "chosenRationaleKey": "rat-verified-two-sources",
+            "discrepancyId": null,
+            "entryId": null,
+            "expectedRationaleKeys": [
+              "rat-verified-two-sources"
+            ],
+            "freezeNoteText": null,
+            "id": "rationale-match/action-list/rx:rx-placeholder-beta",
+            "kind": "rationale-match",
+            "medKey": "rx:rx-placeholder-beta",
+            "outcome": "met",
+            "reasons": [
+              "rationale-matches"
+            ]
+          },
+          {
+            "artifact": "action-list",
+            "chosenRationaleKey": "rat-unable-to-verify",
+            "discrepancyId": null,
+            "entryId": null,
+            "expectedRationaleKeys": [
+              "rat-unable-to-verify"
+            ],
+            "freezeNoteText": null,
+            "id": "rationale-match/action-list/label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "kind": "rationale-match",
+            "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "outcome": "met",
+            "reasons": [
+              "rationale-matches"
+            ]
+          },
+          {
+            "artifact": "discrepancy-log",
+            "chosenRationaleKey": "rat-patient-stopped",
+            "discrepancyId": "disc-alpha-commission",
+            "entryId": "dl-alpha",
+            "expectedRationaleKeys": [
+              "rat-patient-stopped"
+            ],
+            "freezeNoteText": null,
+            "id": "rationale-match/discrepancy-log/disc-alpha-commission",
+            "kind": "rationale-match",
+            "medKey": "rx:rx-placeholder-alpha",
+            "outcome": "met",
+            "reasons": [
+              "rationale-matches"
+            ]
+          },
+          {
+            "artifact": "discrepancy-log",
+            "chosenRationaleKey": "rat-verified-two-sources",
+            "discrepancyId": "disc-beta-omission",
+            "entryId": "dl-beta",
+            "expectedRationaleKeys": [
+              "rat-verified-two-sources"
+            ],
+            "freezeNoteText": null,
+            "id": "rationale-match/discrepancy-log/disc-beta-omission",
+            "kind": "rationale-match",
+            "medKey": "rx:rx-placeholder-beta",
+            "outcome": "met",
+            "reasons": [
+              "rationale-matches"
+            ]
+          }
+        ],
+        "tally": {
+          "counted": 5,
+          "met": 5,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      }
+    },
+    "informationSeeking": {
+      "coverage": {
+        "items": [
+          {
+            "accessedAtMinutes": 8,
+            "freezeNoteText": null,
+            "id": "coverage/dialogue-node:q-stopped",
+            "kind": "coverage",
+            "outcome": "met",
+            "reasons": [
+              "accessed"
+            ],
+            "ref": "dialogue-node:q-stopped"
+          },
+          {
+            "accessedAtMinutes": 10,
+            "freezeNoteText": null,
+            "id": "coverage/artifact:art-bottle-beta",
+            "kind": "coverage",
+            "outcome": "met",
+            "reasons": [
+              "accessed"
+            ],
+            "ref": "artifact:art-bottle-beta"
+          }
+        ],
+        "tally": {
+          "counted": 2,
+          "met": 2,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "prioritization": {
+        "items": [],
+        "tally": {
+          "counted": 0,
+          "met": 0,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "sufficiency": {
+        "items": [
+          {
+            "discrepancyId": "disc-alpha-commission",
+            "freezeNoteText": null,
+            "id": "sufficiency/disc-alpha-commission",
+            "kind": "sufficiency",
+            "outcome": "met",
+            "paths": [
+              {
+                "accessed": [
+                  "claim:clm-ehr-alpha",
+                  "dialogue-node:q-stopped"
+                ],
+                "detectability": "cross-source-conflict",
+                "requires": [
+                  "claim:clm-ehr-alpha",
+                  "dialogue-node:q-stopped"
+                ]
+              },
+              {
+                "accessed": [
+                  "claim:clm-ehr-alpha"
+                ],
+                "detectability": "escalation-dependent",
+                "requires": [
+                  "claim:clm-ehr-alpha",
+                  "escalation-channel:esc-pcp-office"
+                ]
+              }
+            ],
+            "reasons": [
+              "path-complete"
+            ],
+            "title": "PLACEHOLDER — stale list carries a stopped medicine"
+          },
+          {
+            "discrepancyId": "disc-beta-omission",
+            "freezeNoteText": null,
+            "id": "sufficiency/disc-beta-omission",
+            "kind": "sufficiency",
+            "outcome": "met",
+            "paths": [
+              {
+                "accessed": [
+                  "artifact:art-bottle-beta"
+                ],
+                "detectability": "artifact-dependent",
+                "requires": [
+                  "artifact:art-bottle-beta"
+                ]
+              },
+              {
+                "accessed": [
+                  "dialogue-node:q-open"
+                ],
+                "detectability": "interview-elicited",
+                "requires": [
+                  "dialogue-node:q-open"
+                ]
+              }
+            ],
+            "reasons": [
+              "path-complete"
+            ],
+            "title": "PLACEHOLDER — a taken medicine is missing from the chart"
+          }
+        ],
+        "tally": {
+          "counted": 2,
+          "met": 2,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      }
+    },
+    "uncertaintyAndEscalation": {
+      "falseCertainty": {
+        "items": [
+          {
+            "actualUseIds": [
+              "use-unresolved"
+            ],
+            "confidence": "unverified",
+            "freezeNoteText": null,
+            "id": "false-certainty/label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "kind": "false-certainty",
+            "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+            "outcome": "met",
+            "reasons": [
+              "uncertainty-kept"
+            ]
+          }
+        ],
+        "tally": {
+          "counted": 1,
+          "met": 1,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "requiredEscalations": {
+        "items": [],
+        "tally": {
+          "counted": 0,
+          "met": 0,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      },
+      "resolvableDiscrepancies": {
+        "items": [
+          {
+            "action": "hold",
+            "discrepancyId": "disc-alpha-commission",
+            "entryId": "dl-alpha",
+            "freezeNoteText": null,
+            "id": "resolvable-discrepancy/disc-alpha-commission",
+            "kind": "resolvable-discrepancy",
+            "outcome": "met",
+            "paths": [
+              {
+                "accessed": [
+                  "claim:clm-ehr-alpha",
+                  "dialogue-node:q-stopped"
+                ],
+                "detectability": "cross-source-conflict",
+                "requires": [
+                  "claim:clm-ehr-alpha",
+                  "dialogue-node:q-stopped"
+                ]
+              },
+              {
+                "accessed": [
+                  "claim:clm-ehr-alpha"
+                ],
+                "detectability": "escalation-dependent",
+                "requires": [
+                  "claim:clm-ehr-alpha",
+                  "escalation-channel:esc-pcp-office"
+                ]
+              }
+            ],
+            "reasons": [
+              "logged-not-deferred"
+            ],
+            "title": "PLACEHOLDER — stale list carries a stopped medicine"
+          },
+          {
+            "action": "continue",
+            "discrepancyId": "disc-beta-omission",
+            "entryId": "dl-beta",
+            "freezeNoteText": null,
+            "id": "resolvable-discrepancy/disc-beta-omission",
+            "kind": "resolvable-discrepancy",
+            "outcome": "met",
+            "paths": [
+              {
+                "accessed": [
+                  "artifact:art-bottle-beta"
+                ],
+                "detectability": "artifact-dependent",
+                "requires": [
+                  "artifact:art-bottle-beta"
+                ]
+              },
+              {
+                "accessed": [
+                  "dialogue-node:q-open"
+                ],
+                "detectability": "interview-elicited",
+                "requires": [
+                  "dialogue-node:q-open"
+                ]
+              }
+            ],
+            "reasons": [
+              "logged-not-deferred"
+            ],
+            "title": "PLACEHOLDER — a taken medicine is missing from the chart"
+          }
+        ],
+        "tally": {
+          "counted": 2,
+          "met": 2,
+          "notMet": 0,
+          "notScored": 0,
+          "partiallyMet": 0
+        }
+      }
+    }
+  }
+}

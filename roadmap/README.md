@@ -108,7 +108,7 @@ manual (EP-19a, D-ROAD-004).
 | EP-12b | [Scoring frame, information seeking and detection (D-SCOR-004, D-SCOR-005, D-PED-001)](EP-12b-subscores.md) | M | EP-12a | core | ☑ `3fd8970` |
 | EP-12d | [Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005, D-SCOR-006)](EP-12d-safety-uncertainty-documentation.md) | M | EP-12b | core | ☑ `48e84c8` |
 | EP-11c | [pnpm 12: the pin, its provisioning and the PC's pnpm (D-ROAD-007)](EP-11c-pnpm-12.md) | M | EP-11b | core | ☑ `532dc42` |
-| EP-12c | Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8) | M | EP-12d | core | ☐ |
+| EP-12c | [Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8)](EP-12c-debrief-data-golden-harness.md) | M | EP-12d | core | ☐ |
 | EP-13 | [Formulary wave 1](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
 | EP-14 | [Case C01 exemplar + review](EP-14-case-c01.md) | M | EP-12c, EP-13 | core | ☐ |
 | EP-15 | [App shell & accessibility skeleton](EP-15-app-shell.md) | M | EP-8, EP-10 | core | ☐ |
@@ -157,40 +157,24 @@ manual (EP-19a, D-ROAD-004).
   per discrepancy, accepted classifications first) is the session's technical call, to log in
   its brief. A learner cannot yet log an allergy-record discrepancy (a log entry needs a
   medication key): no exemplar discrepancy is one; record it for the post-EP-19 re-plan.
-- **EP-12c.** (Split from EP-12 at its pickup, 2026-11-27, the owner's choice; D-ROAD-004.) The
-  debrief data contract and the golden harness ([appendices/clinical-model.md](appendices/clinical-model.md)
-  §4 "Debrief data contract"; [appendices/architecture.md](appendices/architecture.md) §6). From
-  the original EP-12 brief, verbatim: "Debrief data contract (engine-derived event log,
-  golden-locked): evidence-access events, dialogue (incl. channel), escalations
-  (initiated/latency/received), artifact edits (before/after), clock events + fired triggers,
-  hints, terminal signature + frozen artifact snapshots; knowable-when derivation — the
-  (earliest-knowable, accessed, logged) triple per discrepancy that becomes the EP-24 overlay
-  spine." and "Golden harness: ≥3 authored action scripts against the exemplar scaffold
-  (full-credit, hint-using, unsafe-path) → stable-serialized snapshots {artifacts, five
-  subscores, debrief data, log hash} in `tests/golden/`; `--update` flag wired into the PR
-  template as an owner-review item (OQ-8); demonstrate a snapshot break on a branch (change a
-  scoring rule, CI fails, revert)." Acceptance, verbatim: "Golden CI stage green; snapshot-break
-  demo recorded in the handoff." Handoff extras, verbatim: "exact snapshot format + serializer
-  notes; the PR-template golden-flag wording as landed; OQ-6/OQ-8 assumptions restated;
-  readiness note for EP-14 (what a case bundle must author for scoring to run)." The debrief
-  data carries everything EP-24's dual-view timeline needs, so EP-24 never reaches around the
-  seam (D-UX-004), and only ordinal labels and authored rationale text (D-SCOR-003). Out: the
-  score and debrief UI (EP-18, EP-24), replay (OQ-7, EP-24), real C01 scripts (EP-14).
-  **From EP-12a:** the frozen artifacts are `state.workspace` at `signedAtMinutes` (the reducer
-  refuses every action after it); hint events come from `state.hints`; the pull-request template
-  already carries a "Golden snapshots" checkbox (EP-2) for the `--update` wording; CI stage 6 is
-  a commented slot in `ci.yml`; the snapshot-break demo needs a scratch-branch push, the owner's
-  word. **From EP-12d:** `subscores` now holds all five (`actionSafety`,
-  `uncertaintyAndEscalation` and `documentationQuality` beside the first two), every group still
-  `{items, tally}`; `scoreSession` takes the evidence index. An action-safety item carries the
-  deciding entries' ids and their shortfall or mechanism-of-harm texts, not their citations: the
-  debrief data joins those by entry id (D-RISK-003). The properties' base variant makes the
-  pharmacy escalation required with a `byTime` (T0+30m), and `test-support/scoring.ts` has
-  action shorthands for scripts (`open`, `ask`, `escalate`, `actionLine`, `historyLine`,
-  `scoredAfter`, `atT0Plus`). **From EP-11c:** local and CI `pnpm` is 12.23.0 (D-ROAD-007), and
-  plain `pnpm` runs on this PC again, with no scratch install. pnpm 12 keeps its own pin in the
-  lockfile's first YAML document (`packageManagerDependencies`), which a frozen install requires;
-  pnpm 12 fails a command on a `pnpm-workspace.yaml` key it does not recognise.
+- **EP-14.** **From EP-12c:** C01's golden scripts go in `medrecsim/tests/golden/<case-id>/` (the
+  folder named by the case id, as `c00-exemplar-scaffold/` is): at least a full-credit, a
+  hint-using and an unsafe-path `<name>.script.json`, each the exact action log ending in its one
+  `sign`; `pnpm run golden` writes their snapshots on the first local run (CI never writes one),
+  and the pull request ticks the template's golden flag for the owner's review (OQ-8). For
+  scoring and the debrief to say anything, the bundle authors: `evidenceYield` tags (critical
+  units feed coverage and prioritization, low-yield ones prioritization), at least one
+  non-`irreducible` detectability path per discrepancy, accepted classifications, action sets with
+  a default band and rationale keys on accepted and partially accepted entries, cited mechanisms
+  of harm on unsafe entries, expected escalations (required with a `byTime` where timeliness is
+  taught), one hint per target discrepancy, cited teaching notes, and actual-use knowability marks
+  (an irreducibly uncertain fact gives a false-certainty item). The full readiness list is in
+  [docs/handoffs/EP-12c.md](../docs/handoffs/EP-12c.md).
+- **EP-18.** **From EP-12c:** `getDebrief()` returns `{available, subscores, debrief}`. The score
+  views read `subscores` (five subscores of named `{items, tally}` groups, no composite);
+  `debrief.actionEntries` resolves an action-safety item's `actionEntryIds` to the authored card
+  with its citations (D-RISK-003), and `debrief.rationaleMenu` words the keys a rationale item
+  names. The debrief data's shape is in [docs/handoffs/EP-12c.md](../docs/handoffs/EP-12c.md).
 - **EP-19a.** (Added 2026-11-25 at the sweep, the owner's choice; D-ROAD-004.) Replace the stub
   [docs/manual.md](../docs/manual.md) with the first manual, describing v0.1 in the outline the
   stub holds: what it does; install and start; a chapter per surface v0.1 ships (by this table:
@@ -227,6 +211,19 @@ complete reviewed case roster (11 cases per the OQ-2 ruling) with the coverage m
 | EP-33 | [Formulary wave 2](EP-33-formulary-2.md) | S | EP-13 | core | ☐ |
 | EP-34 | [Content-at-scale: gating & migrations](EP-34-content-scale.md) | S | EP-20, ≥3 case EPs | core | ☐ |
 | EP-35 | [Roster closure audit](EP-35-roster-closure.md) | S | EP-26–34 | core | ☐ |
+
+**Brief notes.**
+
+- **EP-24.** **From EP-12c:** the debrief data, `getDebrief().debrief`, is the evidence-timeline
+  debrief's whole input, so neither timeline view reaches around the seam (D-UX-004): `events`
+  (each with its action's log position `seq` and its simulated minute, minutes never decreasing;
+  the kinds in `DEBRIEF_EVENT_KINDS`), `discrepancies` (the reveal card's authored fields, each
+  path with every unit's knowable and accessed minute, the involved claims with their event and
+  documentation times, and the overlay spine `earliestKnowable` / `accessed` / `logged`,
+  D-PED-003), `actionEntries`, `rationaleMenu`, `expectedEscalations`, `hints`, `actualUse`,
+  `teachingNotes`, `citations` (each record once) and `signature` (the frozen artifacts). Not in
+  it yet: the reference regimen and replay checkpoints (OQ-7); a field added is a golden update
+  for the owner's review. Shape and notes: [docs/handoffs/EP-12c.md](../docs/handoffs/EP-12c.md).
 
 ## R3 — Hardening → v1.0
 

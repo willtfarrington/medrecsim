@@ -42,7 +42,7 @@ import type {
  * A compiled `byTime` in simulated minutes since T0, rounded up like every authored instant
  * (never earlier than authored). The case loader refuses one that is not an absolute instant.
  */
-function dueAtMinutes(index: EvidenceIndex, byTime: string | undefined): number | null {
+export function dueAtMinutes(index: EvidenceIndex, byTime: string | undefined): number | null {
   if (byTime === undefined) return null;
   const ms = parseIsoToEpochMs(byTime);
   if (ms === null) throw new Error(`byTime is not an absolute ISO-8601 instant: ${byTime}`);

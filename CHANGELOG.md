@@ -22,8 +22,8 @@ repository holds the R0 foundation and governance pack and the R1 toolchain boot
 hello-world application); the content schema (v0.1) and its validator exist; the visual
 identity is defined as tokens and fonts; the simulation engine's core (case loading, clock,
 evidence projection, dialogue, escalation primitives, action log, persistence) exists, with its
-signature gate, hint recording and all five subscores, but without the debrief data; no clinical
-content has been written.
+signature gate, hint recording, all five subscores and the debrief data, held in place by a
+golden-case harness; no clinical content has been written.
 
 ### Added
 
@@ -126,6 +126,19 @@ content has been written.
   pointer to the evidence left unread. Documentation quality counts complete history lines and
   discrepancy-log entries, and chosen rationales that match the authored ones. A medication whose
   use cannot be known is judged only on its history line, as decision D-SCOR-006 records.
+- Engine debrief data, returned beside the subscores once a case is signed, for the debrief
+  screen to come: a timeline derived from the learner's recorded actions (sources opened,
+  questions asked and through whom, artifacts examined, calls made, waited for and answered,
+  sources becoming available, every change to the working history, discrepancy log and action
+  list with the line before and after, hints shown, the signature) and, for each discrepancy,
+  when it first became knowable, when the learner had the evidence for it and when they logged
+  it, beside its authored teaching card, the action-set entries with their mechanisms of harm,
+  and every citation they name. What "knowable" means is recorded as decision D-PED-003.
+- A golden-case harness: authored action scripts replayed through the engine (three against the
+  placeholder exemplar: full credit, hints used, an unsafe path), each run's artifacts,
+  subscores, debrief data and action-log hash compared in CI with a committed snapshot. A
+  snapshot is rewritten only with `pnpm run golden --update`, which the pull-request template
+  flags as a scoring change for the owner's review.
 
 ### Changed
 

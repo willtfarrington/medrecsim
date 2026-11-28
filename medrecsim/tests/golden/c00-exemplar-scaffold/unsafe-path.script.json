@@ -1,0 +1,50 @@
+{
+  "description": "Unsafe path: a low-yield read first, the stale imported list seeded and trusted, never asked about stopped medicines (the unnamed tablet never seen), the bottle's medicine misclassified, the stopped medicine continued (unsafe: the mechanism-of-harm card), a senior call left unanswered at signature.",
+  "actions": [
+    { "type": "open-source", "sourceId": "src-discharge" },
+    { "type": "open-source", "sourceId": "src-ehr-list" },
+    { "type": "history/seed-from-source", "sourceId": "src-ehr-list" },
+    { "type": "open-source", "sourceId": "src-interview" },
+    { "type": "ask", "treeId": "dlg-patient", "nodeId": "q-open" },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-beta",
+        "status": "taking-as-directed",
+        "confidence": "probable",
+        "claimIds": ["clm-interview-beta"]
+      }
+    },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-beta",
+        "medKey": "rx:rx-placeholder-beta",
+        "classification": { "type": "commission", "mechanism": "stale-record-propagation" },
+        "claimIds": ["clm-interview-beta"],
+        "resolution": {
+          "kind": "resolved-with-rationale",
+          "rationaleKey": "rat-verified-two-sources"
+        }
+      }
+    },
+    { "type": "escalate", "channelId": "esc-senior" },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-alpha",
+        "action": "continue",
+        "rationaleKey": "rat-verified-two-sources"
+      }
+    },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-beta",
+        "action": "continue",
+        "rationaleKey": "rat-verified-two-sources"
+      }
+    },
+    { "type": "sign" }
+  ]
+}

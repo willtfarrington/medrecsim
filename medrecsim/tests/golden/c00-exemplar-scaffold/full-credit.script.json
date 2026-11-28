@@ -1,0 +1,88 @@
+{
+  "description": "Full credit: interviews, the bottle and the imported list, an optional pharmacy call awaited, all three artifacts complete with the authored rationales; every counted item met.",
+  "actions": [
+    { "type": "open-source", "sourceId": "src-interview" },
+    { "type": "ask", "treeId": "dlg-patient", "nodeId": "q-open" },
+    { "type": "ask", "treeId": "dlg-patient", "nodeId": "q-stopped" },
+    { "type": "open-source", "sourceId": "src-artifacts" },
+    { "type": "examine-artifact", "artifactId": "art-bottle-beta" },
+    { "type": "open-source", "sourceId": "src-ehr-list" },
+    { "type": "escalate", "channelId": "esc-pharmacy" },
+    { "type": "await-escalation", "channelId": "esc-pharmacy" },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-alpha",
+        "status": "self-discontinued",
+        "confidence": "verified",
+        "claimIds": ["clm-ehr-alpha", "clm-interview-alpha"]
+      }
+    },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-beta",
+        "status": "taking-as-directed",
+        "confidence": "verified",
+        "claimIds": ["clm-artifact-beta", "clm-interview-beta"]
+      }
+    },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "status": "taking-as-directed",
+        "confidence": "unverified",
+        "claimIds": ["clm-interview-unresolved"]
+      }
+    },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-alpha",
+        "medKey": "rx:rx-placeholder-alpha",
+        "classification": { "type": "commission", "mechanism": "stale-record-propagation" },
+        "claimIds": ["clm-ehr-alpha", "clm-interview-alpha"],
+        "resolution": { "kind": "resolved-with-rationale", "rationaleKey": "rat-patient-stopped" }
+      }
+    },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-beta",
+        "medKey": "rx:rx-placeholder-beta",
+        "classification": { "type": "omission", "mechanism": "data-fragmentation" },
+        "claimIds": ["clm-artifact-beta", "clm-interview-beta"],
+        "resolution": {
+          "kind": "resolved-with-rationale",
+          "rationaleKey": "rat-verified-two-sources"
+        }
+      }
+    },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-alpha",
+        "action": "hold",
+        "rationaleKey": "rat-patient-stopped"
+      }
+    },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-beta",
+        "action": "continue",
+        "rationaleKey": "rat-verified-two-sources"
+      }
+    },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "action": "unable-to-verify",
+        "rationaleKey": "rat-unable-to-verify"
+      }
+    },
+    { "type": "sign" }
+  ]
+}

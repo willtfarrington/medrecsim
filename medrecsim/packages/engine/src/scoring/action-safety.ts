@@ -51,16 +51,23 @@ export type BandedEntry =
 /** The order the more cautious band wins in, when a pair is listed in more than one. */
 const MOST_CAUTIOUS_FIRST: readonly ActionBand[] = ['unsafe', 'partially-accepted', 'accepted'];
 
-/** Every authored entry that names a medication, directly or through its discrepancy. */
-export function bandedEntries(reference: ReferenceDocument): BandedEntry[] {
+/** An action-set entry's medication: its target's own, or the one its discrepancy involves. */
+export function actionTargetMedKeyOf(
+  reference: ReferenceDocument,
+): (target: ActionSets['accepted'][number]['target']) => MedKey | null {
   const medOfDiscrepancy = new Map(
     reference.discrepancies.map((d) => [d.id, medKeyOf(d.involves)] as const),
   );
-  const medOf = (target: ActionSets['accepted'][number]['target']): MedKey | null => {
+  return (target) => {
     const own = medKeyOf(target);
     if (own !== null || target.discrepancyId === undefined) return own;
     return medOfDiscrepancy.get(target.discrepancyId) ?? null;
   };
+}
+
+/** Every authored entry that names a medication, directly or through its discrepancy. */
+export function bandedEntries(reference: ReferenceDocument): BandedEntry[] {
+  const medOf = actionTargetMedKeyOf(reference);
   const out: BandedEntry[] = [];
   const sets = reference.actionSets;
   for (const entry of sets.accepted) {

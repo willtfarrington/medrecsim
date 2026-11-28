@@ -1,0 +1,115 @@
+{
+  "description": "Hint-using: the whole hint ladder for the stopped medicine before logging it (found with support, the one item hints change), a nudge for the other (changes nothing); also a bulk-cite seed (OQ-6), an entry fixed and a duplicate removed, the prescriber office awaited past the pharmacy history's opening, then that history read.",
+  "actions": [
+    { "type": "open-source", "sourceId": "src-ehr-list" },
+    { "type": "history/seed-from-source", "sourceId": "src-ehr-list" },
+    { "type": "request-hint", "hintId": "hint-alpha", "tier": "nudge" },
+    { "type": "request-hint", "hintId": "hint-alpha", "tier": "directed" },
+    { "type": "request-hint", "hintId": "hint-alpha", "tier": "reveal-source" },
+    { "type": "open-source", "sourceId": "src-interview" },
+    { "type": "ask", "treeId": "dlg-patient", "nodeId": "q-open" },
+    { "type": "ask", "treeId": "dlg-patient", "nodeId": "q-stopped" },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-alpha",
+        "status": "self-discontinued",
+        "confidence": "verified",
+        "claimIds": ["clm-ehr-alpha", "clm-interview-alpha"]
+      }
+    },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-alpha",
+        "medKey": "rx:rx-placeholder-alpha",
+        "classification": { "type": "commission", "mechanism": "stale-record-propagation" },
+        "claimIds": ["clm-ehr-alpha", "clm-interview-alpha"],
+        "resolution": { "kind": "resolved-with-rationale", "rationaleKey": "rat-patient-stopped" }
+      }
+    },
+    { "type": "request-hint", "hintId": "hint-beta", "tier": "nudge" },
+    { "type": "open-source", "sourceId": "src-artifacts" },
+    { "type": "examine-artifact", "artifactId": "art-bottle-beta" },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-beta",
+        "medKey": "rx:rx-placeholder-beta",
+        "classification": null,
+        "claimIds": ["clm-artifact-beta"],
+        "resolution": { "kind": "open" }
+      }
+    },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-beta-again",
+        "medKey": "rx:rx-placeholder-beta",
+        "classification": null,
+        "claimIds": [],
+        "resolution": { "kind": "open" }
+      }
+    },
+    { "type": "discrepancy/remove", "entryId": "dl-beta-again" },
+    {
+      "type": "discrepancy/set",
+      "entry": {
+        "entryId": "dl-beta",
+        "medKey": "rx:rx-placeholder-beta",
+        "classification": { "type": "omission", "mechanism": "data-fragmentation" },
+        "claimIds": ["clm-artifact-beta", "clm-interview-beta"],
+        "resolution": {
+          "kind": "resolved-with-rationale",
+          "rationaleKey": "rat-verified-two-sources"
+        }
+      }
+    },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-beta",
+        "status": "taking-as-directed",
+        "confidence": "verified",
+        "claimIds": ["clm-artifact-beta", "clm-interview-beta"]
+      }
+    },
+    {
+      "type": "history/set",
+      "entry": {
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "status": "taking-as-directed",
+        "confidence": "unverified",
+        "claimIds": ["clm-interview-unresolved"]
+      }
+    },
+    { "type": "escalate", "channelId": "esc-pcp-office" },
+    { "type": "await-escalation", "channelId": "esc-pcp-office" },
+    { "type": "open-source", "sourceId": "src-pharmacy" },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-alpha",
+        "action": "hold",
+        "rationaleKey": "rat-patient-stopped"
+      }
+    },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "rx:rx-placeholder-beta",
+        "action": "continue",
+        "rationaleKey": "rat-verified-two-sources"
+      }
+    },
+    {
+      "type": "action-list/set",
+      "entry": {
+        "medKey": "label:PLACEHOLDER — a small white tablet the patient cannot name",
+        "action": "unable-to-verify",
+        "rationaleKey": "rat-unable-to-verify"
+      }
+    },
+    { "type": "sign" }
+  ]
+}

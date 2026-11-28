@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm --recursive --workspace-concurrency=1 run typecheck",
     "test": "vitest run",
+    "golden": "vitest run --config tests/golden/vitest.config.ts",
     "check:budget": "node scripts/check-bundle-budget.mjs",
     "check:no-network": "node scripts/check-no-network.mjs",
     "check:spdx": "node scripts/check-spdx.mjs",
@@ -33,7 +34,7 @@
     "schema:export": "node packages/content-tools/src/cli.ts schema-export",
     "schema:check": "node packages/content-tools/src/cli.ts schema-export --check",
     "content:ci": "pnpm run content:validate --format github && pnpm run content:fixtures --format github && pnpm run schema:check && pnpm run content:compile",
-    "verify": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run content:ci && pnpm run build && pnpm run checks",
+    "verify": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run content:ci && pnpm run golden && pnpm run build && pnpm run checks",
     "check:assets": "node scripts/strip-asset-metadata.mjs --check"
   },
   "devDependencies": {

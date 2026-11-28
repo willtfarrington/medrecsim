@@ -38,7 +38,7 @@ message's line and tick its box. One message per line,
   the roadmap's first complete version) under the R3 table, the owner's choice, with medrecsim's
   own screening rules (synthetic only, leak screen, no image metadata — D-UX-006) added; the
   real-or-mock call goes to the owner at EP-38.
-- [ ] IN-3 (from devenv EP-13, 2026-11-28) For EP-11c, from the owner's environment repository
+- [x] IN-3 (from devenv EP-13, 2026-11-28) For EP-11c, from the owner's environment repository
   (2026-11-28): what wrote pnpm 12.23.0 into `%APPDATA%\npm` at 14:27 on 2026-11-27 was UniGetUI
   2026.3.4, this PC's package-manager front end, in a run of ten updates from 14:23 to 14:28
   (winget, npm and pip) that ended ten seconds before a Windows Update restart. Its npm manager ran
@@ -51,3 +51,7 @@ message's line and tick its box. One message per line,
   (`OpenJS.NodeJS.LTS`) on 2026-10-29, where Corepack went, and to 26.13.1 on 2026-11-12, not on
   2026-11-10 as EP-11a recorded. The dead Corepack `yarn` and `yarnpkg` shims in `%APPDATA%\npm`
   were removed on the owner's word on 2026-11-28; `pnpm`, `pnpx`, `pn` and `pnx` are untouched.
+  **Disposition (2026-11-28, EP-12c):** noted, no new work: EP-11c already acted on it (its
+  decision 3 kept `pmOnFail: error` with UniGetUI set to skip pnpm, OT-2, which the owner has
+  ticked). The corrected Node dates went into a dated addendum under D-ROAD-006, the owner's
+  choice; the roadmap README's 2026-11-26 note and EP-11a's handoff stay as written.
