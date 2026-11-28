@@ -35,10 +35,12 @@ medrecsim/
 
 - Node.js **26.13.1** (LTS; pinned in `.nvmrc` and `engines`; an install on another Node line
   fails). Windows-native; no WSL or containers are needed.
-- pnpm **11.25.0**, pinned with its SHA-512 in `package.json#packageManager`. Node 26 ships no
-  Corepack, so run `node scripts/provision-pnpm.mjs` once, and again whenever the pin moves: it
-  downloads the pinned version, refuses it unless the hash matches, and installs it with the npm
-  that comes with Node. pnpm refuses to run at any other version.
+- pnpm **12.23.0**, a native binary: the version and the SHA-512 of its npm wrapper are pinned
+  in `package.json#packageManager`, and the SHA-512 of each platform's binary package in
+  `pnpm-lock.yaml`. Node 26 ships no Corepack, so run `node scripts/provision-pnpm.mjs` once,
+  and again whenever the pin moves: it downloads the wrapper and this machine's binary, refuses
+  both unless every hash matches, installs them with the npm that comes with Node (no install
+  scripts run) and checks `pnpm --version`. pnpm refuses to run at any other version.
 
 ## Commands (run inside `medrecsim/`)
 

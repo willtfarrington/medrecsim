@@ -1,7 +1,8 @@
 # ADR-4 — Package manager: pnpm workspaces, provisioned by Corepack
 
-**Status:** accepted; provisioning and settings amended 2026-11-27 (EP-11b, addendum at the
-end) · **Date:** 2026-09-04 (EP-8) · **Implements:** D-ARCH-002/003 (monorepo
+**Status:** accepted; provisioning and settings amended 2026-11-27 (EP-11b) and the pin moved
+to pnpm 12 on 2026-11-28 (EP-11c), addenda at the end · **Date:** 2026-09-04 (EP-8) ·
+**Implements:** D-ARCH-002/003 (monorepo
 workspace on a Windows-native Node LTS toolchain), D-SEC-001/002 and DEPENDENCY-POLICY.md §5
 (frozen lockfile, `ignore-scripts`, no unpinned execution) · **Reversibility:** moderate (a
 lockfile swap plus CI edits; no code changes).
@@ -95,3 +96,35 @@ EP-8 state and are kept as written. Evidence (Windows 11, Node 26.13.1, 2026-11-
 provisioning installs 11.25.0 and refuses a wrong hash, an unhashed pin and a shadowing `pnpm`
 on PATH; with the settings moved, an install against an `engines` range that excludes the
 running Node fails, and `pnpm verify` passes. Detail in `docs/handoffs/EP-11b.md`.
+
+## Addendum (2026-11-28, EP-11c): pnpm 12, a native binary pinned in two places
+
+The owner keeps pnpm 12 as this PC's global pnpm (D-ROAD-007), so the pin moves from 11.25.0 to
+**12.23.0**. pnpm 12 is a native (Rust) program: the `pnpm` package is a wrapper whose four
+commands are placeholders, and the binary comes from one of 16 platform packages,
+`@pnpm/exe.<os>-<arch>`, which the wrapper's own install script links over those commands. The
+`+sha512` in `packageManager` covers the wrapper alone. Three parts of the decision change, on
+the owner's choice.
+
+- **Where the binary's hash lives.** Under a 12.x pin, pnpm writes a first YAML document into
+  `pnpm-lock.yaml`, `packageManagerDependencies`, holding the SHA-512 of the wrapper and of
+  every platform package, and a frozen install fails until it is there. The committed lockfile
+  is therefore the pin for the binaries; `packageManager` stays the source of the version and
+  the wrapper's hash, and the provisioning refuses when the two disagree.
+- **Provisioning.** `scripts/provision-pnpm.mjs` downloads the wrapper and this host's platform
+  package, refuses unless each SHA-512 matches its pin, installs the wrapper with npm offline
+  against an empty cache with scripts ignored (npm 11.20.0 fetches the platform package by
+  itself otherwise, even under `--omit=optional`), and places the binary over the four commands
+  itself, regenerating npm's shims on Windows; nothing from either tarball runs during
+  provisioning. Chosen over running the wrapper's install script, which leaves the binary as a
+  second global package, and over a bare binary in a folder of its own.
+- **`pmOnFail: error` stays.** pnpm 12's own version switch now checks the bytes the lockfile
+  pins (a tampered hash fails its registry-signature check), but under `download` a failed
+  check or run only warns and runs the pnpm already installed, and it ignores the
+  `packageManager` hash. An exact pin with `error` stops `pnpm` whenever the machine's pnpm moves,
+  so UniGetUI, which moved it on 2026-11-27, is set to skip pnpm on this PC.
+
+The six `pnpm-workspace.yaml` settings read unchanged under pnpm 12 (none unrecognised), and the
+dependency closure in the lockfile's second document is unchanged. Evidence (Windows 11, Node
+26.13.1, 2026-11-28): the trial table and the provisioning refusals in
+`docs/handoffs/EP-11c.md`.

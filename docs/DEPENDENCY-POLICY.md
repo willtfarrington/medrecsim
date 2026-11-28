@@ -1,6 +1,11 @@
 # Dependency policy (D-SEC-002)
 
-**Status:** policy current as of 2026-11-27 (EP-11b: the project moved to Node 26.13.1, the
+**Status:** policy current as of 2026-11-28 (EP-11c: pnpm moved to 12.23.0, a native binary
+shipped in per-platform packages, on the owner's choice; the provisioning script now checks the
+wrapper against `packageManager`'s hash and this host's binary package against the hash pnpm 12
+records in `pnpm-lock.yaml` (`packageManagerDependencies`, which pins the wrapper and all 16
+platform binaries), installs nothing unless both match, and places the binary itself (§5, §8);
+`pmOnFail: error` stays; no package added or removed. EP-11b: the project moved to Node 26.13.1, the
 active LTS, and pnpm 11.25.0 reaches CI and contributors without Corepack, through a
 hash-checked download, `medrecsim/scripts/provision-pnpm.mjs`, on the owner's choice (§5, §8);
 `engineStrict`, `ignoreScripts` and `saveExact` now sit in `pnpm-workspace.yaml`, because pnpm
@@ -98,8 +103,8 @@ README beside it; rows in `source material/REGISTRY.md` and `THIRD-PARTY.md`.
 
 *Seeded at EP-8 (2026-09-04); versions current at EP-11b (2026-11-27).* Direct development
 dependencies only; the full closure (236 packages in `medrecsim/pnpm-lock.yaml` at EP-8; 238
-lockfile entries at EP-11a, 206 of them installed on Windows; the same counts at EP-11b) is
-reviewed through the lockfile diff at each update.
+lockfile entries at EP-11a, 206 of them installed on Windows; the same counts at EP-11b and
+EP-11c) is reviewed through the lockfile diff at each update.
 "Install scripts" is *none run* for every row: pnpm blocks lifecycle scripts by default and the
 allow-list is empty (ADR-4). Dev tooling is not redistributed, so it has no THIRD-PARTY row
 (THIRD-PARTY.md says so in its "Development-time tooling" section). Manifest: `medrecsim/`
@@ -147,17 +152,29 @@ dependency-review allow-list.
 (published 2026-07-24 with provenance), replace 24.19.2 and 7.24.6; the closure keeps its size
 and its licences (both MIT, no install scripts).
 
+**EP-11c (2026-11-28):** `pnpm-lock.yaml` gains a first YAML document,
+`packageManagerDependencies`, which pnpm 12 writes under a 12.x pin: `pnpm` 12.23.0 and its 16
+`@pnpm/exe.<os>-<arch>` platform packages, each with its SHA-512. They are the package manager,
+a tool binary (§8), not part of the installed closure; all are MIT and published by GitHub
+Actions trusted publishing with provenance; the platform packages carry no install scripts and
+the wrapper's never run (§8). The closure in the second document is unchanged (238 entries, 206
+installed on Windows).
+
 ## 5. Installation and lockfile rules
 
 1. **The lockfile is committed and authoritative.** CI and every fresh clone install with the
    frozen-lockfile command: `pnpm install --frozen-lockfile` from `medrecsim/` (package
    manager decided in [ADR-4](adr/ADR-4-package-manager.md); the lockfile is
    `medrecsim/pnpm-lock.yaml`). A lockfile change is a reviewable diff, never a side effect.
-   pnpm itself comes first, from `node scripts/provision-pnpm.mjs` (§8).
+   pnpm itself comes first, from `node scripts/provision-pnpm.mjs` (§8). Under a pnpm 12 pin
+   the lockfile also records pnpm itself (`packageManagerDependencies`, its first YAML
+   document), and a frozen install fails while that record is missing or names another version
+   (EP-11c).
 2. **Install scripts are disabled**: `medrecsim/pnpm-workspace.yaml` sets `ignoreScripts: true`
    and keeps pnpm's lifecycle-script allow-list empty (`allowBuilds: {}`); `medrecsim/.npmrc`
-   carries the npm equivalent, `ignore-scripts=true`, for any npm run in the workspace. pnpm 11
-   reads nothing but auth and registry settings from `.npmrc`, so until EP-11b, when this item
+   carries the npm equivalent, `ignore-scripts=true`, for any npm run in the workspace. pnpm
+   (11 and 12) reads nothing but auth, registry and network settings from `.npmrc` (rechecked
+   under 12.23.0 at EP-11c), so until EP-11b, when this item
    named only the `.npmrc` line, pnpm's own default and the empty allow-list did the blocking.
    A package that genuinely needs a build step at install time is either avoided or has that
    step approved by name there and reviewed, with the reason recorded in its row. The same file
@@ -169,8 +186,10 @@ and its licences (both MIT, no install scripts).
 4. **No unpinned execution.** CI never runs `npx <package>` or a `curl | sh` style installer
    against an unpinned version. Tools run from the lockfile or from a SHA-pinned action. pnpm
    runs only at the version `package.json#packageManager` pins (`pmOnFail: error` in
-   `pnpm-workspace.yaml`): its own version switch would fetch another version without checking
-   the pinned hash.
+   `pnpm-workspace.yaml`): pnpm 11's own version switch fetched another version without checking
+   the pinned hash (EP-11b), and pnpm 12's checks the bytes the lockfile pins but, under
+   `download`, runs the pnpm already installed, with only a warning, when that check fails
+   (EP-11c).
 5. **Exact versions for direct dependencies** in the manifests where the package manager
    allows it (`saveExact: true` in `pnpm-workspace.yaml`; `save-exact=true` in `.npmrc` for
    npm); ranges are the lockfile's job, not the manifest's.
@@ -234,7 +253,7 @@ answered, not ticked.
 | Tool | Version in use | Source | Role | Reverify |
 |------|----------------|--------|------|----------|
 | Node.js | **26.13.1** (LTS "Lithium"; `medrecsim/.nvmrc` and `engines.node >=26.13.1 <27`, enforced at install by `engineStrict: true` in `pnpm-workspace.yaml`, §5.7) | nodejs.org / winget | Toolchain runtime; CI installs the same version from `.nvmrc` via `actions/setup-node` | Each R-phase boundary (next: EP-19). **EP-11b (2026-11-27):** moved from 24.14.1 (LTS "Krypton"), which trailed its own line (24.22.3 by then) and no longer ran on the owner's machine: winget's LTS channel installed 26.13.1 there on 2026-11-10, and Node 25 and later ship no Corepack (owner decision at EP-11a, D-ROAD-006) |
-| pnpm | **11.25.0**, SHA-512 of the registry tarball pinned in `medrecsim/package.json#packageManager` | The npm registry tarball, installed by **`medrecsim/scripts/provision-pnpm.mjs`**: it downloads the pinned version, refuses it unless the SHA-512 matches, installs it with the npm bundled with Node (scripts ignored) and checks the `pnpm` first on PATH. CI runs it with `--beside-node` (setup-node's tool-cache folder, first on PATH); a contributor runs it once per machine and again when the pin moves (npm's global folder; on Windows `%APPDATA%\npm`). No Corepack, no third-party action | Package manager ([ADR-4](adr/ADR-4-package-manager.md)); a hash-checked download is not "unpinned execution" under §5.4, and `pmOnFail: error` stops pnpm fetching any other version itself | Each R-phase boundary (next: EP-19). **EP-11b (2026-11-27), owner decision:** of the two exits this row named at EP-8, the hash-checked download rather than a lockfile-pinned standalone `corepack` package (0.36.0): no new dependency, no second lockfile or Dependabot entry, one code path for CI and contributors, and the `packageManager` hash stays the single source of truth. pnpm's own switch (`pmOnFail: download`) was ruled out: in a test it fetched and ran another version under an all-zero pinned hash |
+| pnpm | **12.23.0**, a native binary. The wrapper package's SHA-512 is pinned in `medrecsim/package.json#packageManager`; the wrapper's and each of the 16 platform packages' (`@pnpm/exe.<os>-<arch>`) in `medrecsim/pnpm-lock.yaml` (`packageManagerDependencies`, written by pnpm 12) | Two npm registry tarballs, the wrapper and this host's binary package, installed by **`medrecsim/scripts/provision-pnpm.mjs`**: it refuses unless the lockfile pins the same version and wrapper hash as `packageManager`, downloads both, refuses unless each SHA-512 matches its pin (nothing written before), installs the wrapper with the npm bundled with Node, scripts ignored and offline against an empty cache (so npm cannot fetch the binary packages itself), places the verified binary over the wrapper's four commands (`pnpm`, `pn`, `pnpx`, `pnx`), on Windows has npm regenerate its shims, and checks the `pnpm` first on PATH. CI runs it with `--beside-node` (setup-node's tool-cache folder, first on PATH); a contributor runs it once per machine and again when the pin moves (npm's global folder; on Windows `%APPDATA%\npm`). No Corepack, no third-party action, no lifecycle script | Package manager ([ADR-4](adr/ADR-4-package-manager.md)); hash-checked downloads are not "unpinned execution" under §5.4, and `pmOnFail: error` makes pnpm refuse to run at any other version | Each R-phase boundary (next: EP-19). **EP-11c (2026-11-28), owner decisions:** 12.23.0 (`latest`, trialled end to end, byte-identical to this PC's pnpm) over 11.25.0, because the owner keeps pnpm 12 as this PC's global pnpm (D-ROAD-007); the script links the binary itself rather than allowing the wrapper's install script (which leaves the binary as a second global package), a bare binary in a folder of its own, or pnpm's own switch (`pmOnFail: download`: it checks the lockfile's pins but runs the installed pnpm, with a warning, when the check or the run fails); `pmOnFail: error` stays, and UniGetUI, which installed 12.23.0 on this PC on 2026-11-27, is set to skip pnpm (OT-2), so the PC's pnpm moves only with the pin. **EP-11b (2026-11-27), owner decision:** the hash-checked download rather than a lockfile-pinned standalone `corepack` package (0.36.0) |
 | gitleaks | 8.30.1 (pinned in `.gitleaks.toml`) | winget `Gitleaks.Gitleaks` | Pre-commit secret scan (boundary B5) | **EP-8 decision (2026-09-04): stay on 8.30.1.** The binary works, the default ruleset still receives security patches upstream, and the successor project had not published a stable release with a verified-compatible ruleset format at the time of checking; migrating now would trade a working control for churn. Next reverification: **EP-19** (the `v0.1.0` tag), then each R-phase boundary. Migration trigger: a gitleaks advisory without a patch, or the successor reaching a stable release that reads `.gitleaks.toml` unchanged. |
 | GitHub CLI (`gh`) | 2.100.0 (2.98.0 at EP-1; updated by winget) | winget `GitHub.cli` | Baseline verification, ruleset export, incident runbook | Each R-phase boundary |
 | git | 2.55.0 | Git for Windows | Everything; `git-filter-repo` needs ≥ 2.36 | Each R-phase boundary |
@@ -296,3 +315,9 @@ THIRD-PARTY.md regenerated; it needs no approval.
 - **A move of the Node LTS line** (EP-11b's checklist): `.nvmrc`, `engines.node`,
   `@types/node` and its Dependabot rule's comment move together, with §8; after any change to
   `packageManager`, `node scripts/provision-pnpm.mjs` runs again on each machine.
+- **A move of the pnpm pin** (EP-11c's checklist; Dependabot does not update `packageManager`):
+  the version and wrapper hash in `packageManager`; the lockfile's `packageManagerDependencies`,
+  which any pnpm command run at the new version rewrites (review the diff: the wrapper's and the
+  16 platform packages' hashes; the script refuses while it disagrees with `packageManager`);
+  the trial of EP-11c's table (settings, engine checks, frozen install, `pnpm verify`); §8; then
+  the script on each machine, this PC included, where UniGetUI skips pnpm (OT-2).

@@ -134,6 +134,11 @@ content has been written.
   tarball only when it matches the SHA-512 pinned in `package.json`. The install guards that
   pnpm 11 had been ignoring in `.npmrc` (`engine-strict`, `ignore-scripts`, `save-exact`) now
   sit in `pnpm-workspace.yaml`, so an install on the wrong Node line fails.
+- pnpm moved to 12.23.0 (from 11.25.0) on 2026-11-28. pnpm 12 is a native program delivered as
+  a separate download for each operating system, so the repository script that installs pnpm
+  now checks that download against the SHA-512 hash pnpm records in `pnpm-lock.yaml`, as well as
+  pnpm's npm wrapper against the hash in `package.json`, and installs nothing unless both match;
+  no install script from either download runs.
 
 ### Security
 

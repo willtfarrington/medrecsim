@@ -18,3 +18,16 @@ enabled, its old `pnpm` and `pnpx` files may still sit in npm's global folder (o
 `%APPDATA%\npm`); npm then stops with `EEXIST` and names the file, and the script asks for
 those files to be removed before it runs again. `pnpm install --frozen-lockfile`, `pnpm verify`
 and `pnpm dev` work as before.
+
+## EP-11c — pnpm 12 (2026-11-28)
+
+For the manual's "Install and start": the pinned pnpm is now 12.23.0, a native program, in place
+of 11.25.0; the start steps are the same commands. `node scripts/provision-pnpm.mjs`, run from
+`medrecsim/` once per machine and again when the pin moves, now downloads two files, pnpm's npm
+wrapper and the pnpm binary for the machine's system (on Windows x64 about 25 MB), checks the
+first against the SHA-512 in `package.json` and the second against the one recorded in
+`pnpm-lock.yaml`, and installs nothing unless both match; it then installs pnpm with the npm
+that comes with Node and confirms that `pnpm --version` answers 12.23.0. pnpm still refuses to
+run at any other version and names the one it expects, so a machine whose pnpm is updated by
+another tool needs the script run again (on the owner's PC, UniGetUI is set to leave pnpm
+alone). `pnpm install --frozen-lockfile`, `pnpm verify` and `pnpm dev` work as before.

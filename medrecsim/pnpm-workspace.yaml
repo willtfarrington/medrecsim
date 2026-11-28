@@ -1,11 +1,13 @@
-# pnpm workspace (ADR-4). pnpm 11 reads every setting but auth and registry ones from this file
-# and none from `.npmrc` (EP-11b found the `.npmrc` copies inert since EP-8); `.npmrc` beside it
-# keeps the npm equivalents for any npm run here (docs/DEPENDENCY-POLICY.md §5).
+# pnpm workspace (ADR-4). pnpm (11 and 12) reads every setting but auth, registry and network
+# ones from this file and none from `.npmrc` (EP-11b found the `.npmrc` copies inert since EP-8;
+# EP-11c rechecked under 12.23.0); `.npmrc` beside it keeps the npm equivalents for any npm run
+# here (docs/DEPENDENCY-POLICY.md §5). With the pin satisfied, pnpm 12 fails a command on a key
+# here it does not recognise.
 packages:
   - packages/*
 
 # Newly published versions are not installable until they are at least one day old
-# (pnpm 11 default, stated explicitly so the intent survives a default change).
+# (pnpm's default since 11, stated explicitly so the intent survives a default change).
 minimumReleaseAge: 1440
 
 # No dependency may run lifecycle (install/postinstall) scripts. pnpm blocks them by default;
@@ -26,6 +28,8 @@ engineStrict: true
 saveExact: true
 
 # pnpm runs only at the version package.json#packageManager pins and refuses any other instead
-# of fetching it: its own version switch does not check the pinned SHA-512, so pnpm arrives only
-# through scripts/provision-pnpm.mjs, which does (policy §8).
+# of switching to it: pnpm 12's own switch checks the pins in pnpm-lock.yaml but, when that check
+# fails, runs the installed pnpm with only a warning (EP-11c), so pnpm arrives only through
+# scripts/provision-pnpm.mjs, which refuses instead (policy §8). The pin is recorded in the
+# lockfile's first YAML document, packageManagerDependencies, as long as this stays error.
 pmOnFail: error
