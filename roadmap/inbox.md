@@ -38,3 +38,16 @@ message's line and tick its box. One message per line,
   the roadmap's first complete version) under the R3 table, the owner's choice, with medrecsim's
   own screening rules (synthetic only, leak screen, no image metadata — D-UX-006) added; the
   real-or-mock call goes to the owner at EP-38.
+- [ ] IN-3 (from devenv EP-13, 2026-11-28) For EP-11c, from the owner's environment repository
+  (2026-11-28): what wrote pnpm 12.23.0 into `%APPDATA%\npm` at 14:27 on 2026-11-27 was UniGetUI
+  2026.3.4, this PC's package-manager front end, in a run of ten updates from 14:23 to 14:28
+  (winget, npm and pip) that ended ten seconds before a Windows Update restart. Its npm manager ran
+  `npm.ps1 install pnpm@12.23.0 --global` through Windows PowerShell at 14:27:26, with install
+  scripts run (hence the hard-linked native bins); its history
+  (`%LOCALAPPDATA%\UniGetUI\Configuration\OperationHistory.json`) holds no other npm operation.
+  UniGetUI lists pnpm among its global npm packages, so a later run of its updates moves this PC's
+  pnpm to npm's `latest` again unless pnpm's updates are ignored there, which bears on keeping
+  `pmOnFail: error` against an exact pin. Its winget updates also moved Node 24.22.1 to 26.13.0
+  (`OpenJS.NodeJS.LTS`) on 2026-10-29, where Corepack went, and to 26.13.1 on 2026-11-12, not on
+  2026-11-10 as EP-11a recorded. The dead Corepack `yarn` and `yarnpkg` shims in `%APPDATA%\npm`
+  were removed on the owner's word on 2026-11-28; `pnpm`, `pnpx`, `pn` and `pnx` are untouched.
