@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: MIT
 /** A group's tally: its items counted by outcome, nothing weighted (D-SCOR-001, D-SCOR-005 (3)). */
-import type { ItemGroup, ItemOutcome, Tally } from './types.ts';
+import type { ItemGroup, ItemOutcome, ReasonCode, Tally } from './types.ts';
+
+/** An item's outcome with the reason codes that explain it. */
+export function verdict(
+  outcome: ItemOutcome,
+  ...reasons: ReasonCode[]
+): { outcome: ItemOutcome; reasons: readonly ReasonCode[] } {
+  return { outcome, reasons };
+}
 
 export function tallyOf(items: readonly { readonly outcome: ItemOutcome }[]): Tally {
   let met = 0;

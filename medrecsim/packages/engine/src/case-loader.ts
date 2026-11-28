@@ -104,6 +104,17 @@ export function loadCompiledCase(chunk: unknown): CompiledCase {
       `evidence.T0 is not an absolute ISO-8601 instant: ${String(t0)}`,
     );
   }
+  // Scoring measures a required escalation's timeliness from its compiled byTime (EP-12d).
+  const escalations = reference['expectedEscalations'];
+  for (const x of Array.isArray(escalations) ? (escalations as unknown[]) : []) {
+    const by = isRecord(x) ? x['byTime'] : undefined;
+    if (by !== undefined && (typeof by !== 'string' || parseIsoToEpochMs(by) === null)) {
+      throw new CaseLoadError(
+        'bad-time',
+        `reference.expectedEscalations byTime is not an absolute ISO-8601 instant: ${String(by)}`,
+      );
+    }
+  }
 
   const from = chunk['compiledFrom'];
   return {

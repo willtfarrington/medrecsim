@@ -22,8 +22,8 @@ repository holds the R0 foundation and governance pack and the R1 toolchain boot
 hello-world application); the content schema (v0.1) and its validator exist; the visual
 identity is defined as tokens and fonts; the simulation engine's core (case loading, clock,
 evidence projection, dialogue, escalation primitives, action log, persistence) exists, with its
-signature gate, hint recording and two of its five subscores, but without the other three or the
-debrief data; no clinical content has been written.
+signature gate, hint recording and all five subscores, but without the debrief data; no clinical
+content has been written.
 
 ### Added
 
@@ -116,6 +116,16 @@ debrief data; no clinical content has been written.
   and counts each label separately. A discrepancy first logged after a hint that showed where to
   look counts as found with support; no other hint, extra evidence or unnecessary escalation
   lowers any item, which property tests check. The readings are recorded as decision D-SCOR-005.
+- Engine subscores, the other three of five, in the same per-item form with no composite number.
+  Action safety rates each admission action against the case's accepted, partially accepted and
+  unsafe sets, an unlisted action taking the case's default rating; an unsafe action is never
+  blocked during the case and is shown after signature with its authored mechanism of harm.
+  Uncertainty and escalation handling counts the required escalations made (by the case's
+  deadline, where it sets one), history lines that mark verified a medication whose use cannot be
+  known, and logged discrepancies the case could resolve that were deferred instead, with a
+  pointer to the evidence left unread. Documentation quality counts complete history lines and
+  discrepancy-log entries, and chosen rationales that match the authored ones. A medication whose
+  use cannot be known is judged only on its history line, as decision D-SCOR-006 records.
 
 ### Changed
 

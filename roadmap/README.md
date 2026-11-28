@@ -101,7 +101,7 @@ manual (EP-19a, D-ROAD-004).
 | EP-11b | [Node 26 LTS: the pin, engines and pnpm without Corepack (D-ROAD-006)](EP-11b-node-26-lts.md) | M | EP-11a | core | ☑ `54e632e` |
 | EP-12a | [Signature gate, hint recording and the scoring rulings (D-WF-005, D-SCOR-004)](EP-12a-signature-gate-hints.md) | M | EP-11 | core | ☑ `8314aef` |
 | EP-12b | [Scoring frame, information seeking and detection (D-SCOR-004, D-SCOR-005, D-PED-001)](EP-12b-subscores.md) | M | EP-12a | core | ☑ `3fd8970` |
-| EP-12d | Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005) | M | EP-12b | core | ☐ |
+| EP-12d | [Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005, D-SCOR-006)](EP-12d-safety-uncertainty-documentation.md) | M | EP-12b | core | ☐ |
 | EP-12c | Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8) | M | EP-12d | core | ☐ |
 | EP-13 | [Formulary wave 1](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
 | EP-14 | [Case C01 exemplar + review](EP-14-case-c01.md) | M | EP-12c, EP-13 | core | ☐ |
@@ -151,37 +151,6 @@ manual (EP-19a, D-ROAD-004).
   per discrepancy, accepted classifications first) is the session's technical call, to log in
   its brief. A learner cannot yet log an allergy-record discrepancy (a log entry needs a
   medication key): no exemplar discrepancy is one; record it for the post-EP-19 re-plan.
-- **EP-12d.** (Split from EP-12b at its pickup, 2026-11-27, the owner's choice; D-ROAD-004.) The
-  last three of the five subscores, inside the scoring frame EP-12b built, following
-  [appendices/clinical-model.md](appendices/clinical-model.md) §4 as **D-SCOR-004** (4)–(6) and
-  **D-SCOR-005** read it (scoring semantics are owner-only, D-EXEC-003: any further
-  implementation-forced deviation pauses for an owner ruling). From the original EP-12 brief,
-  verbatim: "c. Action safety: pattern-match vs accepted/partiallyAccepted/unsafe sets;
-  **unsafe never blocked in-sim** (D-SCOR-002), surfaced in debrief data with
-  mechanism-of-harm; authored default band for unlisted actions. d. Uncertainty & escalation:
-  required escalations met; **unnecessary escalation never penalized**; scored failures = false
-  certainty on an irreducible item, or an unresolved discrepancy with neither escalation nor
-  rationale; deferred-with-plan on a resolvable item = partial + pointer. e. Documentation
-  quality: required-field completeness + rationale-menu match." Tallies (D-SCOR-005 (3)): action
-  safety one; uncertainty & escalation three (required escalations, false certainty, resolvable
-  discrepancies); documentation two (completeness, rationale match). Acceptance: unit tests per
-  band (met/partial/not-met) for each item kind; EP-12b's property tests and no-composite test
-  walk every item the debrief returns, so they cover these subscores unchanged and stay green;
-  `main` runnable, CI green on both OSes. Out: the score UI (EP-18), the debrief data and the
-  golden harness (EP-12c). **From EP-12b:** the frame is `packages/engine/src/scoring/` —
-  `types.ts` (add the three subscores to `Subscores`, their item kinds to `ScoreItem`, their
-  codes to `REASON_CODES`; every subscore is `{group: {items, tally}}`), `tally.ts` (`groupOf`),
-  `matching.ts` (each authored discrepancy's matched entry, whether its classification is
-  accepted, its find; the resolvable-discrepancy and resolved-with-rationale items read it),
-  `information-seeking.ts` (`frozenOr`: an item whose subject is a discussion item is listed
-  `not-scored`; action-set entries carry `scoring` too) and `index.ts` (`scoreSession({reference,
-  state, log})`: add the evidence index for `visibleMedications` and for `byTime`, which compiles
-  to an absolute UTC instant — `minutesBetween(index.t0EpochMs, parseIsoToEpochMs(byTime))`).
-  "Resolvable" (D-SCOR-004 (5)) reads as no detectability path `irreducible` (TAXONOMY §3: an
-  irreducible path means no path in the case resolves the fact, never co-declared). An
-  action-set target may name only a discrepancy: take the medication from its `involves`. The
-  property and no-composite tests walk every group (`test-support/scoring.ts`); a new numeric
-  field needs its key allowed in `no-composite.test.ts`.
 - **EP-12c.** (Split from EP-12 at its pickup, 2026-11-27, the owner's choice; D-ROAD-004.) The
   debrief data contract and the golden harness ([appendices/clinical-model.md](appendices/clinical-model.md)
   §4 "Debrief data contract"; [appendices/architecture.md](appendices/architecture.md) §6). From
@@ -205,7 +174,14 @@ manual (EP-19a, D-ROAD-004).
   refuses every action after it); hint events come from `state.hints`; the pull-request template
   already carries a "Golden snapshots" checkbox (EP-2) for the `--update` wording; CI stage 6 is
   a commented slot in `ci.yml`; the snapshot-break demo needs a scratch-branch push, the owner's
-  word.
+  word. **From EP-12d:** `subscores` now holds all five (`actionSafety`,
+  `uncertaintyAndEscalation` and `documentationQuality` beside the first two), every group still
+  `{items, tally}`; `scoreSession` takes the evidence index. An action-safety item carries the
+  deciding entries' ids and their shortfall or mechanism-of-harm texts, not their citations: the
+  debrief data joins those by entry id (D-RISK-003). The properties' base variant makes the
+  pharmacy escalation required with a `byTime` (T0+30m), and `test-support/scoring.ts` has
+  action shorthands for scripts (`open`, `ask`, `escalate`, `actionLine`, `historyLine`,
+  `scoredAfter`, `atT0Plus`). Local `pnpm` needs the pinned 11.25.0 (OT-1).
 - **EP-19a.** (Added 2026-11-25 at the sweep, the owner's choice; D-ROAD-004.) Replace the stub
   [docs/manual.md](../docs/manual.md) with the first manual, describing v0.1 in the outline the
   stub holds: what it does; install and start; a chapter per surface v0.1 ships (by this table:

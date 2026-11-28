@@ -11,8 +11,9 @@
  * - Unnecessary escalation (clinical-model §4.4, D-SCOR-005 (2)): an escalation to a channel no
  *   required escalation names, inserted anywhere, never lowers any item.
  *
- * The variant makes both discrepancies urgent (so prioritization has items) and tags two
- * unnecessary channels low-yield, which is what the escalation property is about.
+ * The variant makes both discrepancies urgent (so prioritization has items), tags two
+ * unnecessary channels low-yield, which is what the escalation property is about, and makes the
+ * pharmacy escalation required with a deadline (EP-12d), so every item kind is in play.
  */
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
@@ -24,6 +25,7 @@ import { arbAction, driveSession, vocabularyOf } from '../test-support/arbitrari
 import {
   OUTCOME_RANK,
   allItems,
+  atT0Plus,
   completeAndSign,
   discrepancyOf,
   hintTriple,
@@ -49,7 +51,11 @@ const base = variantCase((c) => {
     'escalation-channel:esc-inpatient-pharmacist': 'low-yield',
   });
   const pharmacy = c.reference.expectedEscalations[0];
-  if (pharmacy !== undefined) pharmacy.required = true;
+  if (pharmacy !== undefined) {
+    pharmacy.required = true;
+    // EP-12d: a deadline, so a required escalation's timeliness is under the properties too.
+    pharmacy.byTime = atT0Plus(30);
+  }
 });
 const index = buildEvidenceIndex(base.evidence, base.caseLocalUtcOffsetMinutes);
 const rationaleKeys = base.reference.actionSets.rationaleMenu.map((m) => m.key);

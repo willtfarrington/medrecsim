@@ -223,6 +223,17 @@ ROAD planning process.
   appended just before signature; one tally per subscore, tiers as display labels only. Extends
   D-SCOR-004 without superseding it. *(owner decisions of 2026-11-27, EP-12b, each the
   recommended option)*
+- **D-SCOR-006** (2026-11-27) — False certainty is judged only on a working-history line (ruled
+  at EP-12d's pickup). D-SCOR-004 (5) gives one item per medication whose actual use is authored
+  irreducibly uncertain, not met when the working history marks it `verified`, and leaves open
+  a medication the history has no line for. With a line, the item is met when its confidence is
+  `probable` or `unverified` and not met when `verified`; with no line, whether the learner saw
+  the medication or not, it is listed and not counted. Writing fewer lines can never earn a
+  "met": a seen medication's missing line counts under documentation completeness, an unseen
+  one's miss under detection and information seeking. *Alternatives put to the owner:* not
+  counted only when the medication was never seen (a seen one without a line met); met unless
+  marked `verified`, the literal reading (an unseen medication met). Extends D-SCOR-004 without
+  superseding it. *(owner decision of 2026-11-27, EP-12d, the recommended option)*
 
 ## UX & accessibility
 

@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: MIT
 /**
- * Test support for the subscores (EP-12b): exemplar variants mutated in memory (never a content
- * file), sessions signed through the D-WF-004 gate, and a generic walk over every item the
- * debrief returns — generic, so the property tests cover each subscore EP-12d adds unchanged.
+ * Test support for the subscores (EP-12b, EP-12d): exemplar variants mutated in memory (never a
+ * content file), sessions signed through the D-WF-004 gate, action shorthands, and a generic
+ * walk over every item the debrief returns — generic, so the property tests cover each subscore
+ * EP-12d added unchanged.
  */
 import type { Discrepancy } from '@medrecsim/schema/reference';
-import type { ActionKind } from '@medrecsim/schema/vocab';
+import type { ActionKind, ClaimStatus } from '@medrecsim/schema/vocab';
 import type { CompiledCase } from '../case-loader.ts';
-import type { DiscrepancyEntry, LearnerAction } from '../core/actions.ts';
+import type { Confidence, DiscrepancyEntry, LearnerAction } from '../core/actions.ts';
+import { formatEpochMsAsIso, parseIsoToEpochMs } from '../core/time.ts';
 import type { ItemOutcome, ScoreItem, Subscores } from '../scoring/types.ts';
 import type { Session } from '../session.ts';
 import { exemplarCase } from './exemplar.ts';
-import { must, run } from './session.ts';
+import { must, newSession, run } from './session.ts';
 
 export const ALPHA = 'rx:rx-placeholder-alpha';
 export const BETA = 'rx:rx-placeholder-beta';
@@ -78,6 +80,51 @@ export function logEntry(
       resolution: { kind: 'resolved-with-rationale', rationaleKey: 'rat-patient-stopped' },
     },
   };
+}
+
+/** The value, or a thrown error naming what is missing (variant edits on the exemplar). */
+export function found<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new Error(`no ${what}`);
+  return value;
+}
+
+/** The exemplar's T0 (14:30 at UTC−5) plus `minutes`, as the compiled UTC instant. */
+export function atT0Plus(minutes: number): string {
+  return formatEpochMsAsIso(Number(parseIsoToEpochMs('2026-01-15T19:30:00Z')) + minutes * 60_000);
+}
+
+export const open = (sourceId: string): LearnerAction => ({ type: 'open-source', sourceId });
+export const ask = (nodeId: string): LearnerAction => ({
+  type: 'ask',
+  treeId: 'dlg-patient',
+  nodeId,
+});
+export const escalate = (channelId: string): LearnerAction => ({ type: 'escalate', channelId });
+
+/** An admission-action line (D-MED-004 artifact 3). */
+export function actionLine(
+  medKey: string,
+  action: ActionKind,
+  rationaleKey = 'rat-unable-to-verify',
+): LearnerAction {
+  return { type: 'action-list/set', entry: { medKey, action, rationaleKey } };
+}
+
+/** A working-history line (D-MED-004 artifact 1). */
+export function historyLine(
+  medKey: string,
+  status: ClaimStatus,
+  confidence: Confidence,
+  claimIds: readonly string[] = [],
+): LearnerAction {
+  return { type: 'history/set', entry: { medKey, status, confidence, claimIds } };
+}
+
+/** Runs the actions on a fresh session of `c`, completes the statuses and signs. */
+export function scoredAfter(c: CompiledCase, ...actions: LearnerAction[]): Subscores {
+  const s = newSession(c);
+  run(s, ...actions);
+  return signWithStatuses(s);
 }
 
 export function hintTriple(hintId: string): LearnerAction[] {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 /**
- * The subscore result (D-SCOR-001; the owner's readings D-SCOR-004 and D-SCOR-005; EP-12b).
+ * The subscore result (D-SCOR-001; the owner's readings D-SCOR-004, D-SCOR-005 and D-SCOR-006;
+ * EP-12b, EP-12d).
  *
  * Every subscore is a set of named groups, and every group is a per-item tally: each item met,
  * partially met or not met, shown as x-of-y with the item's rationale. An item whose authored
@@ -11,10 +12,12 @@
  * reason codes the score UI words (EP-18), ids and authored text; the engine writes no clinical
  * prose of its own (D-SCOR-003).
  *
- * EP-12b builds information seeking and discrepancy detection; EP-12d adds action safety,
+ * EP-12b built information seeking and discrepancy detection; EP-12d added action safety,
  * uncertainty & escalation and documentation quality in the same shape.
  */
-import type { Detectability, Severity, Urgency } from '@medrecsim/schema/vocab';
+import type { ActionSets } from '@medrecsim/schema/reference';
+import type { ActionKind, Detectability, Severity, Urgency } from '@medrecsim/schema/vocab';
+import type { Confidence, MedKey } from '../core/actions.ts';
 
 export const ITEM_OUTCOMES = ['met', 'partially-met', 'not-met', 'not-scored'] as const;
 export type ItemOutcome = (typeof ITEM_OUTCOMES)[number];
@@ -46,8 +49,36 @@ export const REASON_CODES = [
   'found-with-support',
   'not-logged',
   'not-loggable',
+  // Action safety (D-SCOR-004 (4)): the band, how it was reached.
+  'accepted-action',
+  'partially-accepted-action',
+  'unsafe-action',
+  'default-band',
+  'conflicting-bands',
+  // Required escalations (D-SCOR-004 (5)).
+  'initiated',
+  'initiated-late',
+  'never-initiated',
+  // False certainty (D-SCOR-006); `no-history-line` also marks a completeness miss.
+  'uncertainty-kept',
+  'marked-verified',
+  'no-history-line',
+  // Resolvable discrepancies (D-SCOR-004 (5)).
+  'logged-not-deferred',
+  'deferred-resolvable',
+  // Completeness (D-SCOR-004 (6)), with `unclassified` above.
+  'classified',
+  'cites-claim',
+  'cites-no-claim',
+  // Rationale match (D-SCOR-004 (6)).
+  'rationale-matches',
+  'rationale-differs',
+  'no-rationale-key-authored',
 ] as const;
 export type ReasonCode = (typeof REASON_CODES)[number];
+
+/** The authored action-set band an admission action falls in (D-SCOR-002). */
+export type ActionBand = ActionSets['defaultBandForUnlisted'];
 
 /** A group's items counted by outcome; `not-scored` items are listed and never counted. */
 export interface Tally {
@@ -123,7 +154,96 @@ export interface DetectionItem extends ItemCommon {
   readonly entryId: string | null;
 }
 
-export type ScoreItem = CoverageItem | SufficiencyItem | PrioritizationItem | DetectionItem;
+/** Action safety: one item per admission-action line at signature (D-SCOR-004 (4)). */
+export interface ActionSafetyItem extends ItemCommon {
+  readonly kind: 'action-safety';
+  readonly medKey: MedKey;
+  readonly action: ActionKind;
+  readonly band: ActionBand;
+  /**
+   * The authored entries of that band listing the line's (medication, action), in authored
+   * order; empty when the case's default band classified it.
+   */
+  readonly actionEntryIds: readonly string[];
+  /** The partially accepted entries' authored shortfalls, in the same order; empty otherwise. */
+  readonly shortfallTexts: readonly string[];
+  /** The unsafe entries' authored mechanisms of harm — the debrief's cards; empty otherwise. */
+  readonly mechanismOfHarmTexts: readonly string[];
+  readonly recordedAtMinutes: number;
+}
+
+/** Uncertainty & escalation, required escalations: one item per required expected escalation. */
+export interface RequiredEscalationItem extends ItemCommon {
+  readonly kind: 'required-escalation';
+  readonly expectedEscalationId: string;
+  readonly channelId: string;
+  readonly whyText: string;
+  /** The authored `byTime` in simulated minutes since T0; null when none is authored. */
+  readonly dueAtMinutes: number | null;
+  /** The learner's first attempt on the channel, whatever its outcome; null when none. */
+  readonly initiatedAtMinutes: number | null;
+}
+
+/** Uncertainty & escalation, false certainty: one item per irreducibly uncertain medication. */
+export interface FalseCertaintyItem extends ItemCommon {
+  readonly kind: 'false-certainty';
+  readonly medKey: MedKey;
+  /** The authored actual-use facts about it marked irreducibly uncertain. */
+  readonly actualUseIds: readonly string[];
+  /** The working-history line's confidence; null when the history has no line for it. */
+  readonly confidence: Confidence | null;
+}
+
+/** Uncertainty & escalation: one item per resolvable discrepancy a log entry stands for. */
+export interface ResolvableDiscrepancyItem extends ItemCommon {
+  readonly kind: 'resolvable-discrepancy';
+  readonly discrepancyId: string;
+  readonly title: string;
+  readonly entryId: string;
+  /** The medication's admission action at signature; null when it has no action line. */
+  readonly action: ActionKind | null;
+  /**
+   * Every detectability path with the units accessed before signature: the debrief's pointer
+   * to the path a deferral missed.
+   */
+  readonly paths: readonly PathProgress[];
+}
+
+/** Documentation, completeness: a visible medication's history line or a discrepancy-log entry. */
+export interface CompletenessItem extends ItemCommon {
+  readonly kind: 'completeness';
+  readonly artifact: 'working-history' | 'discrepancy-log';
+  readonly medKey: MedKey;
+  /** The discrepancy-log entry; null for a working-history item. */
+  readonly entryId: string | null;
+}
+
+/** Documentation, rationale match: an action line or a logged discrepancy's resolution. */
+export interface RationaleMatchItem extends ItemCommon {
+  readonly kind: 'rationale-match';
+  readonly artifact: 'action-list' | 'discrepancy-log';
+  readonly medKey: MedKey;
+  /** The authored discrepancy (a discrepancy-log item); null for an action-list item. */
+  readonly discrepancyId: string | null;
+  /** The learner's log entry (a discrepancy-log item); null for an action-list item. */
+  readonly entryId: string | null;
+  /** The rationale-menu key the learner chose. */
+  readonly chosenRationaleKey: string;
+  /** The keys the authored entries carry; the item is met when the learner chose one. */
+  readonly expectedRationaleKeys: readonly string[];
+}
+
+export type ScoreItem =
+  | CoverageItem
+  | SufficiencyItem
+  | PrioritizationItem
+  | DetectionItem
+  | ActionSafetyItem
+  | RequiredEscalationItem
+  | FalseCertaintyItem
+  | ResolvableDiscrepancyItem
+  | CompletenessItem
+  | RationaleMatchItem;
 
 /** D-SCOR-004 (3): three tallies, never summed. */
 export interface InformationSeeking {
@@ -139,8 +259,29 @@ export interface DiscrepancyDetection {
   readonly standard: ItemGroup<DetectionItem>;
 }
 
-/** The subscores at signature (D-SCOR-001). EP-12d adds the remaining three. */
+/** D-SCOR-005 (3): one tally. */
+export interface ActionSafety {
+  readonly actionLines: ItemGroup<ActionSafetyItem>;
+}
+
+/** D-SCOR-005 (3): three tallies, never summed. */
+export interface UncertaintyAndEscalation {
+  readonly requiredEscalations: ItemGroup<RequiredEscalationItem>;
+  readonly falseCertainty: ItemGroup<FalseCertaintyItem>;
+  readonly resolvableDiscrepancies: ItemGroup<ResolvableDiscrepancyItem>;
+}
+
+/** D-SCOR-005 (3): two tallies, never summed. */
+export interface DocumentationQuality {
+  readonly completeness: ItemGroup<CompletenessItem>;
+  readonly rationaleMatch: ItemGroup<RationaleMatchItem>;
+}
+
+/** The five subscores at signature (D-SCOR-001), in its order. */
 export interface Subscores {
   readonly informationSeeking: InformationSeeking;
   readonly discrepancyDetection: DiscrepancyDetection;
+  readonly actionSafety: ActionSafety;
+  readonly uncertaintyAndEscalation: UncertaintyAndEscalation;
+  readonly documentationQuality: DocumentationQuality;
 }

@@ -74,4 +74,14 @@ describe('loadCompiledCase', () => {
     (c['evidence'] as Record<string, unknown>)['T0'] = 'T0';
     expect(codeOf(() => loadCompiledCase(c))).toBe('bad-time');
   });
+
+  it('refuses an expected escalation whose byTime is not an absolute instant (scoring reads it)', () => {
+    const c = chunk();
+    const reference = c['reference'] as { expectedEscalations: Record<string, unknown>[] };
+    const first = reference.expectedEscalations[0] as Record<string, unknown>;
+    first['byTime'] = '2026-01-15T20:30:00Z';
+    expect(() => loadCompiledCase(c)).not.toThrow();
+    first['byTime'] = 'T0+1h';
+    expect(codeOf(() => loadCompiledCase(c))).toBe('bad-time');
+  });
 });

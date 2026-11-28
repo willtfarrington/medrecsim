@@ -228,6 +228,11 @@ number**; all weights are ordinal-tier lookups, never arithmetic on numbers.
 > alternative paths, that an escalation is never the "low-yield access first" of §4.1 (so §4.4's
 > unnecessary escalation is never penalized), and one tally per display tier and per item kind,
 > never added together. EP-12b and EP-12d implement them. The text above stands.
+>
+> **Addendum (2026-11-27, EP-12d).** Implementing §4.3–§4.5 left one point the owner then ruled
+> as **D-SCOR-006**: §4.4's false certainty is judged only on a working-history line, so an
+> irreducibly uncertain medication with no line is listed and not counted. EP-12d implements
+> D-SCOR-004 (4)–(6) with it. The text above stands.
 
 ### Hint rendering (D-PED-001; EP-25)
 

@@ -76,12 +76,17 @@ function coverageItems(tags: Map<string, YieldTag>, access: EvidenceAccess): Cov
   return items;
 }
 
-function sufficiencyItem(d: Discrepancy, access: EvidenceAccess): SufficiencyItem {
-  const paths: PathProgress[] = d.detectabilityPaths.map((p) => ({
+/** Each detectability path with the units of it accessed before signature. */
+export function pathProgress(d: Discrepancy, access: EvidenceAccess): PathProgress[] {
+  return d.detectabilityPaths.map((p) => ({
     detectability: p.detectability,
     requires: [...p.requires],
     accessed: p.requires.filter((ref) => access.accessedAt(ref) !== null),
   }));
+}
+
+function sufficiencyItem(d: Discrepancy, access: EvidenceAccess): SufficiencyItem {
+  const paths = pathProgress(d, access);
   const complete = paths.some((p) => p.accessed.length === p.requires.length);
   const begun = paths.some((p) => p.accessed.length > 0);
   const verdict = complete

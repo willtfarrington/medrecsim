@@ -16,8 +16,8 @@
  *   `getDebrief()` after signature.
  *
  * The signature gate and hint recording are EP-12a; the subscores are EP-12b (information
- * seeking, detection) and EP-12d (the other three); the debrief data (EP-12c) lands behind the
- * same seam.
+ * seeking, detection) and EP-12d (action safety, uncertainty & escalation, documentation
+ * quality); the debrief data (EP-12c) lands behind the same seam.
  */
 
 export const ENGINE_PACKAGE = '@medrecsim/engine';
@@ -68,20 +68,30 @@ export { shownTiers } from './core/hints.ts';
 export { SIGNATURE_BLOCK_CODES, checkSignature } from './core/signature.ts';
 
 export type {
+  ActionBand,
+  ActionSafety,
+  ActionSafetyItem,
+  CompletenessItem,
   CoverageItem,
   DetectionItem,
   DiscrepancyDetection,
   DisplayTier,
+  DocumentationQuality,
+  FalseCertaintyItem,
   InformationSeeking,
   ItemGroup,
   ItemOutcome,
   PathProgress,
   PrioritizationItem,
+  RationaleMatchItem,
   ReasonCode,
+  RequiredEscalationItem,
+  ResolvableDiscrepancyItem,
   ScoreItem,
   Subscores,
   SufficiencyItem,
   Tally,
+  UncertaintyAndEscalation,
 } from './scoring/types.ts';
 export { DISPLAY_TIERS, ITEM_OUTCOMES, REASON_CODES } from './scoring/types.ts';
 

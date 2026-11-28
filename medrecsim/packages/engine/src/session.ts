@@ -8,8 +8,8 @@
  * Two-layer contract at the seam (D-MED-005): the session holds the whole compiled case,
  * including the reference layer, but `getView()` is computed by a module that cannot name a
  * reference type. `canSign` and `sign` apply the D-WF-004 gate (EP-12a, `core/signature.ts`);
- * `getDebrief` is the only post-signature accessor: the subscores (EP-12b `scoring/`, EP-12d
- * adds three) and, from EP-12c, the debrief data.
+ * `getDebrief` is the only post-signature accessor: the five subscores (`scoring/`, EP-12b and
+ * EP-12d) and, from EP-12c, the debrief data.
  */
 import { SCHEMA_VERSION } from '@medrecsim/schema/version';
 import type { LearnerAction } from './core/actions.ts';
@@ -128,7 +128,7 @@ export function createSession(options: CreateSessionOptions): Session {
       // The signed state is frozen (the reducer refuses every later action), so one scoring
       // of it serves every later call.
       if (debriefCache === null || debriefCache.state !== state) {
-        const subscores = scoreSession({ reference: compiled.reference, state, log });
+        const subscores = scoreSession({ reference: compiled.reference, index, state, log });
         debriefCache = { state, debrief: { available: true, subscores } };
       }
       return debriefCache.debrief;

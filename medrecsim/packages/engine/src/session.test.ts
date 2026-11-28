@@ -63,6 +63,15 @@ describe('createSession seam', () => {
       counted: 2,
     });
     expect(d.subscores.discrepancyDetection.critical.tally).toEqual(none);
+    // EP-12d: no line, no required escalation, nothing logged or seen; the irreducibly
+    // uncertain tablet has no history line, so it is listed and not counted (D-SCOR-006).
+    expect(d.subscores.actionSafety.actionLines.tally).toEqual(none);
+    const u = d.subscores.uncertaintyAndEscalation;
+    expect(u.requiredEscalations.tally).toEqual(none);
+    expect(u.falseCertainty.tally).toEqual({ ...none, notScored: 1 });
+    expect(u.resolvableDiscrepancies.tally).toEqual(none);
+    expect(d.subscores.documentationQuality.completeness.tally).toEqual(none);
+    expect(d.subscores.documentationQuality.rationaleMatch.tally).toEqual(none);
     expect(s.getDebrief()).toBe(d);
   });
 

@@ -9,6 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
+import { ACTION_BANDS } from '@medrecsim/schema/reference';
 import { ACTION_KINDS } from '@medrecsim/schema/vocab';
 import * as engine from '../index.ts';
 import { buildEvidenceIndex } from '../core/evidence-index.ts';
@@ -17,9 +18,14 @@ import { arbCandidateLog, driveSession, vocabularyOf } from '../test-support/arb
 import {
   ALPHA,
   BETA,
+  TABLET,
+  actionLine,
+  atT0Plus,
   completeAndSign,
   discrepancyOf,
+  found,
   hintTriple,
+  historyLine,
   logEntry,
   signWithStatuses,
   variantCase,
@@ -80,9 +86,13 @@ function sampleDebriefs(): DebriefResult[] {
   signWithStatuses(empty);
   out.push(empty.getDebrief());
 
+  // EP-12d: a required escalation with a byTime puts its minutes in the sample too.
   const urgent = variantCase((c) => {
     discrepancyOf(c, 'disc-alpha-commission').urgency = 'U3';
     discrepancyOf(c, 'disc-beta-omission').severity = 'S3';
+    const pharmacy = found(c.reference.expectedEscalations[0], 'expected escalation');
+    pharmacy.required = true;
+    pharmacy.byTime = atT0Plus(30);
   });
   const worked = newSession(urgent);
   run(
@@ -93,8 +103,13 @@ function sampleDebriefs(): DebriefResult[] {
     ...hintTriple('hint-alpha'),
     { type: 'ask', treeId: 'dlg-patient', nodeId: 'q-stopped' },
     { type: 'open-source', sourceId: 'src-ehr-list' },
+    { type: 'escalate', channelId: 'esc-pharmacy' },
+    historyLine(TABLET, 'taking-as-directed', 'unverified', ['clm-interview-unresolved']),
     logEntry('dl-1', ALPHA, { type: 'commission', mechanism: 'stale-record-propagation' }),
     logEntry('dl-2', BETA, null),
+    actionLine(ALPHA, 'hold', 'rat-patient-stopped'),
+    actionLine(BETA, 'defer-with-plan'),
+    actionLine(TABLET, 'continue'),
   );
   signWithStatuses(worked);
   out.push(worked.getDebrief());
@@ -172,6 +187,7 @@ describe('no composite score is derivable from the public API (D-SCOR-001)', () 
         expect(ITEM_OUTCOMES, path.join('.')).toContain(item.outcome);
         for (const r of item.reasons) expect(REASON_CODES).toContain(r);
         if (item.kind === 'detection') expect(DISPLAY_TIERS).toContain(item.tier);
+        if (item.kind === 'action-safety') expect(ACTION_BANDS).toContain(item.band);
       });
     }
   });
