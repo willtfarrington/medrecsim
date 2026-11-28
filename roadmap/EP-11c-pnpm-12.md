@@ -197,9 +197,9 @@ after, verification and the hosted run, the changed files, the risks.
 
 none.
 
-> **Completion note (2026-11-28; claude-opus-5-5/max, as launched; about 50 minutes of working
-> time, 14:18 to 14:37 and 17:12 to the done-hash commit, the owner's answers to the first round
-> taking about 2 h 35 min of wall time).**
+> **Completion note (2026-11-28; claude-opus-5-5/max, as launched; about 45 minutes of working
+> time, 14:18 to 14:37 and 17:12 to the done-hash commit at about 17:37 EST, the owner's answers
+> to the first round taking about 2 h 35 min of wall time).**
 >
 > **What was done.** medrecsim moved from pnpm 11.25.0 to **12.23.0**, locally and in CI.
 > `scripts/provision-pnpm.mjs` now checks pnpm's wrapper against the hash in `packageManager`
@@ -214,7 +214,12 @@ none.
 > warning when that check fails, so `pmOnFail: error` stays. This PC's pnpm was reinstalled by
 > the script (12.23.0, the same binary bytes), and `pnpm --version` answers 12.23.0 in fresh
 > PowerShell, cmd and Git Bash. `pnpm verify` passes under Node 26.13.1 and pnpm 12.23.0 (30
-> files, 312 tests, 35 negative fixtures, 15,281 B gz, every check). Full record:
+> files, 312 tests, 35 negative fixtures, 15,281 B gz, every check), and hosted CI on the scratch
+> branch (run 46197178980 at `532dc42`) is green on both lanes, each provisioning its own binary
+> (`linux-x64`, `win32-x64`) against the lockfile's pin. GitHub's dependency graph reads the
+> two-document lockfile: its dependency-review compare finds no change between `main` and
+> `532dc42`, where it does find EP-11b's `@types/node` move, so Dependabot alerts and dependency
+> review keep seeing the project's packages. Full record:
 > [docs/handoffs/EP-11c.md](../docs/handoffs/EP-11c.md).
 >
 > **Owner decisions.**
@@ -225,11 +230,12 @@ none.
 > | 2 | The exact 12.x | 12.23.0 (recommended) | `packageManager` and the lockfile's first document |
 > | 3 | `pmOnFail` with UniGetUI moving the PC's pnpm | Keep `error`; UniGetUI skips pnpm (recommended) | Kept; OT-2; devenv told below |
 > | 4 | This PC's pnpm | Run the script now (recommended) | Done: 12.23.0 by the script, the nested package UniGetUI's install left removed |
-> | 5 | Hosted CI before the owner's push | Push the EP-11c commit to `scratch/ep-11c` and check GitHub's dependency compare (recommended) | See the done-hash commit's addition below |
+> | 5 | Hosted CI before the owner's push | Push the EP-11c commit to `scratch/ep-11c` and check GitHub's dependency compare (recommended) | run 46197178980 at `532dc42`: `build-test` ubuntu and windows green (25 steps each); compare `main`…`532dc42`: no dependency change; the branch deleted |
 > | 6 | CHANGELOG wording (shown in full) | Under "Changed" (recommended) | Applied |
 >
-> Commits run under the autopilot (crw D-22): the EP-11c commit (the roadmap row's done hash),
-> then the done-hash commit; the push of `main` is the owner's.
+> Commits run under the autopilot (crw D-22): the EP-11c commit `532dc42` (the roadmap row's
+> done hash), then the done-hash commit; the push of `main` is the owner's (GitHub's `main` is at
+> `397c41d`, seven commits behind with the done-hash commit).
 >
 > **Routine choices** (logged in the handoff): the binary's hash read from the lockfile document
 > pnpm writes rather than a file of our own; anchored regular expressions over that document;

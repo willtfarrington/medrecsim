@@ -2,8 +2,8 @@
 
 **Status:** complete — six owner decisions ruled 2026-11-28 (see "Owner decisions"); the push of
 `main` is the owner's · **Date:** 2026-11-28 · **Brief:** roadmap/EP-11c-pnpm-12.md ·
-**Commits:** the EP-11c commit (the roadmap row's done hash) and the done-hash commit, which
-records the hosted run below.
+**Commits:** `532dc42` (the EP-11c commit; the roadmap row's done hash) and the done-hash
+commit, which records the hosted run below.
 
 ## Completed scope
 
@@ -105,8 +105,8 @@ removed; THIRD-PARTY.md unchanged (no runtime change; pnpm is never redistribute
 | `pnpm verify` on the final tree | lint, Prettier clean, typecheck (svelte-check 467 files 0/0, tsc), **312 tests** (30 files), content validate 0 errors (the 3 known warnings), **35** negative fixtures + positive control, schema export current, compile, build, budget **15,281 B gz = 5.0 %**, no-network, SPDX (192), assets, claims, action pins (7), layer separation — all PASS, exit 0 (40 s) ✔ |
 | Engine enforcement and the pin under pnpm 12 | trials T5–T7 and S1 ✔ |
 | Provisioning refusals | R1–R8′ ✔ |
-| Hosted CI, scratch branch `scratch/ep-11c` | recorded in the done-hash commit (below) |
-| GitHub's dependency graph on the two-document lockfile | recorded in the done-hash commit (below) |
+| Hosted CI, scratch branch `scratch/ep-11c` at `532dc42` (run 46197178980) | `build-test` ubuntu and windows green (25 steps each): "pnpm 12.23.0 and @pnpm/exe.linux-x64 downloaded" on ubuntu, "… @pnpm/exe.win32-x64 …" on windows, "each SHA-512 matches its pin", "installed and first on PATH" (`--beside-node`); frozen install with pnpm v12.23.0; 312 tests (30 files), 35 fixtures, 15,281 B gz, SPDX 192 and 7 action pins on both lanes. `dco` and `dependency-review` skipped by design on push; the branch deleted after ✔ |
+| GitHub's dependency graph on the two-document lockfile | `GET …/dependency-graph/compare/397c41d…532dc42` (GitHub's `main` against the EP-11c commit): no change; the control, EP-11b's `54e632e^…54e632e`, lists the `@types/node` and `undici-types` moves in `medrecsim/pnpm-lock.yaml`. GitHub reads the project document and ignores the pin document, so Dependabot alerts (A4) and dependency review (C7) keep seeing the 206-package closure; pnpm itself is not in the graph (`main`'s SBOM: 257 npm entries, no `pnpm`) ✔ |
 | Leak screen over new and modified files | 0 hits (paths, usernames, e-mail) ✔ |
 | No current document names pnpm 11 as the toolchain | remaining mentions are dated history (EP-8 and EP-11b text kept by design) ✔ |
 
@@ -182,12 +182,15 @@ THIRD-PARTY.md.
 4. **pnpm 12 accepted the `node_modules` pnpm 11 had linked**: the frozen install finished in
    1.5 s without relinking.
 5. **Lockfile tools that read only the first YAML document** see the pnpm pin and none of the
-   project's packages; pnpm's lockfile documentation says so (outcome for GitHub below).
+   project's packages; pnpm's lockfile documentation says so. GitHub's dependency graph is not
+   one of them (verification table), but any other scanner pointed at the lockfile should be
+   checked the same way.
 
 ## Risks / notes for the next session
 
-- **The owner's push of `main`** runs Pages on the EP-11c commit and the done-hash commit;
-  expected as on the scratch branch.
+- **The owner's push of `main`** (GitHub's `main` is at `397c41d`, seven commits behind: EP-12b,
+  EP-12d, the EP-11c row and this EP with their hash commits) runs Pages on the done-hash
+  commit; expected green, as on the scratch branch.
 - **`--beside-node`** runs only on the hosted runners (both lanes, the scratch run); there is
   no macOS run, and no platform package beyond win32-x64 and linux-x64 has been installed.
 - **UniGetUI** updates the PC's pnpm until OT-2 is done; until then an update stops `pnpm` in
