@@ -480,6 +480,7 @@ ROAD planning process.
   or stay on Node 24 with a second install beside Node 26 on the machine. A scope addition under
   D-RISK-002, made by the owner; D-ROAD-005 stands, EP-12 now following EP-11b. *(owner
   decision of 2026-11-26, EP-11a)*
+
   *Addendum (2026-11-28, EP-12c, the owner's choice; from devenv's IN-3):* the dates above are
   corrected by UniGetUI's operation history: winget moved this PC from Node 24.22.1 to 26.13.0
   on 2026-10-29, when Corepack went, and to 26.13.1 on 2026-11-12, not on 2026-11-10 as EP-11a

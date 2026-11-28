@@ -4,7 +4,7 @@ title: "Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8)"
 size: M
 model: claude-opus-5-5
 effort: max
-status: in-progress
+status: done
 ---
 
 # EP-12c — Debrief data contract + golden harness
@@ -163,4 +163,49 @@ the debrief data's shape for EP-18 and EP-24.
 
 ## Parked → final-roadmap.md
 
-none yet.
+none.
+
+> **Completion note (2026-11-28; claude-opus-5-5/max, as launched — the VS Code panel's own
+> setting is not readable from inside the session; about 50 minutes of working time, 17:50 to
+> the done-hash commit at about 18:40 EST, the owner's two rounds of answers and the three hosted
+> runs included).**
+>
+> **What was done.** `getDebrief()` returns the debrief data beside the five subscores: an event
+> log derived from the action log by folding it again (twelve event kinds, each with its
+> action's log position and simulated minute, minutes never decreasing); per discrepancy the
+> reveal card, every path's unit timings and the (earliest-knowable, accessed, logged) triple
+> under the owner's within-reach rule (D-PED-003); and the authored joins, every citation
+> resolved once (D-RISK-003). The golden harness replays three authored scripts on the exemplar
+> (full credit, hint-using, unsafe path) to committed snapshots in CI stage 6 (`pnpm run
+> golden`; `--update` rewrites them, which the pull-request template flags for the owner's
+> review, OQ-8). `pnpm verify` passes (31 files, 333 tests; golden 6 of 6). Hosted, on the
+> scratch branch: run 46202105070 green on both lanes; the break run 46202257497 red at the
+> golden step (and at the unit tests); the revert run 46202422458 green. Full record:
+> [docs/handoffs/EP-12c.md](../docs/handoffs/EP-12c.md).
+>
+> **Owner decisions.**
+>
+> | # | Decision | Owner's answer | Outcome |
+> |---|---|---|---|
+> | 1 | The debrief's earliest-knowable rule | Within reach (recommended) | `debrief/knowable.ts`; D-PED-003 |
+> | 2 | IN-3's disposition | The inbox line and a dated addendum to D-ROAD-006 (recommended) | Ticked; the addendum corrects the Node dates |
+> | 3 | Hosted CI and the snapshot-break demo | A scratch branch, three runs, then deleted (recommended) | Runs 46202105070 (green), 46202257497 (red at the golden step), 46202422458 (green); the branch deleted |
+> | 4 | The pull-request template's golden wording | Name the command and the folder (recommended) | Landed as the handoff quotes it |
+> | 5 | CHANGELOG wording (shown in full) | The intro clause and two Added bullets (recommended) | Applied |
+> | 6 | How the rule is recorded | D-PED-003 and an appendix pointer (recommended) | DECISIONS.md; clinical-model.md §4 addendum |
+>
+> Commits run under the autopilot (crw D-22): the EP-12c commit `1e66114` (the roadmap row's
+> done hash), then the done-hash commit; the scratch branch's `f0e015b` and `a30bbc7` were
+> deleted with it. The push of `main` is the owner's (GitHub's `main` is at `964d051`, two
+> commits behind with the done-hash commit).
+>
+> **Routine choices** (logged in the handoff): the event log as a second fold of the applied
+> log; causal order within an action, triggers at their authored instants with the minute the
+> clock crossed them; every authored action entry carried, not only the matched ones; the
+> golden run as its own Vitest config rooted at the workspace; stage 6 running whenever install
+> succeeded; snapshots outside prettier; the no-composite allowlist grown by log positions,
+> attempts and minute durations only, with `asOfMinutes` allowed to be negative.
+>
+> **For later sessions.** EP-13 is next in table order. EP-14's brief note carries the
+> golden-script and readiness instructions; EP-18's and EP-24's carry the debrief data's shape.
+> The owner's tick of OT-2 in `roadmap/owner-tasks.md` is still uncommitted, left as it was.

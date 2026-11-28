@@ -2,8 +2,8 @@
 
 **Status:** complete — four owner decisions at pickup and two before the commit, 2026-11-28 (see
 "Owner decisions"); the push of `main` is the owner's · **Date:** 2026-11-28 · **Brief:**
-roadmap/EP-12c-debrief-data-golden-harness.md · **Commits:** the EP-12c commit (the roadmap
-row's done hash) and the done-hash commit, which records the hosted runs below.
+roadmap/EP-12c-debrief-data-golden-harness.md · **Commits:** `1e66114` (the EP-12c commit; the
+roadmap row's done hash) and the done-hash commit, which records the hosted runs below.
 
 ## Completed scope
 
@@ -214,7 +214,19 @@ Commits run under the autopilot (crw D-22); the push of `main` is the owner's.
 
 ## Hosted CI and the snapshot-break demo
 
-Pending at the EP-12c commit; the done-hash commit records the three runs on `scratch/ep-12c`.
+On the owner's word (decision 3), three runs on `scratch/ep-12c` (CI runs on `scratch/**`
+pushes), each pushed only after the previous run had finished (a new push cancels a running one
+on that branch); `main` was not pushed.
+
+| Run | Commit | What it carried | Result |
+|---|---|---|---|
+| 46202105070 | `1e66114`, the EP-12c commit | the harness and snapshots as committed | success: `build-test` ubuntu and windows, 26 steps each; the new "Golden harness" step passed 6 of 6 on both, so the snapshots written on Windows match on Linux byte for byte |
+| 46202257497 | `f0e015b`, scratch only | one scoring rule changed: D-SCOR-004 (2)'s comparison reversed in `scoring/detection.ts`, so a find after a reveal-source hint no longer counts as found with support; snapshots not updated | failure on both jobs: the Test step (four D-SCOR-004 (2) unit tests in `detection.test.ts`) and the Golden harness step, which ran after the failed stage as designed: `hint-using replays to its snapshot` mismatched (1 failed, 5 passed), its diff `"outcome": "partially-met"` → `"met"`, `found-with-support` → `logged-accepted-classification`, the standard tier's tally `met` 1 → 2 and `partiallyMet` 1 → 0; Build and the later steps skipped |
+| 46202422458 | `a30bbc7`, scratch only | the revert, a tree identical to `1e66114` | success on both jobs, 26 steps each, the Golden harness 6 of 6 |
+
+The remote branch and the local break and revert commits were deleted afterwards (`git
+ls-remote` lists no `scratch/*`); `main` never carried them. The owner's push of `main` runs
+Pages on the EP-12c tree, expected green as run 46202105070 was.
 
 ## Changed files
 
