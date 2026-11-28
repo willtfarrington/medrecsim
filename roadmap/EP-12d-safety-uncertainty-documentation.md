@@ -173,8 +173,9 @@ inherits.
 none.
 
 > **Completion note (2026-11-27; claude-opus-5-5/max, as launched — the VS Code panel's own
-> setting is not readable from inside the session; the duration is recorded at the done-hash
-> commit).**
+> setting is not readable from inside the session; about 38 minutes of working time, 20:59 to
+> the done-hash commit at about 21:37 EST, the owner's two rounds of answers and the hosted run
+> included).**
 >
 > **What was done.** The last three of the five subscores, in the frame EP-12b built: after
 > signature `getDebrief()` returns action safety (one tally: the admission-action lines),
@@ -186,7 +187,8 @@ none.
 > with its mechanism-of-harm text; the case loader now refuses a compiled `byTime` that is not an
 > absolute instant. The owner's ruling on the one open point is D-SCOR-006, with a pointer
 > addendum under clinical-model §4. `pnpm verify` passes under Node 26.13.1 and pnpm 11.25.0
-> (30 files, 312 tests — 31 new; 35 negative fixtures; 15,281 B gz, unchanged; all checks).
+> (30 files, 312 tests — 31 new; 35 negative fixtures; 15,281 B gz, unchanged; all checks), and
+> hosted CI on the scratch branch (run 46098436701 at `48e84c8`) is green on both lanes.
 > EP-12b's three 300-session properties and the no-composite test now walk every item of all
 > five subscores with their logic unchanged; letting a required escalation read the latest
 > attempt on any channel fails the escalation property (checked by a temporary mutation). Full
@@ -198,11 +200,11 @@ none.
 > |---|---|---|---|
 > | 1 | False certainty when the working history has no line for the medication | Judged only on a line (recommended) | D-SCOR-006 |
 > | 2 | CHANGELOG wording (shown in full) | Intro clause + one Added bullet (recommended) | Applied |
-> | 3 | Hosted CI before the owner's push | Push the commit to `scratch/ep-12d` (recommended) | The run is recorded at the done-hash commit |
+> | 3 | Hosted CI before the owner's push | Push the commit to `scratch/ep-12d` (recommended) | run 46098436701 at `48e84c8`: `build-test` ubuntu and windows green (25 steps each); the branch deleted |
 > | 4 | This PC's global pnpm, 12.23.0 since 14:27 today (the pin is 11.25.0) | Owner task and a note to devenv (recommended) | OT-1; handed on below |
 >
-> Commits run under the autopilot (crw D-22): the EP-12d commit (the roadmap row's done hash),
-> then the done-hash commit; the push of `main` is the owner's.
+> Commits run under the autopilot (crw D-22): the EP-12d commit `48e84c8` (the roadmap row's
+> done hash), then the done-hash commit; the push of `main` is the owner's.
 >
 > **Routine choices** (logged in the handoff): an action-set entry's medication from its target,
 > else its discrepancy; every entry of the deciding band named with its text; "judged against a

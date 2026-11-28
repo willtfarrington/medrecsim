@@ -2,8 +2,8 @@
 
 **Status:** complete — one owner decision at pickup and three at close, 2026-11-27 (see "Owner
 decisions"); the push of `main` is the owner's · **Date:** 2026-11-27 · **Brief:**
-roadmap/EP-12d-safety-uncertainty-documentation.md · **Commits:** the EP-12d commit (the roadmap
-row's done hash) and the done-hash commit, which records the hosted run below.
+roadmap/EP-12d-safety-uncertainty-documentation.md · **Commits:** `48e84c8` (the EP-12d commit;
+the roadmap row's done hash) and the done-hash commit, which records the hosted run below.
 
 ## Completed scope
 
@@ -120,8 +120,18 @@ Commits run under the autopilot (crw D-22); the push of `main` is the owner's.
 
 ## Hosted CI
 
-On the owner's word (decision 3), the EP-12d commit is pushed to `scratch/ep-12d` (CI runs on
-`scratch/**` pushes) and `main` is not pushed. The run is recorded at the done-hash commit.
+On the owner's word (decision 3), `48e84c8` was pushed to `scratch/ep-12d` (CI runs on
+`scratch/**` pushes) and `main` was not pushed. Run **46098436701** at `48e84c8`, conclusion
+success:
+
+| Job | Result |
+|---|---|
+| `build-test (ubuntu-latest)` | success, 25 steps: Node 26.13.1; pnpm 11.25.0 downloaded, SHA-512 matching `packageManager`, installed and first on PATH; 30 files, 312 tests; 35 negative fixtures and the positive control; 15,281 B gz = 5.0 %; SPDX (192 files), action pins (7), layer separation PASS |
+| `build-test (windows-latest)` | success, 25 steps: the same lines |
+| `dco`, `dependency-review` | skipped by design (pull-request events only) |
+
+The remote branch was deleted afterwards (`git ls-remote` shows no `scratch/ep-12d`). The
+owner's push of `main` runs Pages on the same tree, expected green as here.
 
 ## Changed files
 
