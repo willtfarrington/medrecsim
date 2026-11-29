@@ -117,7 +117,7 @@ manual (EP-19a, D-ROAD-004).
 | EP-12d | [Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005, D-SCOR-006)](EP-12d-safety-uncertainty-documentation.md) | M | EP-12b | core | ☑ `48e84c8` |
 | EP-11c | [pnpm 12: the pin, its provisioning and the PC's pnpm (D-ROAD-007)](EP-11c-pnpm-12.md) | M | EP-11b | core | ☑ `532dc42` |
 | EP-12c | [Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8)](EP-12c-debrief-data-golden-harness.md) | M | EP-12d | core | ☑ `1e66114` |
-| EP-13 | [Formulary wave 1a: C01's medicines, the common OTC set and the package groundwork (D-DATA-001, D-DATA-004)](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
+| EP-13 | [Formulary wave 1a: C01's medicines, the common OTC set and the package groundwork (D-DATA-001, D-DATA-004)](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☑ `4ae3d4b` |
 | EP-14 | [Case C01 exemplar + review](EP-14-case-c01.md) | M | EP-12c, EP-13 | core | ☐ |
 | EP-15 | [App shell & accessibility skeleton](EP-15-app-shell.md) | M | EP-8, EP-10 | core | ☐ |
 | EP-16 | [Chart surfaces v1: chips & citing](EP-16-chart-surfaces.md) | M | EP-15, EP-9 | core | ☐ |
@@ -260,7 +260,11 @@ complete reviewed case roster (11 cases per the OQ-2 ruling) with the coverage m
   The three waves together aim at the original 70–90 band; any shortfall and the partners still
   missing (from wave 1a: lamotrigine, atomoxetine, acetazolamide, hydroxychloroquine,
   hydromorphone, hydroxyurea) are named for EP-33. Bumps to 0.3.0; review record v3; not done
-  until the signed record is committed.
+  until the signed record is committed. **From EP-13:** the pre-commit gitleaks scan's
+  generic-api-key rule reads the "api" inside the drug's name as a key name, so the name
+  followed by a comma or colon and one long unbroken word (the slash-joined HIV combination
+  did it) blocks the commit as a secret. Word around it (end a list with that drug, or follow
+  it with "and"); never bypass the hook.
 - **EP-24.** **From EP-12c:** the debrief data, `getDebrief().debrief`, is the evidence-timeline
   debrief's whole input, so neither timeline view reaches around the seam (D-UX-004): `events`
   (each with its action's log position `seq` and its simulated minute, minutes never decreasing;

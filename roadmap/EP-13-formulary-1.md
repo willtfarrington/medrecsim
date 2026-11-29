@@ -211,9 +211,12 @@ brief note.)*
 > | 5 | The record's credential line | "physician" (recommended) | `reviewer.credential: physician` |
 > | 6 | Public wording (CHANGELOG intro, Added and Content bullets, CLAIMS C3) | Apply all four (recommended) | Applied as shown (the old "None reviewed" Content bullet replaced; a now-redundant C3 clause dropped) |
 >
-> Commits run under the autopilot (crw D-22): the EP-13 commit (the roadmap row's done hash),
-> then the done-hash commit. The push of `main` is the owner's; hosted CI first runs the new
-> `content:flags` step then.
+> Commits run under the autopilot (crw D-22): the EP-13 commit `4ae3d4b` (the roadmap row's
+> done hash), then the done-hash commit. The first attempt was blocked by the pre-commit
+> gitleaks scan, a false positive on two prose drug lists (the generic-api-key rule read the
+> "api" inside an antipsychotic's name as a key name). The lists were reworded, the hook was
+> never bypassed, and EP-13b's note carries the warning. The push of `main` is the owner's;
+> hosted CI first runs the new `content:flags` step then.
 >
 > **Routine choices** (logged in the handoff):
 >
