@@ -181,8 +181,8 @@ Candidate distractor-entry list for OQ-5 padding (recorded, not authored) if ide
 *(EP-13: none parked; the ISMP partners still missing are named in the handoff and in EP-13b's
 brief note.)*
 
-> **Completion note (2026-11-28; claude-opus-5-5/max, as launched and as run; about 45 minutes
-> of working time, 18:49 to the done-hash commit at about 19:35 EST, the owner's two rounds of
+> **Completion note (2026-11-28; claude-opus-5-5/max, as launched and as run; about 35 minutes
+> of working time, 18:49 to the done-hash commit at 19:24 EST, the owner's two rounds of
 > answers included).**
 >
 > **What was done.** Wave 1 was split at pickup into three M rows: EP-13 (this, wave 1a),
