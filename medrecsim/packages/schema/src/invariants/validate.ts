@@ -122,6 +122,7 @@ export function validateFormulary(
     input.manifest,
     ...input.entries,
     ...(input.citations ? [input.citations] : []),
+    ...(input.reviewRecord ? [input.reviewRecord] : []),
   ];
   findings.push(...spdxChecks('INV-SPDX-001', allFiles, ctx.expectedSpdx));
 
@@ -133,6 +134,9 @@ export function validateFormulary(
   }
   const citations = input.citations
     ? parseFile(input.citations, CitationsDocument, findings)
+    : null;
+  const review = input.reviewRecord
+    ? parseFile(input.reviewRecord, ReviewRecordDocument, findings)
     : null;
   if (!manifest || entries.length !== input.entries.length) return { findings, parsed: null };
 
@@ -165,6 +169,58 @@ export function validateFormulary(
     );
 
   const uses: CitationUse[] = [];
+  if (review && input.reviewRecord) {
+    // REVIEW-RECORD-TEMPLATE.md §5: the case record's shape with the package id and version. A
+    // wave in progress may run ahead of the latest record, so a version gap only warns.
+    const rf = input.reviewRecord.name;
+    if (review.bundleId !== manifest.id)
+      findings.push(
+        finding(
+          'INV-META-001',
+          'error',
+          rf,
+          ['bundleId'],
+          `bundleId "${review.bundleId}" ≠ formulary id "${manifest.id}"`,
+        ),
+      );
+    if (review.schemaVersion !== SCHEMA_VERSION)
+      findings.push(
+        finding(
+          'INV-VERS-001',
+          'error',
+          rf,
+          ['schemaVersion'],
+          `schemaVersion "${review.schemaVersion}" ≠ ${SCHEMA_VERSION}`,
+        ),
+      );
+    if (review.contentVersionReviewed !== manifest.formularyVersion)
+      findings.push(
+        finding(
+          'INV-META-001',
+          'warning',
+          rf,
+          ['contentVersionReviewed'],
+          `record certifies ${review.contentVersionReviewed} but the package is ${manifest.formularyVersion}: entries changed since are unreviewed`,
+        ),
+      );
+    if (review.disposition === 'returned')
+      findings.push(
+        finding(
+          'INV-META-001',
+          'warning',
+          rf,
+          ['disposition'],
+          `formulary ${review.contentVersionReviewed} was returned at review: its entries are not approved`,
+        ),
+      );
+    uses.push({
+      file: rf,
+      path: ['sourcesVerified'],
+      ids: review.sourcesVerified,
+      what: 'sourcesVerified',
+      scored: false,
+    });
+  }
   input.entries.forEach((file, i) => {
     const e = entries[i];
     if (!e) return;

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-liothyronine
+genericName: liothyronine
+class: thyroid hormone replacement (synthetic T3)
+forms:
+  - form: tablet
+    strengths:
+      - 5 mcg
+      - 25 mcg
+      - 50 mcg
+lasaPartners:
+  - rx-levothyroxine
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Small round white tablet with the strength in micrograms debossed on one side; the three
+  strengths differ only in that number.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-levothyroxine-2024

@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28;
+# RxNorm states micrograms (0.025 mg = 1,000 units), which the strengths below pair with units.
+schemaVersion: '0.1'
+id: rx-cholecalciferol
+genericName: cholecalciferol
+class: vitamin D3 supplement
+forms:
+  - form: tablet
+    strengths:
+      - 10 mcg (400 units)
+      - 25 mcg (1,000 units)
+      - 50 mcg (2,000 units)
+  - form: capsule
+    strengths:
+      - 25 mcg (1,000 units)
+      - 125 mcg (5,000 units)
+      - 1.25 mg (50,000 units)
+    concentrationNote: >-
+      Labels give vitamin D3 in micrograms or in international units (25 mcg is 1,000 units);
+      record the unit and the schedule, because a 1.25 mg (50,000-unit) capsule and a 25 mcg
+      (1,000-unit) tablet are easy to confuse on a list.
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Small round clear-yellow soft gel (capsules); the tablets are small, round and white.
+brandNamesFictional: []

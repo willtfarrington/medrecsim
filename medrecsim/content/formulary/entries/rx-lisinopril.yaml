@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-lisinopril
+genericName: lisinopril
+class: ACE inhibitor (antihypertensive)
+forms:
+  - form: tablet
+    strengths:
+      - 2.5 mg
+      - 5 mg
+      - 10 mg
+      - 20 mg
+      - 30 mg
+      - 40 mg
+  - form: oral-solution
+    strengths:
+      - 1 mg/mL
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Shield-shaped pink tablet with the strength debossed on one side; the 2.5 mg tablet is white.
+brandNamesFictional: []

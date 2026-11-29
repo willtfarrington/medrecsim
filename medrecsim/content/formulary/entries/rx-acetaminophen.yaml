@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+# ISMP Confused Drug Names (June 2024) pairs acetaminophen with acetaZOLAMIDE, which is not in
+# this package version.
+schemaVersion: '0.1'
+id: rx-acetaminophen
+genericName: acetaminophen
+class: analgesic and antipyretic (not an NSAID)
+forms:
+  - form: tablet
+    strengths:
+      - 325 mg
+      - 500 mg
+  - form: oral-suspension
+    strengths:
+      - 160 mg/5 mL
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes:
+  - text: >-
+      It is an ingredient of other prescription and over-the-counter products, and the
+      over-the-counter label warns that severe liver damage may occur above 4,000 mg in 24 hours
+      or with other acetaminophen-containing drugs, so a history counts every product that
+      contains it.
+    citations:
+      - cit-dailymed-acetaminophen-liver-2026
+pillAppearanceText: >-
+  White capsule-shaped caplet with 500 debossed (500 mg); the 325 mg tablet is small, round and
+  white.
+brandNamesFictional: []

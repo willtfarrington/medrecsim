@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+# ISMP Confused Drug Names (June 2024) also pairs hydroCHLOROthiazide with hydroxychloroquine,
+# which is not in this package version.
+schemaVersion: '0.1'
+id: rx-hydrochlorothiazide
+genericName: hydrochlorothiazide
+class: thiazide diuretic (antihypertensive)
+forms:
+  - form: tablet
+    strengths:
+      - 12.5 mg
+      - 25 mg
+      - 50 mg
+  - form: capsule
+    strengths:
+      - 12.5 mg
+lasaPartners:
+  - rx-hydralazine
+  - rx-hydroxyzine
+tallManName: hydroCHLOROthiazide
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Round peach tablet with a score line and the strength debossed; the 12.5 mg capsule is teal
+  and white.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-hydrochlorothiazide-2024

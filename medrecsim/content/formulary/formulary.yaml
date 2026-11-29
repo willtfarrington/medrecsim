@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: CC-BY-4.0
 # medrecsim formulary package manifest (D-DATA-001, D-DATA-004). Entries live one per file under
-# entries/. Version 0.0.x = scaffold with placeholder entries only; wave 1 (EP-13) starts 0.1.0.
+# entries/. 0.0.x was the scaffold; 0.1.0 is wave 1a (EP-13). The two placeholder entries stay for
+# the exemplar bundle and are never compiled without --include-drafts.
 schemaVersion: '0.1'
 id: medrecsim-formulary
-formularyVersion: 0.0.1
-title: medrecsim synthetic formulary (scaffold — placeholder entries only, not reviewed)
+formularyVersion: 0.1.0
+title: medrecsim synthetic formulary

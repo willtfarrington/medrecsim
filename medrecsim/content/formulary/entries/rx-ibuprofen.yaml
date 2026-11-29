@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-ibuprofen
+genericName: ibuprofen
+class: nonsteroidal anti-inflammatory drug (NSAID)
+forms:
+  - form: tablet
+    strengths:
+      - 200 mg (over the counter)
+      - 400 mg
+      - 600 mg
+      - 800 mg
+  - form: capsule
+    strengths:
+      - 200 mg (liquid-filled; over the counter)
+  - form: oral-suspension
+    strengths:
+      - 100 mg/5 mL
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes:
+  - text: >-
+      Like other NSAIDs, it can cause new or worsened high blood pressure, can reduce kidney
+      function (risk is greatest with impaired kidney function, heart failure, diuretics or ACE
+      inhibitors, and older age) and can cause stomach or intestinal bleeding; ask specifically
+      about over-the-counter use.
+    citations:
+      - cit-dailymed-ibuprofen-nsaid-2026
+pillAppearanceText: >-
+  Round brown film-coated tablet with the strength debossed (200 mg, over the counter); the
+  prescription strengths are white, oval and larger, and the liquid-filled capsule is clear
+  green.
+brandNamesFictional: []

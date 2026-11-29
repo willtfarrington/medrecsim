@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+# ISMP Confused Drug Names (June 2024) also pairs levothyroxine with lamoTRIgine and with a
+# digoxin brand; lamotrigine is not in this package version, and brand names are never written.
+schemaVersion: '0.1'
+id: rx-levothyroxine
+genericName: levothyroxine
+class: thyroid hormone replacement (synthetic T4)
+forms:
+  - form: tablet
+    strengths:
+      - 25 mcg
+      - 50 mcg
+      - 75 mcg
+      - 88 mcg
+      - 100 mcg
+      - 112 mcg
+      - 125 mcg
+      - 137 mcg
+      - 150 mcg
+      - 175 mcg
+      - 200 mcg
+      - 300 mcg
+  - form: capsule
+    strengths:
+      - 25 mcg
+      - 50 mcg
+      - 75 mcg
+      - 88 mcg
+      - 100 mcg
+      - 112 mcg
+      - 125 mcg
+      - 137 mcg
+      - 150 mcg
+      - 175 mcg
+      - 200 mcg
+lasaPartners:
+  - rx-liothyronine
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: true
+monitoringNotes:
+  - text: >-
+      Narrow therapeutic index: small changes in dose or product can move thyroid levels out of
+      range, so dose changes are guided by periodic TSH (with or without T4) checks alongside the
+      clinical picture.
+    citations:
+      - cit-dailymed-levothyroxine-nti-2026
+      - cit-dailymed-levothyroxine-tsh-2026
+  - text: >-
+      Iron and calcium supplements and antacids can reduce absorption; the label advises taking
+      levothyroxine at least 4 hours apart from them, so ask how and when it is taken alongside
+      any over-the-counter calcium.
+    citations:
+      - cit-dailymed-levothyroxine-absorption-2026
+pillAppearanceText: >-
+  Small capsule-shaped tablet with a score line on one side and the strength in micrograms
+  debossed on the other; each strength is its own colour, so a dose change also changes the
+  tablet's colour. The capsules are soft, oval and clear.
+brandNamesFictional: []
+citations:
+  - cit-dailymed-levothyroxine-nti-2026
+  - cit-ismp-cdn-levothyroxine-2024

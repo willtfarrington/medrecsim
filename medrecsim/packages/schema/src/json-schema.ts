@@ -34,7 +34,7 @@ const DOCUMENTS: readonly { name: string; fileMatch: string[]; zod: z.ZodType }[
   },
   {
     name: 'review-record',
-    fileMatch: ['content/cases/*/review-record.yaml'],
+    fileMatch: ['content/cases/*/review-record.yaml', 'content/formulary/review-record.yaml'],
     zod: ReviewRecordDocument,
   },
   {

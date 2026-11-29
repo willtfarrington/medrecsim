@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28;
+# RxNorm states the salt weight, which the strengths below pair with the elemental calcium.
+schemaVersion: '0.1'
+id: rx-calcium-carbonate
+genericName: calcium carbonate
+class: calcium supplement and antacid
+forms:
+  - form: tablet
+    strengths:
+      - 1,250 mg (500 mg elemental calcium)
+      - 1,500 mg (600 mg elemental calcium)
+      - 500 mg chewable (200 mg elemental calcium)
+      - 750 mg chewable (300 mg elemental calcium)
+      - 1,000 mg chewable (400 mg elemental calcium)
+    concentrationNote: >-
+      Labels and lists mix the salt weight with the elemental calcium: a 1,250 mg calcium
+      carbonate tablet supplies 500 mg of elemental calcium, and a 1,500 mg tablet 600 mg, so
+      record which of the two a source states.
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Large oval white coated tablet, plain on both sides; the chewable tablets are round, chalky
+  and fruit-coloured.
+brandNamesFictional: []

@@ -1,6 +1,181 @@
 # SPDX-License-Identifier: CC-BY-4.0
-# Citation records for the formulary package (CITATION-POLICY.md §4: per-entry flags cite here).
-# Empty at the scaffold stage: placeholder entries carry no flags and therefore no rules.
+# Citation records for the formulary package (CITATION-POLICY.md §4: per-entry flags and
+# monitoring notes cite here). Wave 1a (EP-13): every record opened on 2026-11-28; labels read
+# through the DailyMed REST API (services/v2/spls/<set id>.xml), cited, never copied.
 schemaVersion: '0.1'
 bundleId: medrecsim-formulary
-citations: []
+citations:
+  - id: cit-ismp-cdn-hydrochlorothiazide-2024
+    claim: >-
+      The ISMP List of Confused Drug Names pairs hydroCHLOROthiazide with hydrALAZINE and with
+      hydrOXYzine, and hydrALAZINE with hydrOXYzine, printing these tall man letters.
+    source: ISMP-CONFUSED-NAMES-2024
+    publisher: Institute for Safe Medication Practices (ISMP), an affiliate of ECRI
+    title: ISMP List of Confused Drug Names
+    version-or-date: updated through June 2024
+    url: https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ConfusedDrugNames.pdf
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      Rows hydrALAZINE / hydroCHLOROthiazide, hydrALAZINE / hydrOXYzine and hydroCHLOROthiazide /
+      hydrOXYzine, each listed in both directions. Edition unchanged since the EP-6 access
+      (2026-09-02); PDF SHA-256 e3c4f0d685259d7f0fb4c864f380c5f11e4ca4ce04e981fc6f7a29167b36a2eb
+      at this access.
+  - id: cit-ismp-cdn-levothyroxine-2024
+    claim: >-
+      The ISMP List of Confused Drug Names pairs levothyroxine with liothyronine; no tall man
+      letters are printed for either name.
+    source: ISMP-CONFUSED-NAMES-2024
+    publisher: Institute for Safe Medication Practices (ISMP), an affiliate of ECRI
+    title: ISMP List of Confused Drug Names
+    version-or-date: updated through June 2024
+    url: https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ConfusedDrugNames.pdf
+    accessed: 2026-11-28
+    tier: A
+    notes: Rows levothyroxine / liothyronine and liothyronine / levothyroxine.
+  - id: cit-ismp-cdn-metformin-2024
+    claim: >-
+      The ISMP List of Confused Drug Names pairs metFORMIN with metroNIDAZOLE, printing these
+      tall man letters.
+    source: ISMP-CONFUSED-NAMES-2024
+    publisher: Institute for Safe Medication Practices (ISMP), an affiliate of ECRI
+    title: ISMP List of Confused Drug Names
+    version-or-date: updated through June 2024
+    url: https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ConfusedDrugNames.pdf
+    accessed: 2026-11-28
+    tier: A
+    notes: Rows metFORMIN / metroNIDAZOLE and metroNIDAZOLE / metFORMIN.
+  - id: cit-ismp-cdn-amlodipine-2024
+    claim: >-
+      The ISMP List of Confused Drug Names pairs amLODIPine with aMILoride, printing these tall
+      man letters.
+    source: ISMP-CONFUSED-NAMES-2024
+    publisher: Institute for Safe Medication Practices (ISMP), an affiliate of ECRI
+    title: ISMP List of Confused Drug Names
+    version-or-date: updated through June 2024
+    url: https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ConfusedDrugNames.pdf
+    accessed: 2026-11-28
+    tier: A
+    notes: Rows aMILoride / amLODIPine and amLODIPine / aMILoride.
+  - id: cit-dailymed-levothyroxine-nti-2026
+    claim: Levothyroxine sodium tablet labeling states that levothyroxine has a narrow therapeutic index.
+    source: DAILYMED-LEVOTHYROXINE-CAMBER-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler Camber Pharmaceuticals, Inc.)
+    title: LEVOTHYROXINE SODIUM tablets, for oral use — prescribing information
+    version-or-date: >-
+      SPL version 2, published 2026-11-23 (document effective date 2024-11-06; set id
+      b1ba1c7d-371a-4aa8-bee8-dd29b5e7da7e)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1ba1c7d-371a-4aa8-bee8-dd29b5e7da7e
+    accessed: 2026-11-28
+    tier: A
+    notes: §5.1, quoted — "Levothyroxine sodium tablets have a narrow therapeutic index."
+  - id: cit-dailymed-levothyroxine-tsh-2026
+    claim: >-
+      Levothyroxine labeling judges the adequacy of therapy by periodic TSH and/or T4 monitoring
+      together with the clinical status.
+    source: DAILYMED-LEVOTHYROXINE-CAMBER-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler Camber Pharmaceuticals, Inc.)
+    title: LEVOTHYROXINE SODIUM tablets, for oral use — prescribing information
+    version-or-date: >-
+      SPL version 2, published 2026-11-23 (document effective date 2024-11-06; set id
+      b1ba1c7d-371a-4aa8-bee8-dd29b5e7da7e)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1ba1c7d-371a-4aa8-bee8-dd29b5e7da7e
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      Highlights, §2.3, quoted — "Adequacy of therapy determined with periodic monitoring of TSH
+      and/or T4 as well as clinical status."
+  - id: cit-dailymed-levothyroxine-absorption-2026
+    claim: >-
+      Levothyroxine labeling advises taking it at least 4 hours before or after drugs known to
+      interfere with its absorption, naming iron and calcium supplements and antacids.
+    source: DAILYMED-LEVOTHYROXINE-CAMBER-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler Camber Pharmaceuticals, Inc.)
+    title: LEVOTHYROXINE SODIUM tablets, for oral use — prescribing information
+    version-or-date: >-
+      SPL version 2, published 2026-11-23 (document effective date 2024-11-06; set id
+      b1ba1c7d-371a-4aa8-bee8-dd29b5e7da7e)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1ba1c7d-371a-4aa8-bee8-dd29b5e7da7e
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      §2.1, quoted — "Administer at least 4 hours before or after drugs that are known to
+      interfere with absorption." §17, quoted — "Inform patients that agents such as iron and
+      calcium supplements and antacids can decrease the absorption of levothyroxine."
+  - id: cit-dailymed-ibuprofen-nsaid-2026
+    claim: >-
+      Ibuprofen labeling warns of new or worsened hypertension, of renal toxicity with the
+      greatest risk in impaired renal function, heart failure, liver dysfunction, diuretic or
+      ACE-inhibitor use and older age, and of serious gastrointestinal bleeding, ulceration and
+      perforation.
+    source: DAILYMED-IBUPROFEN-PDRX-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler PD-Rx Pharmaceuticals, Inc.)
+    title: Ibuprofen Tablets, USP — prescribing information
+    version-or-date: >-
+      SPL version 7, published 2026-11-23 (label revised 08/2025; set id
+      dc91a427-8214-484b-af72-52075b2286a1)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc91a427-8214-484b-af72-52075b2286a1
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      Warnings — Hypertension, Renal Effects, Gastrointestinal Effects. Quoted — "Patients at
+      greatest risk of this reaction are those with impaired renal function, heart failure, liver
+      dysfunction, those taking diuretics and ACE inhibitors, and the elderly."
+  - id: cit-dailymed-naproxen-nsaid-2026
+    claim: >-
+      Naproxen labeling warns of new or worsened hypertension, of renal toxicity with the
+      greatest risk in impaired renal function, dehydration, hypovolemia, heart failure, liver
+      dysfunction, diuretic, ACE-inhibitor or ARB use and older age, and of serious
+      gastrointestinal bleeding, ulceration and perforation.
+    source: DAILYMED-NAPROXEN-QPHARMA-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler QPharma, Inc.)
+    title: NAPROXEN tablets, for oral use — prescribing information
+    version-or-date: >-
+      SPL version 9, published 2026-11-19 (document effective date 2026-11-10; set id
+      307aa67f-53b9-4c60-a328-091bbf6338d4)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=307aa67f-53b9-4c60-a328-091bbf6338d4
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      §5.2, §5.4 and §5.6. Quoted — "Patients at greatest risk of this reaction are those with
+      impaired renal function, dehydration, hypovolemia, heart failure, liver dysfunction, those
+      taking diuretics and ACE inhibitors or ARBs, and the elderly."
+  - id: cit-dailymed-metformin-renal-2026
+    claim: >-
+      Metformin labeling has renal function assessed before initiation and periodically, is
+      contraindicated below an eGFR of 30 mL/min/1.73 m², and is stopped at the time of, or
+      before, an iodinated contrast procedure when the eGFR is 30 to 60 or the contrast is given
+      intra-arterially.
+    source: DAILYMED-METFORMIN-MARKSANS-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler Marksans Pharma Limited)
+    title: Metformin Hydrochloride Tablets, for oral use — prescribing information
+    version-or-date: >-
+      SPL version 17, published 2026-11-27 (document effective date 2026-11-20; set id
+      b8004451-7b26-425b-b5ea-cbb1b08e30e3)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b8004451-7b26-425b-b5ea-cbb1b08e30e3
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      §2.3, quoted — "Assess renal function prior to initiation of Metformin Hydrochloride
+      Tablets and periodically thereafter." §4 (eGFR below 30). §2.4 — discontinue at the time
+      of, or prior to, an iodinated contrast imaging procedure with an eGFR between 30 and 60,
+      a history of liver disease, alcoholism or heart failure, or intra-arterial contrast.
+  - id: cit-dailymed-acetaminophen-liver-2026
+    claim: >-
+      The over-the-counter acetaminophen Drug Facts label warns that severe liver damage may
+      occur with more than 4,000 mg in 24 hours or with other drugs containing acetaminophen,
+      and says not to use it with any other drug containing acetaminophen.
+    source: DAILYMED-ACETAMINOPHEN-KROGER-2026
+    publisher: U.S. National Library of Medicine, DailyMed (labeler The Kroger Co.)
+    title: Acetaminophen tablets — over-the-counter Drug Facts label
+    version-or-date: >-
+      SPL version 8, published 2026-11-23 (document effective date 2026-11-18; set id
+      8fb19444-f0e0-4d26-81e8-6a4b835056d8)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8fb19444-f0e0-4d26-81e8-6a4b835056d8
+    accessed: 2026-11-28
+    tier: A
+    notes: >-
+      Liver warning, quoted — "Severe liver damage may occur if you take more than 4,000 mg of
+      acetaminophen in 24 hours, with other drugs containing acetaminophen, 3 or more alcoholic
+      drinks every day while using this product." Do not use — "with any other drug containing
+      acetaminophen (prescription or nonprescription)."

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-cephalexin
+genericName: cephalexin
+class: first-generation cephalosporin antibacterial
+forms:
+  - form: capsule
+    strengths:
+      - 250 mg
+      - 500 mg
+      - 750 mg
+  - form: tablet
+    strengths:
+      - 250 mg
+      - 500 mg
+  - form: oral-suspension
+    strengths:
+      - 125 mg/5 mL
+      - 250 mg/5 mL
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: Capsule in two shades of green with the strength printed in black.
+brandNamesFictional: []

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-doxycycline
+genericName: doxycycline
+class: tetracycline-class antibacterial
+forms:
+  - form: capsule
+    strengths:
+      - 50 mg (hyclate or monohydrate)
+      - 100 mg (hyclate or monohydrate)
+  - form: tablet
+    strengths:
+      - 100 mg (hyclate or monohydrate)
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Light-blue capsule with the strength printed on it; the tablets are round, orange and
+  film-coated.
+brandNamesFictional: []

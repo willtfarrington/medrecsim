@@ -11,6 +11,7 @@
  *   compile [--out <dir>] [--include-drafts]                           EP-9 (ADR-3)
  *   schema-export [--check]                                            EP-9 (ADR-2 drift check)
  *   assets [--fix] [<file-or-dir>...]                                  EP-10 (asset hygiene)
+ *   flags [--write]                                                    EP-13 (formulary review table)
  *   coverage [--format table|json|md] [--gate]                         EP-20
  *   migrate <codemod-id> [--dry-run]                                   EP-34
  *
@@ -19,6 +20,7 @@
 import { runAssets } from './commands/assets.ts';
 import { runCompile } from './commands/compile.ts';
 import { runFixtures } from './commands/fixtures.ts';
+import { runFlags } from './commands/flags.ts';
 import { runSchemaExport } from './commands/schema-export.ts';
 import { runValidate } from './commands/validate.ts';
 import { parseFormat } from './report.ts';
@@ -36,6 +38,7 @@ function usage(): string {
     '  compile [--out <dir>] [--include-drafts] [--format pretty|json|github]',
     '  schema-export [--check]',
     '  assets [--fix] [<file-or-dir>...] [--format pretty|json|github]',
+    '  flags [--write]   (the formulary review table, content/formulary/FLAGS.md)',
     '  coverage    (arrives with EP-20)',
     '  migrate     (arrives with EP-34)',
     '',
@@ -123,6 +126,11 @@ function main(argv: readonly string[]): number {
         targets: positional,
         format: parseFormat(str('format')),
       });
+      console.log(r.output);
+      return r.ok ? 0 : 1;
+    }
+    case 'flags': {
+      const r = runFlags(paths, { write: flags.get('write') === true });
       console.log(r.output);
       return r.ok ? 0 : 1;
     }

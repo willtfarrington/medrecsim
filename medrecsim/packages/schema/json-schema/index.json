@@ -35,7 +35,8 @@
       "name": "review-record",
       "file": "review-record.schema.json",
       "fileMatch": [
-        "content/cases/*/review-record.yaml"
+        "content/cases/*/review-record.yaml",
+        "content/formulary/review-record.yaml"
       ]
     },
     {

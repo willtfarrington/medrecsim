@@ -50,6 +50,8 @@ export interface FormularyInput {
   manifest: ContentFile;
   entries: readonly ContentFile[];
   citations: ContentFile | null;
+  /** `review-record.yaml` beside the package (REVIEW-RECORD-TEMPLATE.md §5); absent until signed. */
+  reviewRecord?: ContentFile | null;
 }
 
 export interface UniverseInput {

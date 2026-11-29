@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Public review record for the medrecsim formulary package, version 0.1.0 (wave 1a, EP-13).
+# Shape: docs/clinical/REVIEW-RECORD-TEMPLATE.md §1, applied to a formulary package as §5 says
+# (no pre-brief badge). The two placeholder entries kept for the exemplar bundle are not part of
+# this review and are never compiled.
+recordVersion: 1
+bundleId: medrecsim-formulary
+contentVersionReviewed: 0.1.0
+schemaVersion: '0.1'
+reviewDate: 2026-11-28
+
+reviewModel: physician-reviewed (single reviewer)
+reviewer:
+  role: project owner
+  credential: physician
+
+checklistVersions:
+  clinicalSelfReview: '1.0'
+  stigmaSafety: '1.0'
+  citationPolicy: '1.0'
+
+disposition: approved
+changesMade: []
+frozenItems: []
+
+sourcesVerified:
+  - cit-ismp-cdn-amlodipine-2024
+  - cit-ismp-cdn-hydrochlorothiazide-2024
+  - cit-ismp-cdn-levothyroxine-2024
+  - cit-ismp-cdn-metformin-2024
+  - cit-dailymed-levothyroxine-nti-2026
+  - cit-dailymed-levothyroxine-tsh-2026
+  - cit-dailymed-levothyroxine-absorption-2026
+  - cit-dailymed-ibuprofen-nsaid-2026
+  - cit-dailymed-naproxen-nsaid-2026
+  - cit-dailymed-metformin-renal-2026
+  - cit-dailymed-acetaminophen-liver-2026
+
+findings:
+  - check: CSR-01
+    result: n/a
+    note: case-bundle section; a formulary package has no reference or evidence layer
+  - check: CSR-02
+    result: n/a
+    note: case-bundle section; no scenario
+  - check: CSR-03
+    result: n/a
+    note: case-bundle section; no interview or sources
+  - check: CSR-04.1
+    result: pass
+    note: >-
+      no wave-1a entry is on the ISMP List of High-Alert Medications in Acute Care Settings
+      (2024 edition, MS5760, opened 2026-11-28); every highAlert flag is false
+  - check: CSR-04.2 to CSR-04.6
+    result: n/a
+    note: no anticoagulant, insulin, time-critical or sensitive high-alert medicine in this wave
+  - check: CSR-05.3
+    result: n/a
+    note: case-level check (the LASA-phenotype case, C04)
+  - check: CSR-05.4
+    result: n/a
+    note: no fictional brand name in this wave
+  - check: CSR-06
+    result: n/a
+    note: case-bundle section; no discrepancies
+  - check: CSR-07
+    result: n/a
+    note: case-bundle section; no action sets
+  - check: CSR-08
+    result: n/a
+    note: case-bundle section; no escalations
+  - check: SS-03 to SS-10
+    result: n/a
+    note: no narrative, character, informant, NPC or pre-brief text in a formulary package
+  - check: SS-06.1
+    result: n/a
+    note: no patient or character; nothing to record for the EP-35 roster audit
+
+reReview:
+  triggers:
+    - annual
+    - issue-report
+    - clinical-semantics-migration
+  dueBy: 2027-11-28
+  supersedes: null
+
+changelogRef: CHANGELOG.md#0.1.0

@@ -45,6 +45,14 @@ comes before EP-12c, after EP-12d in the table: the owner keeps pnpm 12 as this 
 pnpm, where the project's pin (11.25.0 with `pmOnFail: error`) does not run without a scratch
 install.
 
+*(2026-11-28, EP-13 split at pickup, the owner's choice; D-ROAD-004.)* EP-13, formulary wave 1,
+proved about three M sessions (70–90 entries, each flagged one citing a Tier-A source opened in
+the session, each look-alike partner an entry of its own) and became three M rows: **EP-13**,
+wave 1a, C01's medicines, the common OTC set and the package groundwork; **EP-13a**, wave 1b,
+the high-alert set; **EP-13b**, wave 1c, the rest of the roster set. EP-13a and EP-13b head the
+R2 table, before EP-20 (the owner's choice): C01 contains no high-alert medicine, and the hazard
+set is first needed by the R2 case rows. EP-33 now depends on EP-13b.
+
 **Repository audit at planning time (2026-08-23):** public skeleton only — a two-line README,
 empty subdirectory READMEs, two commits, no license/CI/code. Everything below builds from zero.
 The repo is public during construction by decision (D-RISK-001); EP-0 lands the hygiene floor
@@ -109,7 +117,7 @@ manual (EP-19a, D-ROAD-004).
 | EP-12d | [Action safety, uncertainty & escalation, documentation quality (D-SCOR-004, D-SCOR-005, D-SCOR-006)](EP-12d-safety-uncertainty-documentation.md) | M | EP-12b | core | ☑ `48e84c8` |
 | EP-11c | [pnpm 12: the pin, its provisioning and the PC's pnpm (D-ROAD-007)](EP-11c-pnpm-12.md) | M | EP-11b | core | ☑ `532dc42` |
 | EP-12c | [Debrief data contract + golden harness (D-PED-002, D-QA-001, OQ-8)](EP-12c-debrief-data-golden-harness.md) | M | EP-12d | core | ☑ `1e66114` |
-| EP-13 | [Formulary wave 1](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
+| EP-13 | [Formulary wave 1a: C01's medicines, the common OTC set and the package groundwork (D-DATA-001, D-DATA-004)](EP-13-formulary-1.md) | M | EP-9, EP-6, EP-7 | core | ☐ |
 | EP-14 | [Case C01 exemplar + review](EP-14-case-c01.md) | M | EP-12c, EP-13 | core | ☐ |
 | EP-15 | [App shell & accessibility skeleton](EP-15-app-shell.md) | M | EP-8, EP-10 | core | ☐ |
 | EP-16 | [Chart surfaces v1: chips & citing](EP-16-chart-surfaces.md) | M | EP-15, EP-9 | core | ☐ |
@@ -169,7 +177,15 @@ manual (EP-19a, D-ROAD-004).
   of harm on unsafe entries, expected escalations (required with a `byTime` where timeliness is
   taught), one hint per target discrepancy, cited teaching notes, and actual-use knowability marks
   (an irreducibly uncertain fact gives a false-certainty item). The full readiness list is in
-  [docs/handoffs/EP-12c.md](../docs/handoffs/EP-12c.md).
+  [docs/handoffs/EP-12c.md](../docs/handoffs/EP-12c.md). **From EP-13:** C01 references
+  formulary 0.1.0 (wave 1a), set `formularyVersionRange` to admit it, and uses only its 21
+  entries: levothyroxine, liothyronine, amlodipine, amiloride, hydrochlorothiazide, hydralazine,
+  hydroxyzine, lisinopril, losartan, atorvastatin, metformin, metronidazole, cephalexin,
+  doxycycline, ibuprofen, naproxen, acetaminophen, aspirin, calcium carbonate, cholecalciferol
+  and calcium carbonate with cholecalciferol. TMP-SMX, the other statins, the PPIs and
+  metoprolol arrive with EP-13b in R2, so a C01 medicine outside the list is a gap to report, not
+  to author (formulary content needs its own review). The entries, their flags and their notes
+  are in `medrecsim/content/formulary/FLAGS.md`.
 - **EP-18.** **From EP-12c:** `getDebrief()` returns `{available, subscores, debrief}`. The score
   views read `subscores` (five subscores of named `{items, tally}` groups, no composite);
   `debrief.actionEntries` resolves an action-safety item's `actionEntryIds` to the authored card
@@ -195,6 +211,8 @@ complete reviewed case roster (11 cases per the OQ-2 ruling) with the coverage m
 
 | # | Brief | Size | Depends on | Core | Done |
 |---|-------|------|-----------|------|------|
+| EP-13a | Formulary wave 1b: the high-alert set (D-DATA-001, D-ROAD-004) | M | EP-13 | core | ☐ |
+| EP-13b | Formulary wave 1c: the rest of the roster set (D-DATA-001, D-ROAD-004) | M | EP-13a | core | ☐ |
 | EP-20 | [Coverage tool + full invariant suite](EP-20-coverage-invariants.md) | S | EP-9 | core | ☐ |
 | EP-21 | [Phone channel & escalations](EP-21-phone-escalations.md) | M | EP-18 | core | ☐ |
 | EP-22 | [Artifact viewer & source voices](EP-22-artifacts.md) | M | EP-16 | core | ☐ |
@@ -208,12 +226,41 @@ complete reviewed case roster (11 cases per the OQ-2 ruling) with the coverage m
 | EP-30 | [Case C09 — ART restart gap](EP-30-case-c09.md) | L | EP-14, EP-21 | core | ☐ |
 | EP-31 | [Case C10 — insulin/surrogate](EP-31-case-c10.md) | M | EP-14, EP-22, EP-23 | core | ☐ |
 | EP-32 | [Case C11 — clozapine](EP-32-case-c11.md) | L | EP-14, EP-23 | core | ☐ |
-| EP-33 | [Formulary wave 2](EP-33-formulary-2.md) | S | EP-13 | core | ☐ |
+| EP-33 | [Formulary wave 2](EP-33-formulary-2.md) | S | EP-13b | core | ☐ |
 | EP-34 | [Content-at-scale: gating & migrations](EP-34-content-scale.md) | S | EP-20, ≥3 case EPs | core | ☐ |
 | EP-35 | [Roster closure audit](EP-35-roster-closure.md) | S | EP-26–34 | core | ☐ |
 
 **Brief notes.**
 
+- **EP-13a.** (Split from EP-13 at its pickup, 2026-11-28, the owner's choice; D-ROAD-004.)
+  Formulary wave 1b, the high-alert set, on the conventions and tooling wave 1a set (EP-13's
+  brief, its handoff and `medrecsim/content/formulary/README.md`): warfarin and apixaban
+  (anticoagulants), insulin regular U-500, insulin regular U-100 and insulin aspart U-100 (with a
+  `concentrationNote` on the U-500 vs U-100 hazard), glipizide and glimepiride (the LASA pair
+  with tall man letters) and the other partners the ISMP List of Confused Drug Names gives them
+  (glyburide among them), methadone, and any further look-alike partner these need; warfarin's
+  narrow therapeutic index cited from labeling. From the original EP-13 brief, verbatim: "Tier-A
+  citation (version + access date) for every highAlert, timeCritical, LASA, and monitoring-note
+  flag: ISMP high-alert list, ISMP Confused Drug Names, DailyMed/FDA labels, etc., in the EP-6
+  YAML format." Every high-alert flag cites the current ISMP high-alert list (2024 edition,
+  MS5760, at EP-13's access; re-open it). Bumps `formularyVersion` to 0.2.0 with a CHANGELOG
+  entry; `pnpm content:validate` and `pnpm content:flags` green; the owner's sign-off gate
+  produces review record v2 (`supersedes: 1`, the 0.1.0 record moved to
+  `content/formulary/review-records/`). Not done until the signed record is committed.
+- **EP-13b.** (Split from EP-13 at its pickup, 2026-11-28, the owner's choice; D-ROAD-004.)
+  Formulary wave 1c, the rest of the roster set: carbidopa/levodopa IR and CR with entacapone
+  (time-critical: the ISMP/CMS definition plus a Tier B/C Parkinson source, CITATION-POLICY §7's
+  levodopa correction note), bictegravir/emtricitabine/tenofovir alafenamide with its
+  components, prednisone (and prednisolone, its ISMP partner), metoprolol succinate and tartrate
+  with one fictional brand (screened as NAME-SCREEN.md's fictional in-sim rule adapts: web,
+  RDAP, a USPTO mirror query in class 005, and the ISMP list by eye for a new look-alike pair,
+  CSR-05.4), omeprazole and pantoprazole, furosemide, potassium chloride, sulfamethoxazole/
+  trimethoprim with its components, the other statins, ezetimibe, clozapine, and their look-alike
+  partners.
+  The three waves together aim at the original 70–90 band; any shortfall and the partners still
+  missing (from wave 1a: lamotrigine, atomoxetine, acetazolamide, hydroxychloroquine,
+  hydromorphone, hydroxyurea) are named for EP-33. Bumps to 0.3.0; review record v3; not done
+  until the signed record is committed.
 - **EP-24.** **From EP-12c:** the debrief data, `getDebrief().debrief`, is the evidence-timeline
   debrief's whole input, so neither timeline view reaches around the seam (D-UX-004): `events`
   (each with its action's log position `seq` and its simulated minute, minutes never decreasing;
@@ -254,7 +301,7 @@ Critical path: EP-0 → EP-1 → EP-8 → EP-9 (fed by EP-6 → EP-7) → EP-11 
 EP-12c → EP-18 → EP-19
 (which also requires EP-13 → EP-14, the reviewed exemplar case), then
 EP-21/23/24 and the case wave → EP-35 → EP-36 → EP-38. Genuinely parallel lanes after EP-14:
-UI EPs (21–25), case EPs (26–32, mutually independent), and formulary/tooling (33–34). The
+UI EPs (21–25), case EPs (26–32, mutually independent), and formulary/tooling (13a, 13b, 33–34). The
 schedule-shaping constraint is **owner review bandwidth**, not engineering: seven case EPs each
 end at an owner sign-off gate, and the three sensitive L-cases (EP-29/30/32) should not be
 scheduled back-to-back (risk R-1 in the [risk register](appendices/risk-register.md)).

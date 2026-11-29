@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-metronidazole
+genericName: metronidazole
+class: nitroimidazole antibacterial and antiprotozoal
+forms:
+  - form: tablet
+    strengths:
+      - 250 mg
+      - 500 mg
+  - form: capsule
+    strengths:
+      - 375 mg
+lasaPartners:
+  - rx-metformin
+tallManName: metroNIDAZOLE
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: Oblong white tablet with the strength debossed on one side; the capsule is grey.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-metformin-2024

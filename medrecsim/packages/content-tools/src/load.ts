@@ -118,6 +118,13 @@ export function loadFormulary(paths: Paths): LoadedFormulary | null {
     citations = loaded.file;
     lines.set(loaded.file.name, loaded.lines);
   }
+  const reviewPath = join(paths.formularyDir, 'review-record.yaml');
+  let reviewRecord: ContentFile | null = null;
+  if (existsSync(reviewPath)) {
+    const loaded = loadYamlFile(reviewPath, 'review-record.yaml', rel(reviewPath));
+    reviewRecord = loaded.file;
+    lines.set(loaded.file.name, loaded.lines);
+  }
   return {
     input: {
       kind: 'formulary',
@@ -125,6 +132,7 @@ export function loadFormulary(paths: Paths): LoadedFormulary | null {
       manifest: manifest.file,
       entries,
       citations,
+      reviewRecord,
     },
     lines,
   };

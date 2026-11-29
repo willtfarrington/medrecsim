@@ -31,9 +31,10 @@
     "content:validate": "node packages/content-tools/src/cli.ts validate --all",
     "content:fixtures": "node packages/content-tools/src/cli.ts fixtures",
     "content:compile": "node packages/content-tools/src/cli.ts compile",
+    "content:flags": "node packages/content-tools/src/cli.ts flags",
     "schema:export": "node packages/content-tools/src/cli.ts schema-export",
     "schema:check": "node packages/content-tools/src/cli.ts schema-export --check",
-    "content:ci": "pnpm run content:validate --format github && pnpm run content:fixtures --format github && pnpm run schema:check && pnpm run content:compile",
+    "content:ci": "pnpm run content:validate --format github && pnpm run content:fixtures --format github && pnpm run schema:check && pnpm run content:flags && pnpm run content:compile",
     "verify": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run content:ci && pnpm run golden && pnpm run build && pnpm run checks",
     "check:assets": "node scripts/strip-asset-metadata.mjs --check"
   },

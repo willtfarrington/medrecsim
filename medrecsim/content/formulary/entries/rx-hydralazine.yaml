@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+# ISMP Confused Drug Names (June 2024) also pairs hydrALAZINE with HYDROmorphone, which is not in
+# this package version.
+schemaVersion: '0.1'
+id: rx-hydralazine
+genericName: hydralazine
+class: direct arterial vasodilator (antihypertensive)
+forms:
+  - form: tablet
+    strengths:
+      - 10 mg
+      - 25 mg
+      - 50 mg
+      - 100 mg
+lasaPartners:
+  - rx-hydrochlorothiazide
+  - rx-hydroxyzine
+tallManName: hydrALAZINE
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: Round orange film-coated tablet with the strength debossed on one side.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-hydrochlorothiazide-2024

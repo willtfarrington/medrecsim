@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-amiloride
+genericName: amiloride
+class: potassium-sparing diuretic
+forms:
+  - form: tablet
+    strengths:
+      - 5 mg
+lasaPartners:
+  - rx-amlodipine
+tallManName: aMILoride
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: Diamond-shaped yellow tablet with 5 debossed on one side.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-amlodipine-2024

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+# ISMP Confused Drug Names (June 2024) also pairs hydrOXYzine with HYDROmorphone, hydroxyurea and
+# an analgesic brand; none of them is in this package version, and brand names are never written.
+schemaVersion: '0.1'
+id: rx-hydroxyzine
+genericName: hydroxyzine
+class: first-generation antihistamine (itch, anxiety)
+forms:
+  - form: tablet
+    strengths:
+      - 10 mg (hydrochloride)
+      - 25 mg (hydrochloride)
+      - 50 mg (hydrochloride)
+  - form: capsule
+    strengths:
+      - 25 mg (pamoate)
+      - 50 mg (pamoate)
+      - 100 mg (pamoate)
+lasaPartners:
+  - rx-hydrochlorothiazide
+  - rx-hydralazine
+tallManName: hydrOXYzine
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Round green film-coated tablet (hydrochloride) with the strength debossed; the capsules
+  (pamoate) are two shades of green.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-hydrochlorothiazide-2024

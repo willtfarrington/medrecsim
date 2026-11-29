@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-losartan
+genericName: losartan
+class: angiotensin II receptor blocker (antihypertensive)
+forms:
+  - form: tablet
+    strengths:
+      - 25 mg
+      - 50 mg
+      - 100 mg
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: Teardrop-shaped green film-coated tablet with the strength debossed on one side.
+brandNamesFictional: []

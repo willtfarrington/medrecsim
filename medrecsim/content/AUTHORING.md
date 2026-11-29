@@ -208,7 +208,13 @@ Where citations are required and where they live: policy §4.
 `narrowTherapeuticIndex`, `monitoringNotes[]` `{text, citations}`, **`pillAppearanceText`**
 (D-UX-004), `brandNamesFictional[]`, `citations?` (expected when any flag is set),
 `placeholder: true` for scaffold entries only. The manifest `formulary.yaml` carries
-`formularyVersion`.
+`formularyVersion`. The authoring conventions from wave 1a (strengths checked against RxNorm,
+look-alike partners present in the package on both sides, tall man letters where the ISMP list
+prints them, one citation record per claim, fictional pill appearances) are in
+`formulary/README.md`; `pnpm content:flags --write` regenerates `formulary/FLAGS.md`, the review
+table, and fails on a one-sided pair or a flag without a Tier-A record of its source family. The
+package's `review-record.yaml` follows REVIEW-RECORD-TEMPLATE.md §5 and is validated like a
+case's (a version the record does not certify only warns).
 
 `universe/universe.yaml` (I-9): `locality` `{cityName, regionText, screening}`,
 `institutions[]` `{id: inst-…, name, shortName?, kind, descriptionText, identifiers?,
@@ -237,6 +243,7 @@ pnpm content:validate                 # everything; --format pretty|json|github
 pnpm content validate content/cases/c01-three-lists
 pnpm content:fixtures                 # the negative suite (must stay green)
 pnpm content:compile                  # YAML → JSON chunks (drafts skipped; --include-drafts)
+pnpm content:flags                    # formulary review table check (--write regenerates it)
 pnpm schema:export                    # after any schema change; CI runs schema:check
 ```
 

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-calcium-carbonate-cholecalciferol
+genericName: calcium carbonate and cholecalciferol
+class: calcium with vitamin D3 (combination supplement)
+forms:
+  - form: tablet
+    strengths:
+      - 1,500 mg calcium carbonate (600 mg elemental calcium) with 20 mcg (800 units) vitamin D3
+      - 1,250 mg calcium carbonate (500 mg elemental calcium) with 15 mcg (600 units) vitamin D3
+    concentrationNote: >-
+      Labels usually state the elemental calcium (600 mg or 500 mg) and lists often the salt
+      weight (1,500 mg or 1,250 mg); both describe the same tablet.
+combinationComponents:
+  - formularyId: rx-calcium-carbonate
+    strengthText: 1,500 mg or 1,250 mg
+  - formularyId: rx-cholecalciferol
+    strengthText: 20 mcg (800 units) or 15 mcg (600 units)
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Large oval white coated tablet, plain on both sides; a chewable version is round and
+  fruit-coloured.
+brandNamesFictional: []

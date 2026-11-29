@@ -23,7 +23,8 @@ hello-world application); the content schema (v0.1) and its validator exist; the
 identity is defined as tokens and fonts; the simulation engine's core (case loading, clock,
 evidence projection, dialogue, escalation primitives, action log, persistence) exists, with its
 signature gate, hint recording, all five subscores and the debrief data, held in place by a
-golden-case harness; no clinical content has been written.
+golden-case harness; the first formulary wave (21 entries) is written and physician-reviewed
+(single reviewer); no case content has been written.
 
 ### Added
 
@@ -139,6 +140,10 @@ golden-case harness; no clinical content has been written.
   subscores, debrief data and action-log hash compared in CI with a committed snapshot. A
   snapshot is rewritten only with `pnpm run golden --update`, which the pull-request template
   flags as a scoring change for the owner's review.
+- Formulary review table: `pnpm content:flags` writes `medrecsim/content/formulary/FLAGS.md`,
+  every flag and monitoring note with its citations, and fails on a one-sided look-alike pair or
+  a flag without a Tier-A source of its kind; CI's content stage runs it. The content CLI also
+  validates the formulary package's review record.
 
 ### Changed
 
@@ -164,8 +169,9 @@ golden-case harness; no clinical content has been written.
 
 ### Content
 
-- None reviewed. The content schema is defined (v0.1); the only bundle is the placeholder
-  exemplar scaffold (`draft-unreviewed`, not compiled), and the formulary holds two placeholder
-  entries. No clinical content exists yet.
+- Formulary `medrecsim-formulary` 0.1.0 (content schema 0.1), wave 1a: 21 entries (the
+  introductory case's medicines, common over-the-counter products, background medicines and the
+  look-alike partners they need) with 11 Tier-A citation records; review record v1,
+  physician-reviewed (single reviewer), 2026-11-28.
 
 [Unreleased]: https://github.com/willtfarrington/medrecsim/commits/main

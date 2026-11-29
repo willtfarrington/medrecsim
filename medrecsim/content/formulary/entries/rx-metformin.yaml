@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-metformin
+genericName: metformin
+class: biguanide (glucose-lowering)
+forms:
+  - form: tablet
+    strengths:
+      - 500 mg
+      - 850 mg
+      - 1000 mg
+  - form: tablet
+    strengths:
+      - 500 mg extended-release
+      - 750 mg extended-release
+      - 1000 mg extended-release
+  - form: oral-solution
+    strengths:
+      - 100 mg/mL
+lasaPartners:
+  - rx-metronidazole
+tallManName: metFORMIN
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes:
+  - text: >-
+      Kidney function (eGFR) is checked before starting and periodically: the label
+      contraindicates use below an eGFR of 30 mL/min/1.73 m² and advises stopping at or before
+      an iodinated contrast study when the eGFR is 30 to 60 or the contrast is intra-arterial.
+    citations:
+      - cit-dailymed-metformin-renal-2026
+pillAppearanceText: >-
+  Large oval white film-coated tablet with the strength debossed (immediate release); the
+  extended-release tablets are capsule-shaped and off-white.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-metformin-2024

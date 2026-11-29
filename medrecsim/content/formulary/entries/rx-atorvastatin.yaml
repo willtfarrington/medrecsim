@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+# ISMP Confused Drug Names (June 2024) pairs atorvastatin with atomoxetine, which is not in this
+# package version.
+schemaVersion: '0.1'
+id: rx-atorvastatin
+genericName: atorvastatin
+class: HMG-CoA reductase inhibitor (statin)
+forms:
+  - form: tablet
+    strengths:
+      - 10 mg
+      - 20 mg
+      - 40 mg
+      - 80 mg
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: Oval white film-coated tablet with the strength debossed on one side.
+brandNamesFictional: []

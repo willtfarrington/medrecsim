@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-aspirin
+genericName: aspirin
+class: antiplatelet and analgesic (salicylate)
+forms:
+  - form: tablet
+    strengths:
+      - 81 mg chewable
+      - 81 mg delayed-release (enteric-coated)
+      - 325 mg
+lasaPartners: []
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Small round orange chewable tablet or small round yellow enteric-coated tablet (81 mg); the
+  325 mg tablet is round and white.
+brandNamesFictional: []

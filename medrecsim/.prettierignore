@@ -8,3 +8,6 @@ packages/app/src/content/generated
 # Golden snapshots (EP-12c): written byte-for-byte by the harness's stable serializer and
 # compared as text; `pnpm run golden --update` rewrites them, never a formatter.
 tests/golden/**/*.snapshot.json
+# The formulary review table (EP-13): written by `pnpm content:flags --write` and compared as
+# text by `pnpm content:flags` in CI's content stage, never reformatted.
+content/formulary/FLAGS.md

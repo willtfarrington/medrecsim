@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Formulary wave 1a (EP-13). Strengths checked read-only against RxNorm (RxNav), 2026-11-28.
+schemaVersion: '0.1'
+id: rx-amlodipine
+genericName: amlodipine
+class: dihydropyridine calcium-channel blocker (antihypertensive)
+forms:
+  - form: tablet
+    strengths:
+      - 2.5 mg
+      - 5 mg
+      - 10 mg
+  - form: oral-suspension
+    strengths:
+      - 1 mg/mL
+lasaPartners:
+  - rx-amiloride
+tallManName: amLODIPine
+highAlert: false
+timeCritical: false
+narrowTherapeuticIndex: false
+monitoringNotes: []
+pillAppearanceText: >-
+  Round, flat white tablet with the strength (2.5, 5 or 10) debossed on one side and the other
+  side plain; the 10 mg tablet is the largest.
+brandNamesFictional: []
+citations:
+  - cit-ismp-cdn-amlodipine-2024
